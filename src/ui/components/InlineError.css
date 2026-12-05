@@ -1,0 +1,3 @@
+.inerr { align-items: center; }
+.inerr .notice__icon { margin-top: 0; }
+.inerr .notice__body { font-size: var(--fs-md); }

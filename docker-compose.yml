@@ -1,0 +1,22 @@
+# PostgreSQL cho môi trường dev và E2E. Cổng 5442 để không đụng PostgreSQL có sẵn trên máy.
+# Thông tin đăng nhập dưới đây CHỈ dùng cho dev cục bộ.
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: tram-cong-huong-db
+    environment:
+      POSTGRES_USER: tch_dev
+      POSTGRES_PASSWORD: tch_dev_local_only
+      POSTGRES_DB: tram_cong_huong
+    ports:
+      - "127.0.0.1:5442:5432"
+    volumes:
+      - tch_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tch_dev -d tram_cong_huong"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  tch_pgdata:

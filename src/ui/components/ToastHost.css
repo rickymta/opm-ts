@@ -1,0 +1,59 @@
+/* Thông báo nổi (docs 3.7). Mobile: sát đáy, trên thanh dưới; ≥ 768: góc phải trên. */
+.toasts {
+  position: fixed; z-index: var(--z-toast);
+  left: var(--sp-3); right: var(--sp-3);
+  bottom: calc(var(--bottomnav-h, 64px) + 12px + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-direction: column; gap: var(--sp-2); pointer-events: none;
+}
+/* khung focus (không có thanh dưới): đáy 12; màn trận: trên bảng lệnh (--toast-bottom) + 8 */
+:root:has(.shell--focus) .toasts {
+  bottom: calc(var(--toast-bottom, 4px) + 8px + env(safe-area-inset-bottom, 0px));
+}
+.toast {
+  pointer-events: auto; display: flex; align-items: center; gap: var(--sp-3);
+  padding: var(--sp-1) var(--sp-1) var(--sp-1) var(--sp-3); min-height: 52px;
+  background: var(--bg-2); border: 1px solid var(--line); border-left: 4px solid var(--signal); border-radius: var(--radius-1);
+  box-shadow: var(--shadow-2);
+  animation: rise-in var(--dur) var(--ease);
+}
+.toast > svg { flex: none; color: var(--signal); }
+.toast--info { border-left-color: var(--signal); }
+.toast--success { border-left-color: var(--ok); } .toast--success > svg { color: var(--ok); }
+.toast--error { border-left-color: var(--danger); } .toast--error > svg { color: var(--danger); }
+.toast__msg { flex: 1; min-width: 0; font-size: 14px; line-height: 20px; color: var(--text); overflow-wrap: anywhere; }
+.toast .iconbtn { border-color: transparent; }
+@media (min-width: 768px) {
+  .toasts, :root:has(.shell--focus) .toasts {
+    left: auto; right: 32px; bottom: auto; width: 380px;
+    top: calc(56px + 12px + env(safe-area-inset-top, 0px));
+  }
+}
+@media (min-width: 1200px) {
+  .toasts, :root:has(.shell--focus) .toasts { top: calc(var(--topbar-h-lg, 64px) + 12px + env(safe-area-inset-top, 0px)); }
+}
+[data-motion='reduced'] .toast.anim { animation-name: fade-in; animation-duration: 100ms; }
+
+/* ═════════ Chế độ sân khấu: toast kiểu game ═════════
+ * Cảnh: một neo duy nhất — giữa-trên hộp sân khấu, ngay dưới dải đầu (110 thiết kế + 8). Màn trang giữ neo riêng ở stage.css.
+ * Chữ co theo `--stage-scale` nhưng không dưới 16px thật. */
+html[data-stage='on'] .toasts { --tk: max(var(--stage-scale, 1), .8889); gap: calc(10px * var(--tk)); }
+html[data-stage='on'][data-stage-kind='scene'] .toasts {
+  left: calc(var(--stage-x, 0px) + 800px * var(--stage-scale, 1) - 230px * var(--tk)); right: auto; bottom: auto; width: calc(460px * var(--tk));
+  top: calc(var(--stage-y, 0px) + 118px * var(--stage-scale, 1));
+}
+html[data-stage='on'] .toast {
+  --tr: var(--brass); min-height: calc(52px * var(--tk)); padding: calc(6px * var(--tk)) calc(8px * var(--tk)) calc(6px * var(--tk)) calc(14px * var(--tk));
+  gap: calc(12px * var(--tk)); background: linear-gradient(160deg, #0f2a32, #071a20 75%); border: calc(3px * var(--tk)) solid var(--tr); border-left-width: calc(3px * var(--tk));
+  border-radius: calc(12px * var(--tk)); box-shadow: 0 0 0 calc(2px * var(--tk)) var(--ink), 0 calc(10px * var(--tk)) calc(22px * var(--tk)) rgba(0, 0, 0, .5);
+}
+html[data-stage='on'] .toast--info { --tr: var(--brass); }
+html[data-stage='on'] .toast--success { --tr: var(--ok); }
+html[data-stage='on'] .toast--error { --tr: var(--coral); }
+html[data-stage='on'] .toast > svg { width: calc(26px * var(--tk)); height: calc(26px * var(--tk)); color: var(--tr); }
+html[data-stage='on'] .toast__msg { font-size: calc(18px * var(--tk)); line-height: 1.35; font-weight: 700; color: var(--text); }
+html[data-stage='on'] .toast .btn {
+  min-height: calc(40px * var(--tk)); padding: 0 calc(16px * var(--tk)); font-size: calc(16px * var(--tk)); font-weight: 800; color: var(--text);
+  background: linear-gradient(#17363f, #0b2229); border: calc(2px * var(--tk)) solid var(--brass); border-radius: calc(10px * var(--tk));
+}
+html[data-stage='on'] .toast .btn:hover { border-color: var(--brass-hi); }
+html[data-stage='on'] .toast .btn:focus-visible, html[data-stage='on'] .toast .iconbtn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }

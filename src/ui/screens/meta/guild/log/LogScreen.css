@@ -1,0 +1,11 @@
+/* Tab Nhật ký (màn đáp ứng). Lớp `gl-r…`. */
+.gl-r-days { display: flex; flex-direction: column; gap: var(--sp-4, 16px); min-width: 0; }
+.gl-r-day__title { display: flex; align-items: baseline; gap: 10px; margin: 0 0 var(--sp-2, 8px); font-size: 16px; font-weight: 800; color: var(--amber); }
+.gl-r-day__date { font-weight: 600; color: var(--text-dim); }
+.gl-r-lines { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+.gl-r-line { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 8px 0; border-bottom: 1px solid var(--line, rgba(255, 255, 255, .15)); }
+.gl-r-line__icon { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: var(--amber); border: 1px solid var(--line-strong, rgba(255, 255, 255, .3)); }
+.gl-r-line__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.gl-r-line__text { overflow-wrap: anywhere; line-height: 1.4; }
+.gl-r-line__meta { font-size: 14px; color: var(--text-dim); }
+.gl-r-error { margin: 0; font-weight: 700; color: var(--danger); }

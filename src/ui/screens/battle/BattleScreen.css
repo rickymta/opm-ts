@@ -1,0 +1,70 @@
+/* Bố cục màn trận (docs/DAC-TA-GIAO-DIEN.md 4.8)
+ *   < 768        điện thoại: một cột, bảng điều khiển position: fixed ghim đáy
+ *   768 – 1199   trung gian: chiến trường ngang, KHÔNG cột phải, bảng điều khiển sticky đáy
+ *   >= 1200      desktop: lưới 12 cột — chính 1–9, cột phải 10–12
+ */
+.bt { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; --bt-panel-h: 220px; }
+.bt__top { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; }
+.bt__main { display: flex; flex-direction: column; min-width: 0; }
+.bt__center { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; }
+
+/* ── đang đồng bộ trận ── */
+.bt--wait { align-items: center; justify-content: center; min-height: 50vh; }
+.bt__wait { display: flex; flex-direction: column; align-items: center; gap: var(--sp-3); text-align: center; color: var(--text); }
+.bt__wait p { margin: 0; font-size: var(--fs-md); }
+.bt__wait-actions { display: flex; flex-direction: column; align-items: center; gap: var(--sp-2); }
+.bt__wait-actions .dim { color: var(--text-dim); font-size: var(--fs-sm); }
+
+/* ── điện thoại: chừa đúng chiều cao thực của bảng điều khiển ghim đáy (đo bằng ResizeObserver) ── */
+@media (max-width: 767px) {
+  .bt { padding-bottom: calc(var(--bt-panel-h) + var(--sp-2)); }
+  /* cuộn lưới/ô đang nhắm vào vùng nhìn thấy, tránh bảng ghim và thanh trên */
+  .bt-side, .bt-board .sg__cell {
+    scroll-margin-top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px) + var(--sp-2));
+    scroll-margin-bottom: calc(var(--bt-panel-h) + var(--sp-2));
+  }
+}
+
+/* ── từ 768: chiến trường ngang ── */
+@media (min-width: 768px) {
+  .bt { gap: var(--sp-2); }
+  .bt__top { gap: var(--sp-2); }
+  .bt__center { gap: var(--sp-2); }
+}
+
+/* ── từ 1200: lưới 12 cột, cột phải 10–12 (326 px ở 1440) ── */
+@media (min-width: 1200px) {
+  .bt__main { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); align-items: stretch; }
+  .bt__center { grid-column: 1 / span 9; }
+  .bt__rail { grid-column: 10 / span 3; }
+  /* cột phải không góp chiều cao vào hàng lưới; phần dính bám dưới thanh trên, mỗi hộp cuộn trong */
+  .bt__rail { min-width: 0; contain: size; }
+  .bt__rail-sticky {
+    position: sticky; top: calc(var(--topbar-h-lg) + var(--sp-3));
+    display: flex; flex-direction: column; gap: var(--sp-2);
+    height: 100%; max-height: calc(100dvh - var(--topbar-h-lg) - var(--sp-5) - var(--sp-3)); min-height: 0;
+  }
+  .bt__rail-box { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: var(--sp-3); background: var(--bg-1); border: var(--bw-1) solid var(--line); border-radius: var(--radius-3); }
+  .bt__rail-box--log { flex: 4 1 0; }
+  .bt__rail-box--log[data-collapsed] { flex: 0 0 auto; padding: var(--sp-1) var(--sp-2) var(--sp-1) var(--sp-3); }
+  .bt__rail-box--insp { flex: 6 1 0; overflow-y: auto; overscroll-behavior: contain; }
+  .bt__rail-title { margin-bottom: var(--sp-2); font-size: var(--fs-sm); font-weight: 700; color: var(--text-dim); }
+  .coach[data-variant='card'] { margin: 0; }
+}
+
+/* ── lớp phủ kết thúc trận (nằm trong vùng bàn, không phải hộp thoại) ── */
+.bt-end {
+  position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: var(--sp-3); padding: var(--sp-3); text-align: center;
+  background: var(--scrim); border: var(--bw-1) solid var(--line-strong); border-radius: var(--radius-3);
+  animation: bt-end-in var(--dur-slow) var(--ease) both;
+}
+.bt-end__text { display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); margin: 0; font-size: var(--fs-xl); font-weight: 800; line-height: 28px; color: var(--text); text-wrap: balance; }
+.bt-end[data-outcome='victory'] .bt-end__text { color: var(--ok); }
+.bt-end[data-outcome='defeat'] .bt-end__text { color: var(--danger); }
+.bt-end[data-outcome='draw'] .bt-end__text, .bt-end[data-outcome='forfeit'] .bt-end__text { color: var(--amber); }
+@media (min-width: 768px) { .bt-end__text { font-size: var(--fs-2xl); line-height: 36px; } }
+@keyframes bt-end-in { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes bt-end-fade { from { opacity: 0; } to { opacity: 1; } }
+/* giảm chuyển động: chỉ mờ dần, không transform */
+[data-motion='reduced'] .bt-end { animation: bt-end-fade 100ms linear both; transform: none; }

@@ -1,0 +1,17 @@
+/* Cảnh không tìm thấy: ghi chú giấy ghim giữa hải đồ (sân khấu 1600 × 900–1000). */
+.nfs-note {
+  position: absolute; left: 50%; top: calc(var(--stage-h, 900px) / 2 - 220px); width: 720px; margin-left: -360px;
+  padding: 36px 44px 30px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center;
+}
+.nfs-stamp {
+  display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; color: var(--ink-danger);
+  border: 4px dashed var(--ink-danger); transform: rotate(-8deg);
+}
+.nfs-heading { margin: 0; font-size: 40px; line-height: 1.2; }
+.nfs-body { margin: 0; font-size: 22px; line-height: 1.4; color: var(--ink-soft); }
+.nfs-path { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 4px 0 0; max-width: 100%; }
+.nfs-path code {
+  max-width: 100%; padding: 6px 12px; font-size: 18px; font-weight: 700; color: var(--ink); overflow-wrap: anywhere;
+  background: rgba(27, 42, 51, .1); border: 2px solid var(--ink-soft); border-radius: 6px;
+}
+.nfs-actions { margin-top: 12px; }

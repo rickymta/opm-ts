@@ -1,0 +1,633 @@
+/* Hải đồ chiến dịch — nền giấy hải đồ, tuyến ngang các nút màn, chi tiết ghim chân. Lưới 12/8/1 cột qua `.mt-layout`. */
+.mt-camp {
+  --mt-camp-paper: color-mix(in srgb, var(--text) 4%, transparent);
+  min-width: 0;
+}
+.mt-camp__map,
+.mt-camp__side {
+  min-width: 0;
+}
+.mt-camp__zones {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+.mt-camp__zoneitem {
+  position: relative;
+  min-width: 0;
+}
+.mt-camp__zone {
+  position: relative;
+  min-width: 0;
+  min-height: 280px;
+  padding: var(--sp-4);
+  border: var(--bw-1, 1px) solid var(--line);
+  border-radius: var(--radius-3);
+  /* giấy hải đồ: nền phẳng + ô kẻ 64px mờ */
+  background-color: var(--bg-1);
+  background-image:
+    linear-gradient(var(--mt-camp-paper) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mt-camp-paper) 1px, transparent 1px);
+  background-size: 64px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  scroll-margin-top: calc(var(--topbar-h) + var(--tap) + var(--sp-5));
+}
+.mt-camp__zone.is-open {
+  border-color: var(--line-strong);
+}
+.mt-camp__zone.is-secured {
+  border-color: var(--ok);
+}
+.mt-camp__zone.is-locked {
+  border-style: dashed;
+  color: var(--text-dim);
+}
+.mt-camp__compass {
+  position: absolute;
+  top: var(--sp-3);
+  right: var(--sp-3);
+  width: 56px;
+  height: 56px;
+  color: color-mix(in srgb, var(--text) 18%, transparent);
+  pointer-events: none;
+}
+.mt-camp__zone > :not(.mt-camp__compass) {
+  position: relative;
+}
+.mt-camp__zonehead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+  padding-right: 64px;
+}
+.mt-camp__zonenum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: var(--bw-2, 2px) solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--bg-2);
+  font-weight: 700;
+}
+.mt-camp__zonetitle {
+  flex: 1 1 140px;
+  min-width: 0;
+}
+.mt-camp__zonetitle h2 {
+  font-size: var(--fs-xl);
+  line-height: var(--lh-tight);
+}
+.mt-camp__zoneprog {
+  font-size: var(--fs-sm);
+}
+.mt-camp__zoneh {
+  scroll-margin-top: calc(var(--topbar-h) + var(--tap) + var(--sp-5));
+}
+.mt-camp__zoneh:focus {
+  outline: none;
+}
+.mt-camp__zoneh:focus-visible {
+  outline: var(--bw-2, 2px) solid var(--amber);
+  outline-offset: 2px;
+}
+.mt-camp__lockedhint {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  color: var(--text-dim);
+}
+.mt-camp__lockedhint > p {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  margin: 0;
+}
+.mt-camp__lockedhint > p > svg {
+  flex: 0 0 auto;
+  margin-top: 3px;
+}
+
+/* Tab khu: dính dưới thanh trên; mobile cuộn ngang bên trong */
+.mt-camp__tabs {
+  list-style: none;
+  margin: 0 0 var(--sp-4);
+  padding: 0;
+  display: flex;
+  gap: var(--sp-2);
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  position: sticky;
+  top: var(--topbar-h);
+  z-index: var(--z-nav);
+  background: var(--bg-0);
+}
+.mt-camp__tabitem {
+  flex: 0 0 auto;
+}
+.mt-camp__tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: 0 var(--sp-3);
+  border: var(--bw-1, 1px) solid var(--line-strong);
+  border-radius: var(--radius-2);
+  background: var(--bg-2);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-sm);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background var(--dur-fast), border-color var(--dur-fast);
+}
+.mt-camp__tab:hover {
+  background: var(--bg-3);
+}
+.mt-camp__tab.is-open {
+  border-color: var(--signal);
+}
+.mt-camp__tab.is-secured {
+  border-color: var(--ok);
+}
+.mt-camp__tab.is-locked {
+  border-style: dashed;
+  color: var(--text-dim);
+}
+.mt-camp__tab[aria-current='true'] {
+  background: var(--signal-soft);
+  outline: var(--bw-2, 2px) solid var(--text);
+  outline-offset: -2px;
+}
+[data-motion='reduced'] .mt-camp__tab {
+  transition: none;
+}
+
+/* Lời dẫn, cơ chế, boss khu */
+.mt-camp__story {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  color: var(--text-dim);
+  font-size: var(--fs-md);
+}
+.mt-camp__story > p {
+  margin: 0;
+}
+.mt-camp__intro.is-clamped {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.mt-camp__outro {
+  color: var(--ok);
+}
+.mt-camp__more {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.mt-camp__summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap);
+  cursor: pointer;
+  font-size: var(--fs-sm);
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.mt-camp__more[open] > .mt-camp__summary {
+  margin-bottom: var(--sp-1);
+}
+.mt-camp__sub {
+  font-size: var(--fs-sm);
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.mt-camp__mechs ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+}
+.mt-camp__mechs li {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: flex-start;
+}
+.mt-camp__mechs li > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--signal);
+}
+.mt-camp__zoneboss {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  margin-top: var(--sp-2);
+  font-size: var(--fs-sm);
+}
+
+/* Tuyến nút màn: mobile/trung gian lưới 2 × 2, ≥ 1200 một hàng ngang có đường nối */
+.mt-camp__nodes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-4);
+  min-width: 0;
+  position: relative;
+}
+.mt-camp__zone.is-locked .mt-camp__nodes::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--sp-2));
+  border-radius: var(--radius-2);
+  background: repeating-linear-gradient(135deg, var(--line) 0 2px, transparent 2px 12px);
+  opacity: 0.35;
+  pointer-events: none;
+}
+.mt-camp__nodeitem {
+  position: relative;
+  min-width: 0;
+  display: flex;
+}
+.mt-camp__link {
+  display: none;
+}
+.mt-camp__node {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 88px;
+  padding: var(--sp-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-align: center;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--bg-1);
+  border: var(--bw-1, 1px) solid var(--line-strong);
+  border-radius: var(--radius-2);
+  font-size: var(--fs-xs);
+  line-height: 1.2;
+  transition: background var(--dur-fast), border-color var(--dur-fast);
+}
+.mt-camp__node:hover {
+  background: var(--bg-2);
+}
+.mt-camp__node.is-open {
+  border-color: var(--signal);
+}
+.mt-camp__node.is-cleared {
+  border-color: var(--ok);
+  color: var(--ok);
+}
+.mt-camp__node.is-locked {
+  border-style: dashed;
+  border-color: var(--line);
+  color: var(--text-dim);
+}
+.mt-camp__node.is-boss {
+  border-width: var(--bw-2, 2px);
+  border-style: solid;
+  border-color: var(--amber);
+}
+.mt-camp__node.is-boss.is-locked {
+  border-style: dashed;
+}
+.mt-camp__node[aria-current='true'] {
+  background: var(--signal-soft);
+  border-width: var(--bw-2, 2px);
+  border-color: var(--signal);
+  color: var(--text);
+}
+.mt-camp__ord {
+  position: absolute;
+  top: var(--sp-1);
+  left: var(--sp-2);
+  font-size: var(--fs-xs);
+  color: var(--text-dim);
+}
+.mt-camp__code {
+  font-size: var(--fs-md);
+  font-weight: 700;
+}
+.mt-camp__nstate {
+  font-size: var(--fs-xs);
+}
+.mt-camp__nboss {
+  color: var(--amber);
+  font-weight: 700;
+}
+.mt-camp__nnext {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--amber);
+}
+
+/* Cột phải */
+.mt-camp__hint {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  padding: var(--sp-4);
+  border: var(--bw-1, 1px) dashed var(--line-strong);
+  border-radius: var(--radius-3);
+  color: var(--text-dim);
+}
+.mt-camp__hint > p {
+  margin: 0;
+}
+
+/* Chi tiết: đầu cố định / thân cuộn / chân ghim (Cụm ra khơi) */
+.mt-camp__detail {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: calc(var(--app-h, 100dvh) - max(var(--mt-row-top, 0px), var(--topbar-h-lg) + var(--sp-5)) - var(--sp-6));
+  background: var(--bg-1);
+  border: var(--bw-1, 1px) solid var(--line);
+  border-radius: var(--radius-3);
+  overflow: hidden;
+}
+.mt-camp__detail.is-boss {
+  border-left: var(--bw-3, 3px) solid var(--amber);
+}
+.mt-camp__dhead {
+  flex: 0 0 auto;
+  min-height: 64px;
+  padding: var(--sp-2) var(--sp-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  border-bottom: var(--bw-1, 1px) solid var(--line);
+}
+.mt-camp__dtitle {
+  margin: 0;
+  min-width: 0;
+  font-size: var(--fs-xl);
+  line-height: var(--lh-tight);
+}
+.mt-camp__dtitle:focus {
+  outline: none;
+}
+.mt-camp__dtitle:focus-visible {
+  outline: var(--bw-2, 2px) solid var(--amber);
+  outline-offset: 2px;
+}
+.mt-camp__dbody {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--sp-4);
+}
+.mt-camp__dfoot {
+  flex: 0 0 auto;
+  padding: var(--sp-4);
+  background: var(--bg-1);
+  border-top: var(--bw-1, 1px) solid var(--line);
+}
+.mt-camp__foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  width: 100%;
+  min-width: 0;
+}
+.mt-camp__team {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+}
+.mt-camp__team p {
+  margin: 0;
+}
+.mt-camp__facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-4);
+  font-size: var(--fs-sm);
+}
+.mt-camp__wave {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.mt-camp__wavelabel {
+  font-weight: 600;
+}
+.mt-camp__enemies {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  font-size: var(--fs-sm);
+}
+.mt-camp__enemies li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-3);
+}
+.mt-camp__ename {
+  font-weight: 600;
+}
+.mt-camp__boss {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.mt-camp__bosshead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  align-items: flex-start;
+}
+.mt-camp__bosshead > .mt-stack {
+  flex: 1 1 160px;
+}
+.mt-camp__tip {
+  padding: var(--sp-3);
+  border-radius: var(--radius-2);
+  border-left: 4px solid var(--line-strong);
+  font-size: var(--fs-sm);
+}
+.mt-camp__tip h4 {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-1);
+}
+.mt-camp__tip--amber {
+  background: var(--amber-soft);
+  border-left-color: var(--amber);
+}
+.mt-camp__tip--ok {
+  background: var(--ok-soft);
+  border-left-color: var(--ok);
+}
+.mt-camp__reward {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+.mt-camp__why {
+  margin: 0;
+  color: var(--amber);
+  font-size: var(--fs-sm);
+}
+
+/* Mobile: ô chờ chọn màn đặt lên trên hải đồ */
+@media (max-width: 767px) {
+  .mt-camp__side {
+    order: -1;
+  }
+  .mt-camp__node {
+    min-height: 88px;
+  }
+}
+
+/* Trung gian ≥ 768: hải đồ cột 1–5, chi tiết cột 6–8 */
+@media (min-width: 768px) {
+  .mt-camp__map {
+    grid-column: 1 / 6;
+  }
+  .mt-camp__side {
+    grid-column: 6 / 9;
+    order: 0;
+    position: sticky;
+    top: calc(var(--topbar-h-lg) + var(--sp-5));
+  }
+  .mt-camp__zone {
+    padding: var(--sp-5);
+    gap: var(--sp-4);
+  }
+  .mt-camp__compass {
+    width: 96px;
+    height: 96px;
+    top: var(--sp-4);
+    right: var(--sp-4);
+  }
+  .mt-camp__zonehead {
+    padding-right: 104px;
+  }
+  .mt-camp__tabs {
+    top: calc(var(--topbar-h-lg) + var(--sp-5));
+    overflow: visible;
+    gap: 0;
+  }
+  .mt-camp__tabitem {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .mt-camp__tab {
+    width: 100%;
+    border-radius: 0;
+    white-space: normal;
+  }
+  .mt-camp__tabitem:first-child .mt-camp__tab {
+    border-radius: var(--radius-2) 0 0 var(--radius-2);
+  }
+  .mt-camp__tabitem:last-child .mt-camp__tab {
+    border-radius: 0 var(--radius-2) var(--radius-2) 0;
+  }
+  .mt-camp__zones {
+    gap: var(--sp-5);
+  }
+}
+
+/* Rộng ≥ 1200: hải đồ cột 1–8, chi tiết cột 9–12; tuyến ngang 4 nút, đường nối giữa nút */
+@media (min-width: 1200px) {
+  .mt-camp__map {
+    grid-column: 1 / 9;
+  }
+  .mt-camp__side {
+    grid-column: 9 / 13;
+  }
+  .mt-camp__nodes {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-7);
+  }
+  .mt-camp__nodeitem {
+    flex: 0 0 128px;
+  }
+  .mt-camp__nodeitem:has(.is-boss) {
+    flex-basis: 152px;
+  }
+  .mt-camp__node {
+    min-height: 96px;
+  }
+  .mt-camp__node.is-boss {
+    min-height: 112px;
+  }
+  .mt-camp__ord {
+    display: none;
+  }
+  .mt-camp__link {
+    display: block;
+    position: absolute;
+    left: calc(-1 * var(--sp-7));
+    top: 50%;
+    width: var(--sp-7);
+    height: 0;
+    border-top-width: var(--bw-2, 2px);
+  }
+  .mt-camp__link.is-lit {
+    border-top-style: solid;
+    border-top-color: var(--amber);
+  }
+  .mt-camp__link.is-dim {
+    border-top-style: dashed;
+    border-top-color: var(--line-strong);
+  }
+}
+@media (max-width: 1199px) {
+  .mt-camp__ord {
+    display: inline;
+  }
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  .mt-camp__detail {
+    /* Dưới 1200 có thanh điều hướng dưới cố định: chừa chỗ để chân ghim không nằm dưới thanh. */
+    max-height: calc(var(--app-h, 100dvh) - max(var(--mt-row-top, 0px), var(--topbar-h-lg) + var(--sp-5)) - var(--bottomnav-h) - var(--sp-4));
+  }
+}
+
+[data-motion='reduced'] .mt-camp__node {
+  transition: none;
+}

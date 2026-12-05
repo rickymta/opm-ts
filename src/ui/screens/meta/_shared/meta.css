@@ -1,0 +1,280 @@
+/*
+ * Nền chung của các màn meta — hệ thiết kế hàng hải (docs/DAC-TA-GIAO-DIEN.md): nền xanh biển đêm,
+ * nhấn hổ phách. CHỈ dùng biến của src/ui/theme/tokens.css (không màu cứng).
+ * Mobile-first; mốc 768 (giữa) và 1200 (desktop). Mọi lớp tiền tố `mt-`. Reset/focus/`.num`/`.dim`/
+ * `.visually-hidden` đã có ở src/ui/theme/base.css.
+ */
+
+/* ── Bố cục tiện ích ── */
+.mt-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+.mt-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.mt-row--between {
+  justify-content: space-between;
+}
+.mt-row--end {
+  justify-content: flex-end;
+}
+/* Lưới thẻ tự dàn: 1 cột ở 360px, nhiều cột khi rộng. */
+.mt-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: var(--sp-3);
+  min-width: 0;
+}
+.mt-faint {
+  color: var(--text-faint);
+}
+.mt-small {
+  font-size: var(--fs-sm);
+}
+
+/* ── Khung màn ── */
+.mt-screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.mt-screen__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+  min-height: 56px;
+  padding-bottom: var(--sp-3);
+  border-bottom: 1px solid var(--line);
+}
+.mt-screen__titles {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.mt-screen__title {
+  font-size: var(--fs-xl);
+  letter-spacing: 0.01em;
+}
+.mt-screen__subtitle {
+  margin-top: var(--sp-1);
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+}
+.mt-screen__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.mt-screen__back {
+  flex: 0 0 auto;
+}
+
+/* ── Thông báo ── (kiểu dáng do `Notice` của nền tảng lo; ở đây chỉ dàn nội dung bên trong) */
+.mt-notice__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+/* ── Thưởng ── */
+.mt-rewards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.mt-rewards__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-height: 28px;
+  padding: 2px var(--sp-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-1);
+  background: var(--bg-1);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.mt-rewards__name {
+  color: var(--text-dim);
+  font-weight: 400;
+}
+.mt-rewards__item--materials svg {
+  color: var(--signal);
+}
+.mt-rewards__item--tokens svg {
+  color: var(--amber);
+}
+.mt-rewards__item--hero {
+  border-color: var(--amber);
+  background: var(--amber-soft);
+}
+.mt-rewards__item--hero svg {
+  color: var(--amber);
+}
+
+/* ── Danh sách khoá–giá trị ── */
+.mt-kv {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+  gap: var(--sp-1) var(--sp-3);
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+.mt-kv dt {
+  color: var(--text-dim);
+}
+.mt-kv dd {
+  min-width: 0;
+  margin: 0;
+  font-weight: 600;
+}
+
+/* ── Lưới thu nhỏ 2×3 (chỉ xem) ── */
+.mt-grid {
+  --mt-cell: 52px;
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  max-width: 100%;
+}
+.mt-grid--md {
+  --mt-cell: 80px;
+}
+.mt-grid__row {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.mt-grid__rowlabel {
+  flex: 0 0 auto;
+  width: 5em;
+  color: var(--text-faint);
+  font-size: var(--fs-xs);
+  line-height: 1.2;
+}
+.mt-grid__cells {
+  display: grid;
+  grid-template-columns: repeat(3, var(--mt-cell));
+  gap: var(--sp-1);
+}
+.mt-grid__cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--mt-cell);
+  height: var(--mt-cell);
+  border: 1px dashed var(--line);
+  border-radius: 2px;
+  background: var(--bg-0);
+}
+.mt-grid__cell.is-filled {
+  border-style: solid;
+  border-color: var(--line-strong);
+  background: var(--bg-1);
+}
+.mt-grid__cell.is-boss {
+  border-color: var(--amber);
+}
+.mt-grid__cell.is-hot {
+  border-color: var(--amber);
+  /* Sọc chéo: không chỉ dựa vào màu. */
+  background-image: repeating-linear-gradient(-45deg, var(--amber-soft) 0 5px, transparent 5px 10px);
+}
+.mt-grid__lv {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  padding: 0 3px;
+  border-radius: 2px;
+  background: var(--bg-0);
+  color: var(--text);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  line-height: 1.3;
+}
+/* Tuyến trước nằm sát đường giữa: vạch đậm ở cạnh giáp mặt đối phương. */
+.mt-grid--enemy .mt-grid__row--front .mt-grid__cell {
+  border-bottom: 2px solid var(--enemy);
+}
+.mt-grid--ally .mt-grid__row--front .mt-grid__cell {
+  border-top: 2px solid var(--ally);
+}
+
+/* ── Nhấp nháy nhắc (thẻ hướng dẫn, nhân vật mới) ── */
+.mt-pulse {
+  animation: mt-pulse 1.6s ease-in-out infinite;
+}
+@keyframes mt-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--amber-soft);
+  }
+  50% {
+    box-shadow: 0 0 0 6px var(--amber-soft);
+  }
+}
+[data-motion='reduced'] .mt-pulse {
+  animation: none;
+  box-shadow: none;
+  outline: var(--bw-2, 2px) solid var(--amber);
+  outline-offset: 1px;
+}
+
+/*
+ * ── Lưới bố cục (đặc tả 2.8) ──
+ * mobile < 768: luồng một cột · trung gian 768–1199: 8 cột, khoảng 16 · desktop ≥ 1200: 12 cột, khoảng 24.
+ * Dùng `.mt-layout` làm khung, con đặt `grid-column` bằng lớp riêng của màn (mặc định con chiếm trọn hàng).
+ */
+.mt-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-4);
+  min-width: 0;
+  align-items: start;
+}
+.mt-layout > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+/* ── Trung gian trở lên (≥ 768) ── */
+@media (min-width: 768px) {
+  .mt-screen {
+    gap: var(--sp-5);
+  }
+  .mt-screen__title {
+    font-size: var(--fs-2xl);
+  }
+  .mt-layout {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    column-gap: var(--sp-4);
+    row-gap: var(--sp-5);
+  }
+  .mt-grid {
+    --mt-cell: 60px;
+  }
+  .mt-grid--md {
+    --mt-cell: 88px;
+  }
+}
+
+/* ── Desktop (≥ 1200) ── */
+@media (min-width: 1200px) {
+  .mt-layout {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--sp-5);
+  }
+}

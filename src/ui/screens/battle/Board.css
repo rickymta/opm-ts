@@ -1,0 +1,59 @@
+.bt-board { position: relative; min-width: 0; --bt-cell-h: 88px; }
+.bt-board__groups { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; }
+.bt-side { min-width: 0; }
+
+/* ── điện thoại: ô ≈ 101×88; địch trên (hàng sau trên cùng), vạch "Tiền tuyến", ta dưới ── */
+@media (max-width: 767px) {
+  /* hàng 1 và 3 của SlotGrid là hàng nhãn (không dùng): hàng 1 = 0, hàng 3 = khe 4 giữa hai hàng ô */
+  .bt-board .bt-grid[data-orientation] {
+    gap: 0 var(--col-gap);
+    grid-template-rows: 0 var(--bt-cell-h) var(--sp-1) var(--bt-cell-h);
+  }
+  .bt-board .bt-grid .sg__cell { padding: 3px; min-height: var(--bt-cell-h); align-items: flex-start; overflow: hidden; }
+  .bt-board .bt-grid .sg__content { align-items: stretch; height: 100%; }
+  /* ◆ của ô đang hành động nằm trong thẻ đơn vị (không đủ khe dưới ô) */
+  .bt-board .sg__cell[data-active]::after { display: none; }
+  .bt-board .sg__marks { top: 1px; right: 1px; }
+  /* ô trống: biểu tượng + chữ "Trống" căn giữa */
+  .bt-board .bt-grid .sg__cell[data-empty] { align-items: center; }
+  .bt-board .bt-grid .sg__cell[data-empty] .sg__content { align-items: center; justify-content: center; }
+}
+
+.bt-divider { display: flex; align-items: center; gap: var(--sp-2); min-height: 16px; padding: 0 var(--sp-1); font-size: var(--fs-xs); font-weight: 600; line-height: 16px; color: var(--text-dim); }
+.bt-divider__side { display: inline-flex; align-items: center; gap: var(--sp-1); flex: none; }
+.bt-divider__mid { flex: none; color: var(--signal); font-weight: 700; }
+.bt-divider__line { flex: 1; height: 0; border-top: var(--bw-1) dashed var(--line-strong); }
+
+/* ── từ 768: ta trái (hàng sau ngoài cùng), địch phải (hàng trước phía trong), các làn thẳng hàng ── */
+@media (min-width: 768px) {
+  .bt-board { --bt-cell-h: 108px; --bt-cap-h: 16px; --bt-gap: 8px; }
+  /* máng giữa 92 px ghi "Làn 1/2/3" */
+  .bt-board__groups { display: grid; grid-template-columns: minmax(0, 1fr) 92px minmax(0, 1fr); gap: 0 var(--sp-3); align-items: start; }
+  .bt-board .bt-grid[data-orientation] {
+    gap: var(--bt-gap);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: var(--bt-cap-h) repeat(3, var(--bt-cell-h));
+  }
+  .bt-board .bt-grid .sg__cap { line-height: var(--bt-cap-h); }
+  .bt-board .bt-grid .sg__cell { padding: 5px; align-items: flex-start; min-height: var(--bt-cell-h); max-height: var(--bt-cell-h); }
+  .bt-board .bt-grid .sg__content { align-items: stretch; height: 100%; }
+  .bt-board .bt-grid .sg__cell[data-empty] { align-items: center; }
+  .bt-board .bt-grid .sg__cell[data-empty] .sg__content { align-items: center; justify-content: center; }
+  .bt-side__title { display: flex; align-items: center; gap: var(--sp-2); height: 18px; margin: 0 0 var(--sp-1); font-size: var(--fs-xs); font-weight: 700; color: var(--text-dim); }
+  .bt-side[data-side='ally'] .bt-side__title { color: var(--ally); }
+  .bt-side[data-side='enemy'] .bt-side__title { color: var(--enemy); justify-content: flex-end; }
+
+  /* máng giữa: đường tín hiệu nối hai làn đối diện */
+  .bt-gutter {
+    display: grid;
+    grid-template-rows: var(--bt-cap-h) repeat(3, var(--bt-cell-h));
+    gap: var(--bt-gap);
+    /* tiêu đề phía trên mỗi lưới cao 22px (18 + 4) */
+    padding-top: 22px;
+    min-width: 0;
+  }
+  .bt-gutter__lane { display: flex; align-items: center; gap: 2px; min-width: 0; }
+  .bt-gutter__line { flex: 1; min-width: 4px; height: 0; border-top: var(--bw-2) solid var(--line-strong); opacity: 0.8; }
+  .bt-gutter__node { flex: none; width: 7px; height: 7px; border: var(--bw-2) solid var(--signal-dim); border-radius: 50%; background: var(--bg-0); }
+  .bt-gutter__label { flex: none; font-size: var(--fs-xs); font-weight: 600; color: var(--text-dim); padding: 0 2px; }
+}

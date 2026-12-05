@@ -1,0 +1,59 @@
+/* ── huấn luyện viên: lời khuyên, không chặn, không phủ lên lưới/nút ──
+ * Từ 1200: thẻ ở cột phải (chân dung md 72). Dưới 1200: dải gọn trong bảng điều khiển (chân dung sm). */
+.coach { display: flex; align-items: flex-start; gap: var(--sp-2); min-width: 0; color: var(--text); background: var(--bg-1); border: var(--bw-1) solid var(--line); border-left: var(--bw-3) solid var(--amber); border-radius: var(--radius-2); }
+.coach__main { flex: 1 1 0; min-width: 0; }
+.coach__head { display: flex; align-items: center; gap: var(--sp-1); margin: 0; font-size: var(--fs-xs); font-weight: 700; color: var(--amber); }
+.coach__text { margin: 0; font-size: var(--fs-sm); line-height: 1.3; }
+.coach__actions { display: flex; flex: none; gap: 6px; }
+.coach__btn { position: relative; font: inherit; color: var(--text); background: transparent; border: var(--bw-1) solid var(--line-strong); border-radius: var(--radius-2); cursor: pointer; }
+.coach__btn--next { color: var(--text-on-accent); background: var(--amber); border-color: var(--amber); font-weight: 700; }
+.coach__btn--skip { color: var(--text-dim); }
+.coach__btn:hover { background: var(--bg-3); color: var(--text); }
+.coach__btn--next:hover { background: var(--amber-hover); border-color: var(--amber-hover); color: var(--text-on-accent); }
+.coach__btn--next:active { background: var(--amber-press); }
+.coach[data-waiting] .coach__text { color: var(--text-dim); }
+.coach[data-collapsed] { align-items: center; }
+.coach[data-collapsed] .coach__text { color: var(--text-dim); }
+
+.coach__who { flex: none; display: flex; flex-direction: column; align-items: center; gap: var(--sp-1); }
+/* Tên người hướng dẫn luôn nằm trên MỘT dòng (không viết hoa toàn bộ để vừa cột hẹp ở 360px). */
+.coach__name { margin: 0; font-size: var(--fs-xs); font-weight: 700; color: var(--amber); line-height: 1.3; white-space: nowrap; }
+.coach__title { display: block; font-weight: 400; font-size: var(--fs-xs); color: var(--text-dim); }
+.coach__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* dải gọn nằm đầu bảng điều khiển (điện thoại và khổ trung gian).
+ * < 768: hàng 1 = chân dung + tên + lời (hết chiều rộng, để lời không bị ép thành cột hẹp nhiều dòng),
+ *        hàng 2 = các nút, cao đủ 44px. Từ 768: nút nằm cùng hàng ở bên phải. */
+.coach[data-variant='strip'] { flex-wrap: wrap; padding: var(--sp-1) 6px; margin-bottom: var(--sp-1); align-items: flex-start; row-gap: var(--sp-1); }
+.coach[data-variant='strip'] .coach__head { display: none; }
+.coach[data-variant='strip'] .coach__who { align-self: flex-start; }
+.coach[data-variant='strip'] .coach__actions { flex: 1 0 100%; flex-direction: row; justify-content: flex-end; align-items: center; gap: var(--sp-2); }
+.coach[data-variant='strip'] .coach__btn { min-height: var(--tap); min-width: var(--tap); padding: 0 var(--sp-3); font-size: var(--fs-xs); white-space: nowrap; }
+.coach[data-variant='strip'] .coach__btn--skip { border-color: transparent; text-decoration: underline; }
+@media (min-width: 768px) {
+  .coach[data-variant='strip'] { flex-wrap: nowrap; align-items: center; padding: var(--sp-2) var(--sp-3); }
+  .coach[data-variant='strip'] .coach__actions { flex: none; }
+}
+
+/* cột phải (≥ 1200): chân dung 72 + tên một hàng trên lời thoại */
+.coach[data-variant='card'] .coach__who { flex-direction: row; align-items: center; gap: var(--sp-3); }
+.coach[data-variant='card'] { flex-direction: column; gap: 6px; padding: var(--sp-3); flex: none; border-radius: var(--radius-3); }
+.coach[data-variant='card'] .coach__actions { align-self: stretch; }
+.coach[data-variant='card'] .coach__btn { min-height: var(--tap); padding: 0 var(--sp-3); font-size: var(--fs-sm); }
+.coach[data-variant='card'] .coach__btn--next { flex: 1 1 auto; }
+.coach[data-variant='card'][data-collapsed] .coach__btn { min-height: var(--tap); }
+
+/* ── vòng "nhìn vào đây": viền hổ phách + mũi tên chỉ; không đổi bố cục ── */
+@keyframes coach-glow { 0%, 100% { box-shadow: 0 0 0 0 transparent, 0 0 6px 0 var(--amber-soft); } 50% { box-shadow: 0 0 0 3px var(--amber-soft), 0 0 14px 2px var(--amber-soft); } }
+[data-coach-target] { outline: var(--bw-2) solid var(--amber); outline-offset: -2px; animation: coach-glow 1.4s ease-in-out infinite; }
+[data-coach-target]::after {
+  content: '\25BC'; position: absolute; top: 1px; right: 1px; z-index: 3; width: 16px; height: 16px; display: flex; align-items: center; justify-content: center;
+  font-size: var(--fs-xs); line-height: 1; color: var(--text-on-accent); background: var(--amber); border-radius: var(--radius-1); pointer-events: none;
+}
+/* các phần tử có ::after riêng hoặc không định vị: đặt mốc, marker thành ::before */
+.bt-skill[data-coach-target], .bt-unit[data-coach-target], .btn[data-coach-target], .bt-upcoming__list[data-coach-target], .bt-cmd[data-coach-focus='energy'] .epips { position: relative; }
+.bt-cmd[data-coach-focus='energy'] .epips { outline: var(--bw-2) solid var(--amber); outline-offset: 2px; border-radius: var(--radius-1); animation: coach-glow 1.4s ease-in-out infinite; }
+.bt-cmd[data-coach-focus='energy'] .epips::after { content: '\25BC'; position: absolute; top: -10px; right: -4px; width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; font-size: var(--fs-xs); line-height: 1; color: var(--text-on-accent); background: var(--amber); border-radius: var(--radius-1); pointer-events: none; }
+.btn[data-coach-target]::after { top: -6px; right: -2px; }
+.bt-upcoming__list[data-coach-target] { outline-offset: 1px; }
+[data-motion='reduced'] [data-coach-target], [data-motion='reduced'] .bt-cmd[data-coach-focus='energy'] .epips { animation: none; outline-style: dashed; box-shadow: 0 0 0 2px var(--amber-soft); }

@@ -1,0 +1,16 @@
+# Cốt truyện, bản đồ và chuẩn bị màn
+
+Người chơi cần hiểu đường tiến, mục tiêu, chi phí và phần thưởng trước khi chọn đánh.
+
+| Ảnh | Màn hình và trạng thái | Nguồn |
+|---|---|---|
+| [383.jpg](383.jpg) · 1550×841 | Hội thoại mở đầu — khung chân dung, người nói và dòng thoại. | [Bài gốc](https://www.bluestacks.com/blog/game-guides/one-punch-man-the-strongest/opms-beginner-guide-en.html) · [Ảnh gốc](https://cdn-www.bluestacks.com/bs-images/opm_bguide_en_01.jpg) |
+| [414.png](414.png) · 1675×941 | Hội thoại sau giao tranh — thoại phủ lên cảnh tại chỗ. | [Bài gốc](https://gamingph.com/2020/05/one-punch-man-the-strongest-gameplay-overview-pre-registration-exceeds-3-million/) · [Ảnh gốc](https://i0.wp.com/gamingph.com/wp-content/uploads/2020/05/image-69.png) |
+| [385.jpg](385.jpg) · 1550×841 | Bản đồ khám phá — cụm địa điểm và tuyến di chuyển. | [Bài gốc](https://www.bluestacks.com/blog/game-guides/one-punch-man-the-strongest/opms-beginner-guide-en.html) · [Ảnh gốc](https://cdn-www.bluestacks.com/bs-images/opm_bguide_en_03.jpg) |
+| [415.png](415.png) · 1676×939 | Bản đồ thế giới — khu chưa khám phá bị che và cụm mốc đang mở. | [Bài gốc](https://gamingph.com/2020/05/one-punch-man-the-strongest-gameplay-overview-pre-registration-exceeds-3-million/) · [Ảnh gốc](https://i2.wp.com/gamingph.com/wp-content/uploads/2020/05/image-74.png) |
+| [118.jpg](118.jpg) · 972×547 | Vùng bản đồ khác — mốc trên địa hình và thanh truy cập thử thách. | [Bài gốc](https://jonooit.com/2020/07/27/panduan-talent-perfection-one-punch-man-the-strongest/) · [Ảnh gốc](https://jonooit.com/wp-content/uploads/2020/07/panduantalentperfectiononepunchmanthestrongest1.jpg) |
+| [352.jpg](352.jpg) · 958×538 | Cửa vào Boss Challenge — vị trí thử thách trên bản đồ. | [Bài gốc](https://jonooit.com/2020/07/04/panduan-exploration-map-boss-challenge-one-punch-man-the-strongest/) · [Ảnh gốc](https://jonooit.com/wp-content/uploads/2020/07/panduanexplorationmapbosschallengeonepunchmanthestrongest1.jpg) |
+| [351.jpg](351.jpg) · 958×538 | Chi tiết boss — chọn boss, xem vật phẩm và vào đánh. | [Bài gốc](https://jonooit.com/2020/07/04/panduan-exploration-map-boss-challenge-one-punch-man-the-strongest/) · [Ảnh gốc](https://jonooit.com/wp-content/uploads/2020/07/panduanexplorationmapbosschallengeonepunchmanthestrongest.jpg) |
+| [354.jpg](354.jpg) · 956×538 | Chi tiết boss đã mở quét — nút Sweep và Challenge. | [Bài gốc](https://jonooit.com/2020/07/18/panduan-boss-challenge-fitur-quick-clear-one-punch-man-the-strongest/) · [Ảnh gốc](https://jonooit.com/wp-content/uploads/2020/07/panduanbosschallengequickclearonepunchmanthestrongest2.jpg) |
+| [356.jpg](356.jpg) · 956×538 | Kết quả quét nhanh — vật phẩm nhận được và nút chạy lại. | [Bài gốc](https://jonooit.com/2020/07/18/panduan-boss-challenge-fitur-quick-clear-one-punch-man-the-strongest/) · [Ảnh gốc](https://jonooit.com/wp-content/uploads/2020/07/panduanbosschallengequickclearonepunchmanthestrongest1.jpg) |
+| [357.jpg](357.jpg) · 956×538 | Xác nhận quét — thông báo chi phí trước khi thực hiện. | [Bài gốc](https://jonooit.com/2020/07/18/panduan-boss-challenge-fitur-quick-clear-one-punch-man-the-strongest/) · [Ảnh gốc](https://jonooit.com/wp-content/uploads/2020/07/panduanbosschallengequickclearonepunchmanthestrongest.jpg) |

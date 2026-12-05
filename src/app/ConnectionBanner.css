@@ -1,0 +1,8 @@
+.connbanner {
+  position: sticky; top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px)); z-index: var(--z-sticky);
+  display: flex; align-items: center; justify-content: center; gap: var(--sp-2);
+  min-height: 40px; padding: 4px var(--sp-3); font-size: 14px; line-height: 20px; font-weight: 600;
+  color: var(--text); /* nền nhạt pha trên --bg-0 ĐẶC (dải sticky nằm đè nội dung khi trang cuộn) */
+  background: linear-gradient(var(--danger-soft), var(--danger-soft)), var(--bg-0); border-bottom: 1px dashed var(--danger);
+}
+.connbanner > svg { flex: none; color: var(--danger); }

@@ -1,0 +1,24 @@
+/* Màn Trạm Tiếp Tế (bản đáp ứng): một cột, không cuộn ngang, không hoạt ảnh ngoài chuyển màu. */
+.mt-screen--supply { max-width: 720px; margin-inline: auto; }
+.sl-card { min-width: 0; }
+.panel > .sl-card__body { display: flex; flex-direction: column; gap: var(--sp-3); min-width: 0; }
+.sl-stored {
+  display: flex; align-items: center; gap: var(--sp-2); margin: 0;
+  font-size: var(--fs-3xl); font-weight: 800; line-height: 1.1; color: var(--text); font-variant-numeric: tabular-nums;
+}
+.sl-stored > svg { color: var(--amber); flex: none; }
+.sl-meter .meter__track { height: 14px; }
+.sl-chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); min-width: 0; }
+.sl-chips--col { flex-direction: column; align-items: flex-start; }
+.sl-rate { margin: 0; font-size: var(--fs-md); color: var(--text); }
+.sl-rate__hint { display: block; margin-top: var(--sp-1); font-size: var(--fs-sm); color: var(--text-dim); }
+.sl-status { margin: 0; min-height: 24px; font-size: var(--fs-md); }
+.sl-contents { display: flex; flex-direction: column; gap: var(--sp-2); }
+.sl-contents__label { font-size: var(--fs-sm); color: var(--text-dim); }
+.sl-next { font-size: var(--fs-md); font-weight: 700; font-variant-numeric: tabular-nums; }
+.sl-note { margin: 0; font-size: var(--fs-sm); }
+.sl-locked { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-2); }
+.sl-locked__title { font-size: var(--fs-lg); }
+.sl-locked__reason { margin: 0; font-weight: 700; }
+.sl-locked__preview { margin: 0; color: var(--text-dim); }
+.sl-locked .btn { align-self: stretch; }

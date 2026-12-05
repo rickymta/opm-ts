@@ -1,0 +1,580 @@
+/* Lớp VFX trận đấu: chỉ transform/opacity; hình học đến từ CSS custom properties đo bằng JS. */
+.vfx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 6;
+}
+
+/* ───────── Kỹ năng ───────── */
+.vfx-skill {
+  position: absolute;
+  inset: 0;
+  --c: var(--signal);
+  --c2: var(--text);
+}
+.vfx-f--strike { --c: var(--signal); --c2: var(--text); }
+.vfx-f--beam { --c: var(--signal); --c2: var(--text); }
+.vfx-f--spin { --c: var(--signal); --c2: var(--text); }
+.vfx-f--drill { --c: var(--amber); --c2: var(--energy); }
+.vfx-f--wave { --c: var(--signal); --c2: var(--shield); }
+.vfx-f--mist { --c: var(--shield); --c2: var(--shield); }
+.vfx-f--heal { --c: var(--ok); --c2: var(--shield); }
+.vfx-f--shield { --c: var(--shield); --c2: var(--signal); }
+.vfx-f--sweep { --c: var(--text); --c2: var(--signal); }
+.vfx-f--spore { --c: color-mix(in srgb, var(--ok) 55%, var(--energy)); --c2: var(--energy); }
+.vfx-f--pulse { --c: color-mix(in srgb, var(--signal) 55%, var(--danger)); --c2: var(--text); }
+.vfx-f--slam { --c: var(--amber); --c2: var(--danger); }
+/* Hỗ trợ (đích cùng phe / self): sắc xanh ngọc – xanh dương */
+.vfx-skill.vfx-tone--sup { --c: var(--ok); --c2: var(--shield); }
+.vfx-skill.vfx-tone--sup.vfx-f--shield { --c: var(--shield); --c2: var(--signal); }
+
+/* Ô bị ảnh hưởng: nháy + bracket */
+.vfx-cell {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+}
+.vfx-cell__flash {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-2);
+  background: color-mix(in srgb, var(--c) 38%, transparent);
+  opacity: 0;
+  animation: vfx-flash calc(var(--vfx-dur) * 0.45) ease-out var(--d, 0ms) both;
+}
+.vfx-cell__bracket {
+  position: absolute;
+  inset: -2px;
+  opacity: 0;
+  --b: var(--c);
+  background:
+    linear-gradient(var(--b), var(--b)) 0 0 / 11px 2px no-repeat,
+    linear-gradient(var(--b), var(--b)) 0 0 / 2px 11px no-repeat,
+    linear-gradient(var(--b), var(--b)) 100% 0 / 11px 2px no-repeat,
+    linear-gradient(var(--b), var(--b)) 100% 0 / 2px 11px no-repeat,
+    linear-gradient(var(--b), var(--b)) 0 100% / 11px 2px no-repeat,
+    linear-gradient(var(--b), var(--b)) 0 100% / 2px 11px no-repeat,
+    linear-gradient(var(--b), var(--b)) 100% 100% / 11px 2px no-repeat,
+    linear-gradient(var(--b), var(--b)) 100% 100% / 2px 11px no-repeat;
+  filter: drop-shadow(0 0 3px var(--c));
+  animation: vfx-bracket calc(var(--vfx-dur) * 0.6) ease-out var(--d, 0ms) both;
+}
+@keyframes vfx-flash {
+  0% { opacity: 0; }
+  25% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes vfx-bracket {
+  0% { opacity: 0; transform: scale(1.18); }
+  18% { opacity: 1; transform: scale(1); }
+  75% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Đầu đạn bay (single / spin / drill) */
+.vfx-head {
+  position: absolute;
+  left: var(--x0);
+  top: var(--y0);
+  width: 0;
+  height: 0;
+  animation: vfx-fly calc(var(--vfx-dur) * 0.6) cubic-bezier(0.35, 0, 0.75, 0.6) both;
+}
+.vfx-shape--single .vfx-head { animation-duration: calc(var(--vfx-dur) * 0.5); }
+.vfx-head__body {
+  position: absolute;
+  width: var(--sz);
+  height: var(--sz);
+  left: calc(var(--sz) * -0.5);
+  top: calc(var(--sz) * -0.5);
+  transform: rotate(var(--rot));
+  color: var(--c);
+  filter: drop-shadow(0 0 6px var(--c));
+}
+.vfx-head__body svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.vfx-f--wave .vfx-head__body,
+.vfx-f--sweep .vfx-head__body { width: calc(var(--sz) * 1.5); height: calc(var(--sz) * 1.5); left: calc(var(--sz) * -0.75); top: calc(var(--sz) * -0.75); opacity: 0.8; }
+.vfx-spin { animation: vfx-rot 0.32s linear infinite; }
+.vfx-drill-ln { animation: vfx-dash 0.25s linear infinite; }
+@keyframes vfx-fly {
+  0% { transform: translate(0, 0); opacity: 0; }
+  10% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+}
+@keyframes vfx-rot { to { transform: rotate(360deg); } }
+@keyframes vfx-dash { to { stroke-dashoffset: -14; } }
+
+/* Tia beam */
+.vfx-tracer {
+  position: absolute;
+  left: var(--x0);
+  top: var(--y0);
+  width: var(--len);
+  height: 3px;
+  margin-top: -1.5px;
+  transform-origin: 0 50%;
+  transform: rotate(var(--rot)) scaleX(0);
+  background: linear-gradient(90deg, transparent, var(--c) 25%, var(--c2));
+  box-shadow: 0 0 8px 2px var(--c);
+  border-radius: 2px;
+  animation: vfx-trace calc(var(--vfx-dur) * 0.6) ease-out both;
+}
+.vfx-small .vfx-tracer { height: 2px; }
+@keyframes vfx-trace {
+  0% { transform: rotate(var(--rot)) scaleX(0); opacity: 1; }
+  40% { transform: rotate(var(--rot)) scaleX(1); opacity: 1; }
+  100% { transform: rotate(var(--rot)) scaleX(1); opacity: 0; }
+}
+
+/* Dải quét dọc cột / hàng */
+.vfx-band {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  border-radius: var(--radius-2);
+  background: linear-gradient(var(--grad), transparent 15%, color-mix(in srgb, var(--c) 55%, transparent) 70%, var(--c2) 97%, transparent 100%);
+  animation: vfx-sweep calc(var(--vfx-dur) * 0.6) ease-in-out both;
+}
+.vfx-f--beam .vfx-band {
+  background: linear-gradient(var(--grad), transparent 42%, var(--c) 48%, var(--c2) 50%, var(--c) 52%, transparent 58%);
+  box-shadow: 0 0 10px var(--c);
+}
+.vfx-f--wave .vfx-band {
+  scale: 1.3 1.3;
+  background: linear-gradient(var(--grad), transparent 5%, color-mix(in srgb, var(--c) 30%, transparent) 60%, color-mix(in srgb, var(--c2) 70%, transparent) 92%, transparent 100%);
+}
+.vfx-f--sweep .vfx-band {
+  scale: 1.5 1.5;
+  border-radius: 50%;
+  background: linear-gradient(var(--grad), transparent 20%, color-mix(in srgb, var(--c) 45%, transparent) 65%, var(--c) 90%, transparent 100%);
+}
+.vfx-f--pulse .vfx-band {
+  background:
+    repeating-linear-gradient(var(--grad), transparent 0 5px, color-mix(in srgb, var(--c) 70%, transparent) 5px 7px),
+    linear-gradient(var(--grad), transparent 30%, color-mix(in srgb, var(--c2) 40%, transparent) 90%, transparent);
+}
+.vfx-small .vfx-band { opacity: 0.8; }
+@keyframes vfx-sweep {
+  0% { transform: translate(0, 0); opacity: 0; }
+  14% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+}
+
+/* Xung lan toàn lưới */
+.vfx-pulse {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  border-radius: var(--radius-3);
+  border: 2px solid var(--c);
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--c) 32%, transparent), transparent 72%);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--c) 60%, transparent) inset;
+  animation: vfx-pulse calc(var(--vfx-dur) * 0.65) ease-out both;
+}
+.vfx-f--mist .vfx-pulse { border-color: transparent; background: radial-gradient(ellipse at center, color-mix(in srgb, var(--c) 40%, transparent), transparent 70%); animation-duration: calc(var(--vfx-dur) * 0.9); }
+.vfx-f--pulse .vfx-pulse { border-style: dashed; }
+.vfx-f--slam .vfx-pulse { border-width: 4px; }
+@keyframes vfx-pulse {
+  0% { transform: scale(0.15); opacity: 0.95; }
+  100% { transform: scale(1.04); opacity: 0; }
+}
+
+/* Vòng thu lại quanh người dùng (self) */
+.vfx-selfring {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  border-radius: 50%;
+  border: 2px solid var(--c);
+  box-shadow: 0 0 10px var(--c);
+  animation: vfx-selfring calc(var(--vfx-dur) * 0.6) ease-in both;
+}
+@keyframes vfx-selfring {
+  0% { transform: scale(2.2); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0; }
+}
+
+/* Trang trí tại ô */
+.vfx-deco {
+  position: absolute;
+  left: var(--cx);
+  top: var(--cy);
+  width: 0;
+  height: 0;
+}
+.vfx-ring {
+  position: absolute;
+  left: calc(var(--cs) * -0.5);
+  top: calc(var(--cs) * -0.5);
+  width: var(--cs);
+  height: var(--cs);
+  border: 2px solid var(--c);
+  border-radius: 50%;
+  opacity: 0;
+  animation: vfx-ring calc(var(--vfx-dur) * 0.4) ease-out var(--d, 0ms) both;
+}
+.vfx-ring--wide { left: calc(var(--cs) * -0.8); width: calc(var(--cs) * 1.6); top: calc(var(--cs) * -0.3); height: calc(var(--cs) * 0.6); background: color-mix(in srgb, var(--c) 18%, transparent); }
+.vfx-ring--shock { border-width: 4px; border-color: var(--c2); animation-delay: calc(var(--d, 0ms) + var(--vfx-dur) * 0.16); animation-duration: calc(var(--vfx-dur) * 0.34); }
+.vfx-small .vfx-ring { border-width: 1.5px; }
+@keyframes vfx-ring {
+  0% { transform: scale(0.3); opacity: 1; }
+  100% { transform: scale(1.2); opacity: 0; }
+}
+.vfx-deco i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  animation: vfx-burst calc(var(--vfx-dur) * 0.4) ease-out calc(var(--d, 0ms) + var(--pd, 0ms)) both;
+}
+@keyframes vfx-burst {
+  0% { opacity: 1; transform: rotate(var(--a, 0deg)) translateX(2px); }
+  100% { opacity: 0; transform: rotate(var(--a, 0deg)) translateX(var(--r, 24px)); }
+}
+.vfx-f--strike .vfx-deco i { width: 9px; height: 2px; margin-top: -1px; background: var(--c2); box-shadow: 0 0 4px var(--c); transform-origin: 0 50%; }
+.vfx-f--drill .vfx-deco i { width: 6px; height: 2px; margin-top: -1px; background: var(--c); box-shadow: 0 0 4px var(--c2); }
+.vfx-f--spin .vfx-deco i { width: 5px; height: 5px; margin: -2px; background: var(--c2); border-radius: 1px; }
+.vfx-f--sweep .vfx-deco i { width: 12px; height: 2px; margin-top: -1px; background: var(--c2); }
+.vfx-f--pulse .vfx-deco i { width: 11px; height: 2px; margin-top: -1px; background: var(--c2); box-shadow: 0 0 4px var(--c); transform: skewX(-40deg); }
+.vfx-f--heal .vfx-deco i {
+  width: 14px; height: 14px; margin-left: calc(var(--ox) - 7px); color: var(--c);
+  animation-name: vfx-rise2;
+  animation-duration: calc(var(--vfx-dur) * 0.6);
+}
+.vfx-f--heal .vfx-deco i::before { content: '+'; position: absolute; inset: 0; font: 800 16px/14px var(--font); text-align: center; text-shadow: 0 0 4px var(--c); }
+.vfx-f--mist .vfx-deco i {
+  width: 26px; height: 26px; margin: -13px 0 0 calc(var(--ox) - 13px); border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--c) 55%, transparent), transparent 70%);
+  animation-name: vfx-mist;
+  animation-duration: calc(var(--vfx-dur) * 0.8);
+}
+.vfx-f--spore .vfx-deco i {
+  width: 5px; height: 5px; margin: -2px; border-radius: 50%; background: var(--c);
+  animation-name: vfx-spore;
+  animation-duration: calc(var(--vfx-dur) * 0.55);
+}
+.vfx-small .vfx-deco i { transform-origin: 0 50%; }
+@keyframes vfx-rise2 {
+  0% { opacity: 0; transform: translateY(8px); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-36px); }
+}
+@keyframes vfx-mist {
+  0% { opacity: 0; transform: scale(0.5); }
+  30% { opacity: 0.75; }
+  100% { opacity: 0; transform: translateY(-8px) scale(1.7); }
+}
+@keyframes vfx-spore {
+  0% { opacity: 1; transform: rotate(var(--a)) translateX(2px); }
+  55% { opacity: 1; transform: rotate(var(--a)) translateX(var(--r)); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateX(var(--r)) translateY(-14px); }
+}
+.vfx-hexplate {
+  position: absolute;
+  left: calc(var(--cs) * -0.45);
+  top: calc(var(--cs) * -0.45);
+  width: calc(var(--cs) * 0.9);
+  height: calc(var(--cs) * 0.9);
+  color: var(--c);
+  opacity: 0;
+  filter: drop-shadow(0 0 4px var(--c));
+  animation: vfx-hexplate calc(var(--vfx-dur) * 0.5) ease-out var(--d, 0ms) both;
+}
+@keyframes vfx-hexplate {
+  0% { opacity: 0; transform: scale(0.4) rotate(40deg); }
+  45% { opacity: 1; transform: scale(1) rotate(0deg); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.06); }
+}
+.vfx-slam {
+  position: absolute;
+  left: calc(var(--cs) * -0.4);
+  top: calc(var(--cs) * -0.4);
+  width: calc(var(--cs) * 0.8);
+  height: calc(var(--cs) * 0.8);
+  border-radius: var(--radius-2);
+  background: linear-gradient(180deg, var(--c2), var(--c));
+  box-shadow: 0 0 12px var(--c);
+  opacity: 0;
+  animation: vfx-slam calc(var(--vfx-dur) * 0.2) cubic-bezier(0.6, 0, 1, 0.8) var(--d, 0ms) both;
+}
+@keyframes vfx-slam {
+  0% { opacity: 0; transform: translateY(-90px) scaleY(1.4); }
+  25% { opacity: 1; }
+  85% { opacity: 1; transform: translateY(0) scaleY(1); }
+  100% { opacity: 0; transform: translateY(2px) scale(1.15, 0.7); }
+}
+
+/* Chế độ giảm chuyển động: chỉ nháy ô ≤150ms */
+.vfx-rflash {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  border-radius: var(--radius-2);
+  outline: 2px solid var(--c);
+  background: color-mix(in srgb, var(--c) 32%, transparent);
+  opacity: 0;
+  animation: vfx-rflash 150ms linear both;
+}
+@keyframes vfx-rflash {
+  0% { opacity: 0; }
+  30% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ───────── Số nổi / nhãn / thẻ trạng thái ───────── */
+.vfx-pop {
+  position: absolute;
+  left: var(--px);
+  top: var(--py);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+  font-family: var(--font);
+  font-weight: 800;
+  line-height: 1.1;
+  transform: translate(-50%, -50%);
+  animation: vfx-rise var(--fdur, 800ms) ease-out var(--lane-d, 0ms) both;
+  z-index: 2;
+}
+.vfx-pop--r { animation-name: vfx-fade; }
+@keyframes vfx-rise {
+  0% { opacity: 0; transform: translate(-50%, calc(-50% + 6px)) scale(0.7); }
+  14% { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+  26% { transform: translate(-50%, -50%) scale(1); }
+  74% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, calc(-50% - 30px)); }
+}
+@keyframes vfx-fade {
+  0% { opacity: 0; transform: translate(-50%, -50%); }
+  20% { opacity: 1; transform: translate(-50%, -50%); }
+  70% { opacity: 1; transform: translate(-50%, -50%); }
+  100% { opacity: 0; transform: translate(-50%, -50%); }
+}
+.vfx-glyph { flex: none; display: block; }
+.vfx-float { font-size: var(--fs-lg); --o: var(--bg-0); text-shadow: 1px 0 0 var(--o), -1px 0 0 var(--o), 0 1px 0 var(--o), 0 -1px 0 var(--o), 0 0 5px var(--o); }
+.vfx-float__num { font-variant-numeric: tabular-nums; font-weight: 800; letter-spacing: 0.02em; }
+.vfx-float--damage { color: var(--danger); }
+.vfx-float--corrode { color: color-mix(in srgb, var(--amber) 55%, var(--ok)); }
+.vfx-float--heal { color: var(--ok); }
+.vfx-float--shield { color: var(--shield); }
+.vfx-float--fortify { color: var(--amber); font-size: var(--fs-xl); }
+.vfx-float--chip {
+  color: var(--shield);
+  font-size: var(--fs-sm);
+  padding: 1px 7px 1px 5px;
+  border: 1px solid var(--shield);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-0) 78%, transparent);
+  text-shadow: none;
+}
+.vfx-float--fortify { padding: 0 6px; border: 1px solid var(--amber); border-radius: 999px; background: color-mix(in srgb, var(--bg-0) 70%, transparent); }
+
+.vfx-label,
+.vfx-tag {
+  font-size: var(--fs-xs);
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--lc, var(--line-strong));
+  background: color-mix(in srgb, var(--bg-1) 90%, transparent);
+  color: var(--lc, var(--text));
+  box-shadow: var(--shadow-1);
+}
+.vfx-label--neutral { --lc: var(--text-dim); }
+.vfx-label--danger { --lc: var(--danger); }
+.vfx-label--amber { --lc: var(--amber); }
+.vfx-label--ok { --lc: var(--ok); }
+.vfx-label--shield { --lc: var(--shield); }
+.vfx-tag { gap: 4px; animation-name: vfx-tagpop; }
+.vfx-tag.vfx-pop--r { animation-name: vfx-fade; }
+.vfx-tag--neg { --lc: var(--amber); background: color-mix(in srgb, var(--danger) 18%, var(--bg-1)); }
+.vfx-tag--pos { --lc: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--bg-1)); }
+/* Trạng thái hết hạn: mờ + gạch ngang + dấu × (không chỉ dựa vào màu) */
+.vfx-tag--expired { --lc: var(--text-dim); background: color-mix(in srgb, var(--bg-1) 90%, transparent); opacity: 0.8; }
+.vfx-tag--expired .vfx-tag__name { text-decoration: line-through; text-decoration-thickness: 2px; }
+.vfx-tag__x { font-weight: 800; line-height: 1; }
+@keyframes vfx-tagpop {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
+  16% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+  28% { transform: translate(-50%, -50%) scale(1); }
+  78% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, calc(-50% - 10px)) scale(1); }
+}
+
+/* ───────── fx trên đơn vị ───────── */
+.vfx-fx {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+}
+.vfx-fx--reticle { color: var(--danger); }
+.vfx-fx--shieldBreak { color: var(--shield); }
+.vfx-fx--hex { color: var(--shield); }
+.vfx-fx--hexFortify { color: var(--amber); }
+.vfx-fx--sparkle { color: var(--ok); }
+.vfx-fx--koFall { color: var(--danger); }
+.vfx-fx--warn { color: var(--amber); }
+.vfx-fx--sputter { color: var(--amber); }
+.vfx-fx svg { position: absolute; left: 50%; top: 50%; translate: -50% -50%; overflow: visible; }
+.vfx-fx--reticle svg { width: calc(min(var(--w), var(--h)) * 0.85); height: calc(min(var(--w), var(--h)) * 0.85); filter: drop-shadow(0 0 4px currentColor); animation: vfx-reticle calc(var(--fdur) * 0.5) ease-out both; }
+@keyframes vfx-reticle {
+  0% { opacity: 0; transform: scale(1.9) rotate(45deg); }
+  40% { opacity: 1; transform: scale(1) rotate(0); }
+  100% { opacity: 0; transform: scale(0.95); }
+}
+.vfx-fx--shieldBreak i {
+  position: absolute; left: 50%; top: 40%; width: 8px; height: 3px; background: currentColor; transform-origin: 0 50%;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  opacity: 0;
+  animation: vfx-burst calc(var(--fdur) * 0.55) ease-out both;
+}
+.vfx-fx--hex svg, .vfx-fx--hexFortify svg {
+  position: absolute; inset: 4%; left: 4%; top: 4%; translate: none; width: 92%; height: 92%;
+  filter: drop-shadow(0 0 5px currentColor);
+  animation: vfx-hexflash calc(var(--fdur) * 0.6) ease-out both;
+}
+.vfx-fx--hexFortify svg { stroke-width: 3.5; animation-name: vfx-hexflash-big; }
+@keyframes vfx-hexflash {
+  0% { opacity: 0; transform: scale(0.75); }
+  35% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.08); }
+}
+@keyframes vfx-hexflash-big {
+  0% { opacity: 0; transform: scale(0.7); }
+  35% { opacity: 1; transform: scale(1.06); }
+  100% { opacity: 0; transform: scale(1.22); }
+}
+.vfx-fx--sparkle i, .vfx-fx--koFall i, .vfx-fx--sputter i { position: absolute; opacity: 0; }
+.vfx-fx--sparkle i {
+  left: calc(50% + var(--ox)); bottom: 25%; width: 6px; height: 6px; background: currentColor;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  scale: 1.8;
+  animation: vfx-rise2 calc(var(--fdur) * 0.6) ease-out var(--pd, 0ms) both;
+}
+.vfx-fx--koFall b { position: absolute; inset: 0; border-radius: var(--radius-2); background: var(--danger); opacity: 0; animation: vfx-flicker calc(var(--fdur) * 0.6) steps(1, end) both; }
+.vfx-fx--koFall i { left: calc(50% + var(--ox)); top: 40%; width: 4px; height: 4px; background: var(--amber); box-shadow: 0 0 4px var(--amber); animation: vfx-fall calc(var(--fdur) * 0.6) ease-in var(--pd, 0ms) both; }
+@keyframes vfx-flicker {
+  0% { opacity: 0.55; } 15% { opacity: 0; } 30% { opacity: 0.45; } 45% { opacity: 0.05; } 60% { opacity: 0.35; } 100% { opacity: 0; }
+}
+@keyframes vfx-fall {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(46px); }
+}
+.vfx-fx--warn b { position: absolute; inset: -3px; border: 2px solid currentColor; border-radius: var(--radius-2); box-shadow: 0 0 8px currentColor; opacity: 0; animation: vfx-ping calc(var(--fdur) * 0.42) ease-out both; }
+.vfx-fx--warn .vfx-fx__second { animation-delay: calc(var(--fdur) * 0.36); }
+@keyframes vfx-ping {
+  0% { opacity: 1; transform: scale(0.94); }
+  100% { opacity: 0; transform: scale(1.22); }
+}
+.vfx-fx--sputter svg { width: 60%; height: 60%; animation: vfx-flicker calc(var(--fdur) * 0.5) steps(1, end) both; filter: drop-shadow(0 0 3px currentColor); }
+.vfx-fx--sputter i { left: calc(50% + var(--ox)); top: 35%; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle, var(--text-dim), transparent 70%); animation: vfx-mist calc(var(--fdur) * 0.6) ease-out var(--pd, 0ms) both; }
+.vfx-fx--r { outline: 2px solid currentColor; border-radius: var(--radius-2); background: color-mix(in srgb, currentColor 25%, transparent); opacity: 0; animation: vfx-rflash 150ms linear both; }
+
+.vfx-summon { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); }
+.vfx-summon i {
+  position: absolute; inset: 0; border: 2px dashed var(--signal); border-radius: var(--radius-2); opacity: 0;
+  box-shadow: 0 0 10px var(--signal);
+  animation: vfx-build calc(var(--fdur) * 0.6) ease-out both;
+}
+.vfx-summon i + i { inset: 6px; animation-delay: calc(var(--fdur) * 0.12); border-style: solid; }
+.vfx-summon--r i { animation: vfx-rflash 150ms linear both; }
+@keyframes vfx-build {
+  0% { opacity: 0; transform: scale(1.5); }
+  45% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.98); }
+}
+
+/* ───────── Banner (thanh tín hiệu) ───────── */
+.vfx-banner {
+  position: absolute;
+  left: var(--cx);
+  top: var(--cy);
+  transform: translate(-50%, -50%);
+  max-width: calc(100% - 24px);
+  z-index: 3;
+  --bt: var(--signal);
+}
+.vfx-banner--amber { --bt: var(--amber); }
+.vfx-banner--ok { --bt: var(--ok); }
+.vfx-banner--danger { --bt: var(--danger); }
+.vfx-banner__bar {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 22px;
+  border-top: 2px solid var(--bt);
+  border-bottom: 2px solid var(--bt);
+  background: color-mix(in srgb, var(--bg-0) 84%, transparent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--bt) 35%, transparent);
+  animation: vfx-banner var(--vfx-dur, 900ms) ease-out both;
+}
+.vfx-banner__bar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 30%;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--bt) 55%, transparent), transparent);
+  transform: translateX(-100%);
+  animation: vfx-linesweep calc(var(--vfx-dur, 900ms) * 0.7) ease-out both;
+}
+.vfx-banner__text {
+  position: relative;
+  font-family: var(--font);
+  font-weight: 800;
+  font-size: var(--fs-xl);
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: var(--text);
+  text-shadow: 0 0 8px color-mix(in srgb, var(--bt) 60%, transparent);
+}
+.vfx-banner--small .vfx-banner__text { font-size: var(--fs-md); letter-spacing: 0.04em; }
+.vfx-banner--small .vfx-banner__bar { padding: 3px 16px; }
+.vfx-banner--large .vfx-banner__text { font-size: var(--fs-2xl); letter-spacing: 0.08em; }
+.vfx-banner--large .vfx-banner__bar { padding: 12px 34px; border-width: 3px; }
+@keyframes vfx-banner {
+  0% { opacity: 0; transform: scaleX(0.55); }
+  14% { opacity: 1; transform: scaleX(1); }
+  82% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1.04); }
+}
+@keyframes vfx-linesweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(340%); }
+}
+.vfx-banner--r .vfx-banner__bar { animation-name: vfx-bfade; }
+.vfx-banner--r .vfx-banner__bar::after { display: none; }
+@keyframes vfx-bfade {
+  0% { opacity: 0; }
+  18% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Lưới an toàn khi <html data-motion='reduced'> */
+[data-motion='reduced'] .vfx-pop { animation-name: vfx-fade; }
+[data-motion='reduced'] .vfx-banner__bar { animation-name: vfx-bfade; }
+[data-motion='reduced'] .vfx-banner__bar::after { display: none; }
+[data-motion='reduced'] .vfx-spin,
+[data-motion='reduced'] .vfx-drill-ln { animation: none; }

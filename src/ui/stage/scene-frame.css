@@ -1,0 +1,13 @@
+/* Khung cảnh chung (SceneFrame): nền z0 · thân cảnh z1 · dải đầu z2 (cao 110, nằm trên thân). Đơn vị = px thiết kế. */
+.sf { position: absolute; inset: 0; overflow: hidden; color: var(--text); }
+.sf__backdrop { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.sf__body { position: absolute; inset: 0; z-index: 1; }
+.sf__head { position: absolute; left: 0; right: 0; top: 0; height: 110px; z-index: 2; pointer-events: none; }
+.sf__titlebar { position: absolute; left: 0; top: 14px; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; pointer-events: auto; }
+.sf__titlebar .st-title { margin: 0; }
+.sf__subtitle { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: 20px; font-size: 18px; line-height: 1.2; max-width: 760px; }
+.sf__subtitle .st-chip { text-shadow: none; }
+.sf__cluster { z-index: 2; position: absolute; right: 16px; top: 14px; height: 72px; display: flex; flex-direction: row; align-items: center; gap: 12px; pointer-events: auto; }
+.sf__cluster .st-pill { margin-left: 8px; background: rgba(6, 20, 24, .86); }
+.sf__cluster .st-roundbtn, .sf-hudbtn .st-roundbtn { background: rgba(6, 20, 24, .86); }
+.sf__back .st-roundbtn { background: linear-gradient(var(--amber-hover), var(--amber-press)); border-color: var(--ink); color: var(--text-on-accent); }

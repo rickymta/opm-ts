@@ -1,0 +1,7 @@
+.unitchip { display: inline-flex; align-items: center; gap: var(--sp-2); min-width: 0; max-width: 100%; }
+.unitchip--md { min-height: 64px; }
+.unitchip__txt { display: flex; flex-direction: column; min-width: 0; }
+.unitchip__name { font-weight: 600; font-size: var(--fs-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.unitchip--sm .unitchip__name { font-size: var(--fs-xs); }
+.unitchip__meta { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); color: var(--text-dim); }
+.unitchip__boss { color: var(--amber); font-weight: 700; letter-spacing: 0.04em; }

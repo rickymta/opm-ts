@@ -1,0 +1,640 @@
+/* Thuỷ thủ đoàn + hồ sơ thuỷ thủ (đặc tả 4.5 / 4.6). Chỉ dùng biến của tokens.css (kèm dự phòng cho token mới). */
+
+/* ── Khung chính–phụ ── */
+.mt-roster__layout {
+  align-items: start;
+}
+.mt-roster__listcol,
+.mt-roster__detailcol {
+  min-width: 0;
+}
+@media (min-width: 1200px) {
+  .mt-roster__listcol {
+    grid-column: 1 / span 4;
+    position: sticky;
+    top: 88px;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(var(--app-h, 100dvh) - 120px);
+  }
+  .mt-roster__detailcol {
+    grid-column: 5 / -1;
+  }
+  .mt-roster__list-wrap {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: var(--sp-3);
+    min-height: 0;
+  }
+  .mt-roster__filters {
+    flex: 0 0 auto;
+  }
+  .mt-roster__scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: var(--sp-1);
+    margin: calc(-1 * var(--sp-1));
+    overflow-y: auto;
+  }
+}
+.mt-roster__list-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+.mt-roster__scroll {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+/* ── Danh sách ── */
+.mt-roster__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.mt-roster__heading {
+  font-size: var(--fs-lg);
+}
+.mt-roster__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mt-roster__list > li {
+  min-width: 0;
+}
+/* Danh sách toàn trang (dưới 1200): nhiều cột cho đỡ dài. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .mt-roster__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.mt-roster__card {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 72px;
+  height: 100%;
+  padding: var(--sp-2) var(--sp-3);
+  border: var(--bw-1, 1px) solid var(--line-strong);
+  border-radius: var(--radius-2);
+  background: var(--bg-1);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color var(--dur-fast), background var(--dur-fast);
+}
+.mt-roster__card:hover {
+  background: var(--bg-3);
+}
+.mt-roster__card.is-current,
+.mt-roster__card[aria-current='page'] {
+  border-left: var(--bw-3, 3px) solid var(--signal);
+  background: var(--bg-2);
+}
+.mt-roster__card--locked {
+  border-style: dashed;
+}
+.mt-roster__card > :first-child {
+  flex: 0 0 auto;
+}
+.mt-roster__body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+.mt-roster__name {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  line-height: var(--lh-ui, 1.25);
+}
+.mt-roster__title {
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+}
+.mt-roster__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-2);
+}
+.mt-roster__level {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+.mt-roster__source {
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+}
+.mt-roster__cost {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  color: var(--amber);
+  font-size: var(--fs-sm);
+}
+.mt-roster__go {
+  flex: 0 0 auto;
+  color: var(--text-dim);
+}
+
+/* ── Giữ chỗ chi tiết (≥ 1200, chưa chọn ai) ── */
+.mt-roster__placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-6) var(--sp-5);
+  border: var(--bw-1, 1px) dashed var(--line-strong);
+  border-radius: var(--radius-3);
+  background: var(--bg-1);
+  color: var(--text-dim);
+  text-align: center;
+}
+.mt-roster__placeholder-title {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+.mt-roster__placeholder-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-1) var(--sp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+}
+
+/* ── Tìm & lọc ── */
+.mt-roster__filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.mt-roster__searchbox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+.mt-roster__searchlabel {
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.mt-roster__search,
+.mt-hero__select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--tap);
+  padding: 0 var(--sp-3);
+  border: var(--bw-1, 1px) solid var(--line-strong);
+  border-radius: var(--radius-2);
+  background: var(--bg-1);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-md);
+}
+.mt-roster__chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+/* Chip vai trò: cuộn ngang khi thiếu chỗ (đệm để vòng focus không bị cắt). */
+.mt-roster__chips--scroll {
+  flex-wrap: nowrap;
+  padding: var(--sp-1);
+  margin: calc(-1 * var(--sp-1));
+  overflow-x: auto;
+}
+.mt-roster__chips--scroll > .mt-roster__chip {
+  flex: 0 0 auto;
+}
+.mt-roster__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-height: var(--tap);
+  padding: 0 var(--sp-3);
+  border: var(--bw-1, 1px) solid var(--line-strong);
+  border-radius: 22px;
+  background: var(--bg-1);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  transition: border-color var(--dur-fast), background var(--dur-fast);
+}
+.mt-roster__chip:hover {
+  background: var(--bg-3);
+}
+.mt-roster__chip[aria-pressed='true'] {
+  border: var(--bw-2, 2px) solid var(--signal);
+  background: var(--signal-soft);
+  font-weight: 700;
+}
+.mt-roster__count {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+}
+
+/* ── Hồ sơ thuỷ thủ ── */
+.mt-hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+@media (min-width: 1200px) {
+  .mt-hero {
+    gap: var(--sp-5);
+  }
+}
+.mt-hero__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  min-height: var(--tap);
+}
+.mt-hero__pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-left: auto;
+}
+.mt-hero__profile {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  grid-template-areas:
+    'portrait head'
+    'tags tags'
+    'lore lore';
+  gap: var(--sp-3) var(--sp-4);
+  align-items: start;
+  min-width: 0;
+}
+@media (min-width: 768px) {
+  .mt-hero__profile {
+    grid-template-columns: 160px minmax(0, 1fr);
+    grid-template-areas:
+      'portrait head'
+      'portrait tags'
+      'portrait lore';
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--sp-5);
+    min-height: 176px;
+  }
+}
+.mt-hero__portrait {
+  grid-area: portrait;
+}
+.mt-hero__head {
+  grid-area: head;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+.mt-hero__name {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: var(--lh-tight, 1.2);
+  overflow-wrap: anywhere;
+}
+@media (min-width: 768px) {
+  .mt-hero__name {
+    font-size: var(--fs-2xl);
+  }
+}
+.mt-hero__name:focus-visible {
+  outline: var(--bw-2, 2px) solid var(--focus, var(--text));
+  outline-offset: 2px;
+}
+.mt-hero__title {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--fs-md);
+}
+.mt-hero__tags {
+  grid-area: tags;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.mt-hero__lore {
+  grid-area: lore;
+  display: -webkit-box;
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body, 1.5);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+}
+
+/* Cụm nâng cấp / nguồn mở khoá */
+.mt-hero__upgrade {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.mt-hero__level {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: 700;
+}
+.mt-hero__levelbtn {
+  width: 100%;
+  max-width: 100%;
+}
+@media (min-width: 768px) {
+  .mt-hero__levelbtn {
+    width: 360px;
+  }
+}
+.mt-hero__cost {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  margin-left: var(--sp-2);
+}
+.mt-hero__reason {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  margin: 0;
+  color: var(--text);
+  font-size: var(--fs-sm);
+}
+.mt-hero__reason[hidden] {
+  display: none;
+}
+.mt-hero__reason svg {
+  flex: 0 0 auto;
+  color: var(--danger);
+}
+.mt-hero__reason.is-max svg {
+  color: var(--ok);
+}
+.mt-hero__have {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+}
+.mt-hero__source {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-2);
+  font-size: var(--fs-md);
+}
+.mt-hero__done {
+  margin: 0;
+  color: var(--ok);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.mt-hero__done:empty {
+  display: none;
+}
+.mt-hero__earn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.mt-hero__earnlabel {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.mt-hero__earnlinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.mt-hero__sourcestatus {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  min-width: 0;
+  margin: 0;
+  color: var(--text);
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+.mt-hero__sourcestatus svg {
+  flex: 0 0 auto;
+  color: var(--amber);
+}
+
+/* Bảng chỉ số / so sánh */
+.mt-hero__tablewrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.mt-hero__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-md);
+}
+.mt-hero__table caption {
+  padding-bottom: var(--sp-2);
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+  text-align: left;
+}
+.mt-hero__table th,
+.mt-hero__table td {
+  padding: var(--sp-2);
+  border-bottom: var(--bw-1, 1px) solid var(--line);
+  text-align: right;
+}
+.mt-hero__table th:first-child,
+.mt-hero__table td:first-child {
+  text-align: left;
+}
+.mt-hero__table thead th {
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.mt-hero__statname {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  font-weight: 600;
+}
+.mt-hero__delta {
+  margin-left: var(--sp-1);
+  color: var(--ok);
+  font-weight: 600;
+}
+.mt-hero__delta.is-zero {
+  color: var(--text-dim);
+}
+.mt-hero__comparepick {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  margin-bottom: var(--sp-3);
+}
+.mt-hero__comparelabel {
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+.mt-hero__cmp {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  font-weight: 600;
+}
+.mt-hero__cmp--more {
+  color: var(--ok);
+}
+.mt-hero__cmp--less {
+  color: var(--danger);
+}
+.mt-hero__cmp--equal {
+  color: var(--text-dim);
+}
+.mt-hero__comparenote {
+  margin: var(--sp-2) 0;
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+}
+.mt-hero__comparemeta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin: 0 0 var(--sp-3);
+  padding: 0;
+  list-style: none;
+}
+.mt-hero__comparemeta li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.mt-hero__tablewrap .mt-hero__table {
+  min-width: 420px;
+}
+.mt-hero__tablewrap[data-testid='hero-stats'] .mt-hero__table {
+  min-width: 0;
+}
+
+/* Kỹ năng */
+.mt-hero__skills {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mt-hero__skill {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+  padding: var(--sp-3);
+  border: var(--bw-1, 1px) solid var(--line);
+  border-left: var(--bw-3, 3px) solid var(--signal-dim);
+  border-radius: var(--radius-2);
+  background: var(--bg-2);
+}
+.mt-hero__skillhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.mt-hero__skillname {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+.mt-hero__skilldesc {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body, 1.5);
+}
+.mt-hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+}
+.mt-hero__facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+.mt-hero__facts svg {
+  flex: 0 0 auto;
+  color: var(--signal);
+}
+.mt-hero__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.mt-hero__pos {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  min-width: 0;
+  margin: 0;
+  color: var(--signal);
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+
+/* Giảm chuyển động: không chuyển động nào ở màn này ngoài đổi màu viền → tắt hẳn. */
+[data-motion='reduced'] .mt-roster__card,
+[data-motion='reduced'] .mt-roster__chip {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt-roster__card,
+  .mt-roster__chip {
+    transition: none;
+  }
+}

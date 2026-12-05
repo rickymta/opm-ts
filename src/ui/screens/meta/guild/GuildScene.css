@@ -1,0 +1,43 @@
+/* Cảnh Bang Hội: đơn vị = px thiết kế (sân khấu 1600 × 900–1000). Dải đầu 0–110 thuộc SceneFrame. */
+.sf--guild .num { font-variant-numeric: tabular-nums; }
+
+/* tab: nằm TRÊN thân tab (thân phủ cả sân khấu để toạ độ đặc tả dùng nguyên) */
+.sf--guild .gd-tabs { position: absolute; left: 24px; top: 122px; z-index: 2; }
+.sf--guild .gd-hall { position: absolute; inset: 0; z-index: 1; }
+.sf--guild .gd-panel { position: absolute; inset: 0; }
+
+/* cửa sổ khoá / tải / lỗi */
+.sf--guild .gd-dim { position: absolute; inset: 0; background: rgba(4, 14, 18, .55); }
+.sf--guild .gd-locked, .sf--guild .gd-state { width: 640px; }
+.sf--guild .gd-locked__body { display: flex; flex-direction: column; gap: 16px; }
+.sf--guild .gd-locked__text { margin: 0; font-size: 18px; line-height: 1.45; color: var(--text); }
+.sf--guild .gd-locked__reason { display: flex; align-items: flex-start; gap: 12px; margin: 0; font-size: 24px; line-height: 1.3; font-weight: 900; color: var(--amber); }
+.sf--guild .gd-locked__reason > svg { flex: none; margin-top: 2px; }
+.sf--guild .gd-locked__chip { align-self: flex-start; }
+.sf--guild .gd-locked__cta.st-cta { align-self: stretch; margin-top: 8px; }
+.sf--guild .gd-state { display: flex; flex-direction: column; gap: 14px; }
+.sf--guild .gd-state__text { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 24px; font-weight: 900; }
+.sf--guild .gd-state__hint { margin: 0; font-size: 18px; color: var(--text-dim); }
+
+/* ── PLACEHOLDER của các tab (xoá khi làm thật) ── */
+.sf--guild .gd-ph { position: absolute; left: 24px; top: 190px; width: 1552px; bottom: 24px; box-sizing: border-box; padding: 24px 28px; overflow: hidden; }
+.sf--guild .gd-ph--directory { top: 130px; }
+.sf--guild .gd-ph__cols { display: flex; gap: 40px; height: 100%; }
+.sf--guild .gd-ph__col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.sf--guild .gd-ph__col p { margin: 0; }
+.sf--guild .gd-ph__title { margin: 0; font-size: 28px; line-height: 1.2; }
+.sf--guild .gd-ph__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.sf--guild .gd-ph__list--scroll { overflow-y: auto; max-height: 560px; }
+.sf--guild .gd-ph__item { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
+.sf--guild .gd-ph__row {
+  display: flex; align-items: center; gap: 16px; width: 100%; box-sizing: border-box; min-height: 56px; padding: 6px 12px;
+  font: inherit; color: var(--ink); text-align: left; cursor: pointer; background: rgba(255, 255, 255, .35); border: 2px solid var(--ink); border-radius: 8px;
+}
+.sf--guild .gd-ph__row[aria-current='true'] { outline: 4px solid var(--brass-hi); background: rgba(255, 255, 255, .6); }
+.sf--guild .gd-ph__row:focus-visible, .sf--guild .gd-ph__link:focus-visible { outline: 4px solid var(--focus); outline-offset: 2px; }
+.sf--guild .gd-ph__name { flex: 1; min-width: 0; font-weight: 800; }
+.sf--guild .gd-ph__link { align-self: flex-start; padding: 4px 8px; font: inherit; font-weight: 800; color: var(--ink); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+.sf--guild .gd-ph__search { display: flex; gap: 8px; }
+.sf--guild .gd-ph__search input { flex: 1; min-height: 44px; padding: 4px 10px; font: inherit; font-size: 18px; border: 2px solid var(--ink); border-radius: 6px; }
+.sf--guild .gd-ph__error { margin: 0; min-height: 22px; font-size: 16px; font-weight: 800; color: #b3261e; }
+.sf--guild .gd-ph .st-cta { align-self: flex-start; }

@@ -1,0 +1,133 @@
+/* Thẻ đơn vị trong một ô lưới.
+ * Điện thoại: chân dung sm (48) + tên 12/700 một dòng; thanh máu 6 + số 12; chip trạng thái cao 16.
+ * Từ 768: chân dung md (72) trái; cột phải: tên 14/700 (≤ 2 dòng), "Cấp n", thanh máu 8 + số 12; hàng chip cao 20.
+ * Không dùng --text-faint trong ô (nền --bg-1/--bg-2, xem 2.2): chữ phụ là --text-dim. */
+.bt-unit {
+  position: relative;
+  display: flex; flex-direction: column; justify-content: flex-start; gap: 2px;
+  width: 100%; height: 100%; min-width: 0;
+  text-align: left;
+  font-size: var(--fs-xs);
+}
+.bt-unit__top { display: flex; align-items: flex-start; gap: var(--sp-1); min-width: 0; }
+.bt-unit__portrait { position: relative; flex: none; line-height: 0; }
+.bt-unit__id { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+.bt-unit__name {
+  /* Mobile: cột tên chỉ ~43px cạnh chân dung 48 — cho xuống tối đa 3 dòng theo từ (chân dung cao 48 đủ chỗ)
+     thay vì cắt còn "N…" như đặc tả 1 dòng sẽ gây ra. */
+  display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: var(--fs-xs); font-weight: 700; line-height: 1.2; overflow-wrap: break-word; color: var(--text);
+}
+.bt-unit__meta { display: flex; align-items: center; gap: var(--sp-1); font-size: var(--fs-xs); color: var(--text-dim); line-height: 1.25; }
+.bt-unit__statuses { display: flex; align-items: center; gap: 2px; min-height: 16px; max-height: 16px; overflow: hidden; flex-wrap: nowrap; }
+.bt-unit__statuses .stchip { height: 16px; min-height: 16px; padding: 0 3px; font-size: var(--fs-xs); flex: none; }
+.bt-unit__more { flex: none; font-size: var(--fs-xs); font-weight: 700; line-height: 14px; color: var(--text-dim); padding: 0 3px; border: var(--bw-1) solid var(--line-strong); border-radius: var(--radius-1); }
+.bt-unit .hpbar { width: 100%; }
+
+/* dấu hiệu nhỏ ở góc chân dung (không chỉ dựa vào màu: mỗi dấu một biểu tượng) */
+.bt-unit__marks { position: absolute; top: -3px; right: -3px; display: flex; flex-direction: column; gap: 1px; }
+.bt-mark { padding: 1px; border-radius: 50%; background: var(--bg-deep); border: var(--bw-1) solid currentColor; }
+.bt-mark--boss { color: var(--amber); }
+.bt-mark--summoned { color: var(--signal); }
+.bt-mark--tether { color: var(--amber); }
+.bt-mark--cover { color: var(--shield); }
+
+/* nhãn "tới lượt": điện thoại chỉ có ◆, từ 768 thêm chữ */
+.bt-unit__turn {
+  position: absolute; left: -2px; bottom: -3px;
+  display: inline-flex; align-items: center; gap: 2px; min-width: 16px; height: 16px; padding: 0 3px;
+  font-size: var(--fs-xs); font-weight: 800; line-height: 16px; white-space: nowrap;
+  color: var(--text-on-accent); background: var(--energy); border-radius: var(--radius-1);
+}
+.bt-unit__turn::before { content: '\25C6'; font-size: var(--fs-xs); line-height: 1; }
+.bt-unit__turn > svg, .bt-unit__turn-full, .bt-unit__turn-short { display: none; }
+.bt-unit[data-active] .bt-unit__name { color: var(--energy); }
+
+/* hạ gục: xác vẫn nằm trên sân */
+.bt-unit[data-alive='false'] .bt-unit__name { text-decoration: line-through; color: var(--text-dim); }
+.bt-unit__ko { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--text); opacity: 0.9; }
+
+/* chênh lệch dự đoán trên ô: "−42" --danger, "+30" --ok, 12/700, luôn có dấu/biểu tượng */
+.bt-unit__delta { position: absolute; left: 0; top: 0; right: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; pointer-events: none; }
+.bt-delta {
+  display: inline-flex; align-items: center; gap: 2px; padding: 0 3px;
+  font-size: var(--fs-xs); font-weight: 700; line-height: 16px; border-radius: var(--radius-1);
+  color: var(--text); background: var(--bg-deep); border: var(--bw-1) solid currentColor;
+}
+.bt-delta--dmg { color: var(--danger); }
+.bt-delta--heal { color: var(--ok); }
+.bt-delta--shield { color: var(--shield); }
+.bt-delta--ko { color: var(--text); }
+
+/* nhấn mạnh vùng cảnh báo khi hover dòng ý định */
+.bt-unit[data-emph] { outline: var(--bw-2) solid var(--amber); outline-offset: 1px; animation: bt-emph 900ms ease-in-out infinite alternate; }
+@keyframes bt-emph { from { outline-color: var(--amber); } to { outline-color: color-mix(in srgb, var(--amber) 25%, transparent); } }
+.sg__cell[data-danger] .bt-unit__id { padding-right: 16px; }
+.sg__cell[data-targetable] .bt-unit__id { padding-right: 16px; }
+.sg__mark--covered { display: none; }
+
+/* ── phản ứng theo nhịp hoạt ảnh (data-react) ── */
+.bt-unit { --bt-react-dur: 360ms; }
+html[data-speed='fast'] .bt-unit { --bt-react-dur: 200ms; }
+.bt-unit[data-react='acting'] { animation: bt-act var(--bt-react-dur) ease-out; }
+.bt-unit[data-react='acting'] .bt-unit__portrait { filter: drop-shadow(0 0 6px var(--signal)); }
+.bt-unit[data-side='enemy'][data-react='acting'] .bt-unit__portrait { filter: drop-shadow(0 0 6px var(--enemy)); }
+.bt-unit[data-react='hit'] { animation: bt-hit var(--bt-react-dur) steps(3, end); }
+.bt-unit[data-react='hit'] .bt-unit__portrait { filter: brightness(2) saturate(0.4); }
+.bt-unit[data-react='healed'] .bt-unit__portrait { filter: drop-shadow(0 0 7px var(--ok)); }
+.bt-unit[data-react='shielded'] .bt-unit__portrait { filter: drop-shadow(0 0 7px var(--shield)); }
+.bt-unit[data-react='status'] .bt-unit__portrait { filter: drop-shadow(0 0 6px var(--amber)); }
+.bt-unit[data-react='skipped'] { animation: bt-flash var(--bt-react-dur) ease-out; }
+.bt-unit[data-react='ko'] { animation: bt-ko calc(var(--bt-react-dur) * 1.6) ease-in forwards; }
+.bt-unit[data-react='ko'] .bt-unit__portrait { filter: grayscale(1); }
+.bt-unit[data-alive='false'] .bt-unit__portrait { transform: translateY(1px); }
+
+@keyframes bt-act { 0% { transform: none; } 40% { transform: translateY(-3px) scale(1.05); } 100% { transform: none; } }
+@keyframes bt-hit { 0% { transform: translateX(0); } 33% { transform: translateX(-3px); } 66% { transform: translateX(3px); } 100% { transform: translateX(0); } }
+@keyframes bt-flash { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+@keyframes bt-ko { 0% { transform: none; opacity: 1; } 100% { transform: translateY(3px); opacity: 0.75; } }
+
+[data-motion='reduced'] .bt-unit[data-react],
+[data-motion='reduced'] .bt-unit[data-emph] { animation: bt-flash 140ms ease-out; transform: none; }
+[data-motion='reduced'] .bt-unit[data-react='ko'] { animation: bt-flash 140ms ease-out; opacity: 0.75; }
+[data-motion='reduced'] .bt-unit[data-alive='false'] .bt-unit__portrait { transform: none; }
+
+/* huy hiệu cấp ở góc chân dung (điện thoại; từ 768 ghi cấp trong dòng meta) */
+.bt-unit__lv {
+  position: absolute; left: -2px; top: -2px; padding: 0 3px;
+  font-size: var(--fs-xs); font-weight: 800; line-height: 16px; white-space: nowrap;
+  color: var(--text); background: var(--bg-deep); border: var(--bw-1) solid var(--line-strong); border-radius: var(--radius-1);
+}
+
+/* ── điện thoại: chân dung 48 + tên một dòng; thanh máu 6 + số; chip 16 → 48 + 2 + 14 + 2 + 16 = 82 ── */
+@media (max-width: 767px) {
+  /* Ô hẹp (cột tên ~43px): tên dạng khối tối đa 3 dòng; dấu góc phải trên (đích/đe doạ/đã chọn) chỉ chiếm chỗ
+     của DÒNG ĐẦU nhờ một miếng float, không bóp cả cột tên → không còn ngắt giữa từ. */
+  .bt-unit__name { display: block; max-height: calc(3 * 1.2em); overflow-wrap: normal; word-break: normal; }
+  .sg__cell[data-danger] .bt-unit__id,
+  .sg__cell[data-targetable] .bt-unit__id { padding-right: 0; }
+  .sg__cell[data-danger] .bt-unit__name::before,
+  .sg__cell[data-targetable] .bt-unit__name::before,
+  .sg__cell[data-selected] .bt-unit__name::before { content: ''; float: right; width: 14px; height: 14px; }
+  .bt-unit__statuses { overflow: hidden; }
+  /* số khiên không đủ chỗ cạnh "120/180" (khiên vẫn hiện trên thanh và trong aria-label) */
+  .bt-unit .hpbar__sh { display: none; }
+}
+
+/* ── từ 768: chân dung bên trái, tên + HP bên phải, hàng trạng thái dưới cùng ── */
+@media (min-width: 768px) {
+  .bt-unit { display: grid; grid-template-columns: 72px minmax(0, 1fr); grid-template-rows: auto auto auto; align-content: start; column-gap: var(--sp-2); row-gap: 2px; }
+  .bt-unit__top { display: contents; }
+  .bt-unit__portrait { grid-column: 1; grid-row: 1 / span 2; }
+  .bt-unit__id { grid-column: 2; grid-row: 1; align-self: start; }
+  .bt-unit .hpbar { grid-column: 2; grid-row: 2; align-self: end; }
+  .bt-unit__statuses { grid-column: 1 / -1; grid-row: 3; min-height: 20px; max-height: 20px; gap: 3px; }
+  .bt-unit__statuses .stchip { height: 20px; min-height: 20px; padding: 0 4px; }
+  .bt-unit__name { -webkit-line-clamp: 2; line-clamp: 2; font-size: var(--fs-sm); line-height: 1.15; }
+  .bt-unit__meta { gap: var(--sp-2); }
+  .bt-unit__turn-full { display: inline; }
+  .bt-unit__turn { left: 0; bottom: 0; }
+  .bt-unit__turn::before { display: none; }
+  .bt-unit__turn > svg { display: none; }
+  .sg__mark--covered { display: none; }
+}

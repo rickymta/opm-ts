@@ -1,0 +1,59 @@
+/* Lớp nền sân khấu (StageBackdrop): tranh vẽ bằng SVG/CSS, không dùng ảnh ngoài (trừ `harbor` dùng ảnh Foosha có sẵn). */
+.sbk { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: var(--bg-deep); }
+.sbk__svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; display: block; }
+.sbk__shade { position: absolute; inset: 0; }
+.sbk[data-tone='dusk']:not(.sbk--sea) .sbk__shade { background: linear-gradient(rgba(240, 128, 106, .22), rgba(120, 60, 100, .3)); }
+.sbk[data-tone='night']:not(.sbk--sea) .sbk__shade { background: rgba(4, 12, 30, .5); }
+
+/* hải đồ */
+.sbk-rhumb { stroke: #1b2a33; stroke-opacity: .16; fill: none; }
+.sbk-coast__halo { fill: none; stroke: #1b2a33; }
+.sbk-coast__land { fill: #d9c590; stroke: #1b2a33; stroke-width: 3; stroke-linejoin: round; }
+.sbk-coast__hatch { fill: url(#sbk-chart-hatch); stroke: none; }
+.sbk-sound text { fill: #3f5661; opacity: .75; font-family: var(--font); font-style: italic; }
+.sbk-ink { stroke: #1b2a33; stroke-opacity: .75; fill: none; }
+.sbk-rose__short { fill: #cdb27c; stroke: #1b2a33; }
+.sbk-rose__long { fill: #1b2a33; stroke: #1b2a33; }
+.sbk-rose__long2 { fill: #efe2bd; stroke: #1b2a33; }
+.sbk-rose__hub { fill: #c9973f; stroke: #1b2a33; }
+.sbk-rose__north { fill: #c9973f; stroke: #1b2a33; }
+
+/* boong tàu */
+.sbk-planks { stroke: #1d1209; stroke-opacity: .55; }
+.sbk-seams { stroke: #1d1209; stroke-opacity: .4; }
+.sbk-rail__bar { fill: #5a3d22; stroke: #1d1209; stroke-width: 3; }
+.sbk-rail__hi { fill: #a77b47; }
+.sbk-rail__post { fill: #4a3019; stroke: #1d1209; stroke-width: 3; }
+
+/* phòng thuyền trưởng */
+.sbk-boards rect { fill: #0e0805; opacity: .5; }
+.sbk-cabin__rail { fill: #6a4524; }
+.sbk-cabin__dado { fill: #3a2616; }
+.sbk-boards--dado rect { opacity: .6; }
+.sbk-cabin__floor { fill: #21150c; }
+.sbk-porthole__rim { fill: #8f6a26; stroke: #1b2a33; stroke-width: 6; }
+.sbk-porthole__inner { stroke: #3a2a12; stroke-width: 8; }
+.sbk-porthole__wave { fill: none; stroke: #e8f6ee; stroke-opacity: .55; stroke-width: 3; }
+.sbk-porthole__bars { stroke: #3a2a12; stroke-width: 5; stroke-opacity: .6; fill: none; }
+.sbk-porthole__bolt { fill: #efc56e; stroke: #1b2a33; stroke-width: 2; }
+.sbk-lamp__cord { stroke: #1b2a33; stroke-width: 4; fill: none; }
+.sbk-lamp__shade { fill: #8f6a26; stroke: #1b2a33; stroke-width: 4; }
+
+/* biển khơi */
+.sbk-cloud ellipse { fill: #fff; opacity: .55; }
+.sbk-cloud--dusk ellipse { fill: #ffd2b0; opacity: .45; }
+.sbk-cloud--night ellipse { fill: #6a86a8; opacity: .3; }
+.sbk-wave { fill: #fff; fill-opacity: .08; stroke: #fff; stroke-opacity: .22; stroke-width: 2; animation: sbk-drift 16s linear infinite; }
+.sbk-wave--b { animation-duration: 22s; animation-direction: reverse; fill-opacity: .06; }
+.sbk-wave--c { animation-duration: 28s; fill-opacity: .1; }
+@keyframes sbk-drift { from { transform: translateX(0); } to { transform: translateX(-400px); } }
+
+/* bến cảng: ảnh Foosha mờ, tối dần */
+.sbk__photo {
+  position: absolute; inset: -24px; background: 50% 80% / cover no-repeat;
+  filter: blur(3px) brightness(.55) saturate(.9);
+}
+.sbk--harbor .sbk__shade { background: linear-gradient(rgba(4, 14, 18, .35), rgba(4, 14, 18, .15) 40%, rgba(4, 14, 18, .75)); }
+
+@media (prefers-reduced-motion: reduce) { .sbk-wave { animation: none; } }
+[data-motion='reduced'] .sbk-wave { animation: none; }

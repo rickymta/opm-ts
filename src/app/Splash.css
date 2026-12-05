@@ -1,0 +1,12 @@
+.splash {
+  min-height: 100%; display: flex; align-items: center; justify-content: center;
+  padding: var(--sp-5) var(--sp-4); background: var(--bg-0);
+}
+.splash__col { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 360px; gap: var(--sp-3); text-align: center; }
+.splash__title { font-size: 28px; line-height: 36px; font-weight: 700; letter-spacing: 0.02em; }
+.splash__status { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 20px; color: var(--text-dim); font-size: 14px; line-height: 20px; }
+.splash__conn { font-size: 14px; line-height: 20px; }
+.splash__slow { display: flex; flex-direction: column; align-items: center; gap: var(--sp-3); width: 100%; }
+.splash__slow p { font-size: 14px; }
+.splash__row { display: flex; gap: var(--sp-2); flex-wrap: wrap; justify-content: center; }
+.splash .inerr { width: 100%; text-align: left; }

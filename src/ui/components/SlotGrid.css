@@ -1,0 +1,111 @@
+.sg {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  --sgc: var(--ally);
+}
+.sg[data-side='enemy'] { --sgc: var(--enemy); }
+
+.sg__cap { grid-column: 1 / -1; font-size: var(--fs-xs); font-weight: 600; line-height: 1.33; letter-spacing: 0.04em; color: var(--text-dim); }
+
+/* ── Dọc (điện thoại): 3 làn ngang; hàng caption + hàng ô ── */
+.sg[data-orientation='vertical'], .sg[data-orientation='auto'] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto minmax(76px, auto) auto minmax(76px, auto);
+}
+.sg[data-orientation='vertical'] .sg__cell, .sg[data-orientation='auto'] .sg__cell { grid-column: calc(var(--sg-col) + 1); }
+.sg[data-orientation='vertical'] .sg__cell[data-col='0'], .sg[data-orientation='auto'] .sg__cell[data-col='0'] { --sg-col: 0; }
+.sg[data-orientation='vertical'] .sg__cell[data-col='1'], .sg[data-orientation='auto'] .sg__cell[data-col='1'] { --sg-col: 1; }
+.sg[data-orientation='vertical'] .sg__cell[data-col='2'], .sg[data-orientation='auto'] .sg__cell[data-col='2'] { --sg-col: 2; }
+/* ally: front trên, back dưới */
+.sg[data-orientation='vertical'][data-side='ally'] .sg__cell[data-row='front'], .sg[data-orientation='auto'][data-side='ally'] .sg__cell[data-row='front'] { grid-row: 2; }
+.sg[data-orientation='vertical'][data-side='ally'] .sg__cell[data-row='back'], .sg[data-orientation='auto'][data-side='ally'] .sg__cell[data-row='back'] { grid-row: 4; }
+.sg[data-orientation='vertical'][data-side='ally'] .sg__cap[data-cap='front'], .sg[data-orientation='auto'][data-side='ally'] .sg__cap[data-cap='front'] { grid-row: 1; }
+.sg[data-orientation='vertical'][data-side='ally'] .sg__cap[data-cap='back'], .sg[data-orientation='auto'][data-side='ally'] .sg__cap[data-cap='back'] { grid-row: 3; }
+/* enemy: back trên, front dưới */
+.sg[data-orientation='vertical'][data-side='enemy'] .sg__cell[data-row='back'], .sg[data-orientation='auto'][data-side='enemy'] .sg__cell[data-row='back'] { grid-row: 2; }
+.sg[data-orientation='vertical'][data-side='enemy'] .sg__cell[data-row='front'], .sg[data-orientation='auto'][data-side='enemy'] .sg__cell[data-row='front'] { grid-row: 4; }
+.sg[data-orientation='vertical'][data-side='enemy'] .sg__cap[data-cap='back'], .sg[data-orientation='auto'][data-side='enemy'] .sg__cap[data-cap='back'] { grid-row: 1; }
+.sg[data-orientation='vertical'][data-side='enemy'] .sg__cap[data-cap='front'], .sg[data-orientation='auto'][data-side='enemy'] .sg__cap[data-cap='front'] { grid-row: 3; }
+/* nhánh nối về phía đối phương (hàng trước) */
+.sg[data-orientation='vertical'][data-side='ally'] .sg__cell[data-row='front']::after, .sg[data-orientation='auto'][data-side='ally'] .sg__cell[data-row='front']::after { left: 50%; top: -10px; width: 0; height: 10px; border-left: 1px dashed var(--line-strong); }
+.sg[data-orientation='vertical'][data-side='enemy'] .sg__cell[data-row='front']::after, .sg[data-orientation='auto'][data-side='enemy'] .sg__cell[data-row='front']::after { left: 50%; bottom: -10px; width: 0; height: 10px; border-left: 1px dashed var(--line-strong); }
+
+/* ── Ngang (đồ hoạ rộng): 3 làn xếp dọc, 2 hàng cạnh nhau ── */
+@media (min-width: 768px) {
+  .sg[data-orientation='auto'] {
+    grid-template-columns: repeat(2, minmax(110px, 1fr));
+    grid-template-rows: auto repeat(3, minmax(76px, auto));
+  }
+  .sg[data-orientation='auto'] .sg__cell { grid-column: auto; }
+  .sg[data-orientation='auto'][data-side] .sg__cell[data-col='0'][data-row] { grid-row: 2; }
+  .sg[data-orientation='auto'][data-side] .sg__cell[data-col='1'][data-row] { grid-row: 3; }
+  .sg[data-orientation='auto'][data-side] .sg__cell[data-col='2'][data-row] { grid-row: 4; }
+  .sg[data-orientation='auto'][data-side] .sg__cap[data-cap] { grid-row: 1; }
+  .sg[data-orientation='auto'][data-side='ally'] .sg__cell[data-row='back'], .sg[data-orientation='auto'][data-side='ally'] .sg__cap[data-cap='back'] { grid-column: 1; }
+  .sg[data-orientation='auto'][data-side='ally'] .sg__cell[data-row='front'], .sg[data-orientation='auto'][data-side='ally'] .sg__cap[data-cap='front'] { grid-column: 2; }
+  .sg[data-orientation='auto'][data-side='enemy'] .sg__cell[data-row='front'], .sg[data-orientation='auto'][data-side='enemy'] .sg__cap[data-cap='front'] { grid-column: 1; }
+  .sg[data-orientation='auto'][data-side='enemy'] .sg__cell[data-row='back'], .sg[data-orientation='auto'][data-side='enemy'] .sg__cap[data-cap='back'] { grid-column: 2; }
+  .sg[data-orientation='auto'][data-side='ally'] .sg__cell[data-row='front']::after { left: auto; top: 50%; right: -10px; bottom: auto; width: 10px; height: 0; border-left: 0; border-top: 1px dashed var(--line-strong); }
+  .sg[data-orientation='auto'][data-side='enemy'] .sg__cell[data-row='front']::after { left: -10px; top: 50%; right: auto; bottom: auto; width: 10px; height: 0; border-left: 0; border-top: 1px dashed var(--line-strong); }
+}
+.sg[data-orientation='horizontal'] {
+  grid-template-columns: repeat(2, minmax(110px, 1fr));
+  grid-template-rows: auto repeat(3, minmax(76px, auto));
+}
+.sg[data-orientation='horizontal'][data-side] .sg__cell[data-col='0'][data-row] { grid-row: 2; }
+.sg[data-orientation='horizontal'][data-side] .sg__cell[data-col='1'][data-row] { grid-row: 3; }
+.sg[data-orientation='horizontal'][data-side] .sg__cell[data-col='2'][data-row] { grid-row: 4; }
+.sg[data-orientation='horizontal'][data-side] .sg__cap[data-cap] { grid-row: 1; }
+.sg[data-orientation='horizontal'][data-side='ally'] .sg__cell[data-row='back'], .sg[data-orientation='horizontal'][data-side='ally'] .sg__cap[data-cap='back'] { grid-column: 1; }
+.sg[data-orientation='horizontal'][data-side='ally'] .sg__cell[data-row='front'], .sg[data-orientation='horizontal'][data-side='ally'] .sg__cap[data-cap='front'] { grid-column: 2; }
+.sg[data-orientation='horizontal'][data-side='enemy'] .sg__cell[data-row='front'], .sg[data-orientation='horizontal'][data-side='enemy'] .sg__cap[data-cap='front'] { grid-column: 1; }
+.sg[data-orientation='horizontal'][data-side='enemy'] .sg__cell[data-row='back'], .sg[data-orientation='horizontal'][data-side='enemy'] .sg__cap[data-cap='back'] { grid-column: 2; }
+.sg[data-orientation='horizontal'][data-side='ally'] .sg__cell[data-row='front']::after { left: auto; top: 50%; right: -10px; bottom: auto; width: 10px; height: 0; border-left: 0; border-top: 1px dashed var(--line-strong); }
+.sg[data-orientation='horizontal'][data-side='enemy'] .sg__cell[data-row='front']::after { left: -10px; top: 50%; right: auto; bottom: auto; width: 10px; height: 0; border-left: 0; border-top: 1px dashed var(--line-strong); }
+
+/* ── Ô ── */
+.sg__cell {
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  min-width: var(--tap); min-height: var(--tap);
+  padding: 4px;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-2);
+  text-align: center;
+  transition: border-color var(--dur-fast), background-color var(--dur-fast);
+}
+.sg__cell::after { content: ''; position: absolute; pointer-events: none; }
+.sg__cell:hover:not([aria-disabled='true']) { background: var(--bg-2); }
+.sg__cell[aria-disabled='true'] { cursor: default; }
+.sg__cell[data-empty] { border-style: dashed; }
+.sg__content { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 100%; min-width: 0; }
+.sg__plus { color: var(--text-dim); }
+.sg__emptytxt, .sg__reason { font-size: var(--fs-xs); line-height: 1.33; font-weight: 400; color: var(--text-dim); }
+
+.sg__marks { position: absolute; top: 2px; right: 2px; display: flex; gap: 2px; pointer-events: none; }
+.sg__mark--selected { color: var(--signal); }
+.sg__mark--danger { color: var(--danger); }
+.sg__mark--blocked { color: var(--text-dim); }
+.sg__mark--covered { color: var(--shield); }
+.sg__mark--target { color: var(--signal); }
+
+/* trạng thái: hoạ tiết/nét + biểu tượng, không chỉ màu */
+.sg__cell[data-targetable] { border: 2px dashed var(--signal); }
+.sg__cell[data-in-area] { background: repeating-linear-gradient(45deg, var(--signal-soft) 0 6px, transparent 6px 12px), var(--bg-1); }
+/* Đã chọn thắng "mục tiêu hợp lệ": viền LIỀN + nền nhạt + check (ô đã chọn vẫn là ô hợp lệ). */
+.sg__cell[data-selected] { border: 2px solid var(--signal); background: linear-gradient(var(--signal-soft), var(--signal-soft)), var(--bg-1); }
+.sg__cell[data-danger] { background: repeating-linear-gradient(-45deg, var(--danger-soft) 0 5px, transparent 5px 10px), var(--bg-1); }
+.sg__cell[data-blocked] { border-style: dashed; background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--text-dim) 14%, transparent) 0 4px, transparent 4px 8px), var(--bg-deep); color: var(--text-dim); }
+.sg__cell[data-covered] { border-bottom: var(--bw-3, 3px) solid var(--shield); }
+.sg__cell[data-active] { border: 2px solid var(--energy); }
+.sg__cell[data-active]::after { left: 50%; bottom: -8px; width: 8px; height: 8px; margin-left: -4px; background: var(--energy); transform: rotate(45deg); }
+.sg__cell[data-dimmed] { opacity: 0.6; }
+.sg__cell[aria-disabled='true']:not([data-targetable]):not([data-selected]):not([data-active]) .sg__content { opacity: 0.85; }
+
+@media (min-width: 768px) {
+  .sg { gap: 12px; }
+}

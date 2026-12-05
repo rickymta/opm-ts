@@ -1,0 +1,2 @@
+.role { display: inline-flex; align-items: center; gap: 4px; font-size: var(--fs-xs); font-weight: 600; color: var(--text-dim); white-space: nowrap; }
+.role > svg { color: var(--signal); flex: none; }

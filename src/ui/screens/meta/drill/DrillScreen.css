@@ -1,0 +1,347 @@
+/* Thao trường Hải quân: màn thử hoạt ảnh Akainu. Cùng kỹ thuật với `.mt-promenade*` của sảnh. */
+.mt-drill {
+  --scene-h: clamp(260px, calc(var(--app-w, 100vw) * 0.3), 460px);
+  --cell: calc(var(--scene-h) * 0.95); /* ô sprite vuông; thân Akainu ≈ 62% ô ≈ 59% cảnh */
+  --floor: 18%; /* đường chân (93% chiều cao ô) nằm ở độ cao này so với đáy cảnh */
+  --drill-ink: #0f2036;
+  --drill-line: #4d6482;
+  --drill-gold: #f2d28b;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--drill-ink);
+  border: 1px solid var(--drill-line);
+  border-radius: 20px;
+  box-shadow: 0 14px 30px rgb(2 10 20 / 25%);
+}
+.mt-drill__viewport {
+  overflow: hidden;
+}
+.mt-drill__world {
+  position: relative;
+  width: max(170%, 900px);
+  height: var(--scene-h);
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(180deg, #7fb4e6 0%, #bfe0f5 52%, #e9f4f8 62%);
+  cursor: crosshair;
+}
+.mt-drill[data-contrast='on'] .mt-drill__world {
+  background: #19d38a;
+}
+.mt-drill[data-contrast='on'] .mt-drill__scenery {
+  display: none;
+}
+
+/* ── Cảnh nền tự vẽ ── */
+.mt-drill__scenery {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.mt-drill__sun {
+  position: absolute;
+  right: 18%;
+  top: 8%;
+  width: 11%;
+  aspect-ratio: 1;
+  max-width: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbe6 30%, rgb(255 244 200 / 0%) 70%);
+}
+.mt-drill__sea {
+  position: absolute;
+  inset: auto 0 38%;
+  height: 20%;
+  background: repeating-linear-gradient(180deg, #2d6fa8 0 6px, #3a82bd 6px 12px);
+}
+.mt-drill__wall {
+  position: absolute;
+  inset: auto 0 20%;
+  height: 24%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 59px, rgb(70 82 98 / 55%) 59px 61px),
+    repeating-linear-gradient(180deg, transparent 0 23px, rgb(70 82 98 / 55%) 23px 25px),
+    #9aa5b3;
+  border-top: 8px solid #b4bdc9;
+}
+.mt-drill__wall::before {
+  content: '';
+  position: absolute;
+  inset: -22px 0 auto;
+  height: 14px;
+  background: repeating-linear-gradient(90deg, #b4bdc9 0 26px, transparent 26px 52px);
+}
+.mt-drill__tower {
+  position: absolute;
+  bottom: 20%;
+  height: 56%;
+  aspect-ratio: 120 / 220;
+  overflow: visible;
+}
+.mt-drill__tower--left {
+  left: 4%;
+}
+.mt-drill__tower--right {
+  right: 4%;
+}
+.mt-drill__flag {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  animation: mt-drill-flag 2.6s ease-in-out infinite;
+}
+.mt-drill__ground {
+  position: absolute;
+  inset: auto 0 0;
+  height: 24%;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 139px, rgb(52 60 74 / 45%) 139px 141px),
+    linear-gradient(180deg, #c3c7cf 0, #a0a6b2 45%, #80869a 100%);
+  border-top: 3px solid #d8dce4;
+}
+.mt-drill__anchor {
+  position: absolute;
+  bottom: 24%;
+  width: 28px;
+  height: 22px;
+  background:
+    radial-gradient(circle at 30% 70%, #2b3445 0 9px, transparent 10px),
+    radial-gradient(circle at 70% 70%, #2b3445 0 9px, transparent 10px),
+    radial-gradient(circle at 50% 30%, #2b3445 0 9px, transparent 10px);
+}
+.mt-drill__anchor--a {
+  left: 14%;
+}
+.mt-drill__anchor--b {
+  left: 82%;
+}
+
+/* ── Nhân vật ── */
+.mt-drill__actor {
+  --facing: 1;
+  position: absolute;
+  z-index: 1;
+  bottom: calc(var(--scene-h) * 0.18 - var(--cell) * 0.07); /* chân (93% ô) trùng --floor */
+  width: var(--cell);
+  height: var(--cell);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.mt-drill__actor[data-facing='left'] {
+  --facing: -1;
+}
+.mt-drill__name {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: calc(var(--cell) * 0.71);
+  transform: translateX(-50%);
+  padding: 2px 10px;
+  color: #eaf2ff;
+  border-radius: 20px;
+  background: #0f2036;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.mt-drill__shadow {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--cell) * 0.07 - 7px);
+  width: 30%;
+  height: 14px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: rgb(20 24 36 / 45%);
+}
+.mt-drill__sprite {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+.mt-drill__idle,
+.mt-drill__run,
+.mt-drill__clip,
+.mt-drill__fx {
+  position: absolute;
+  inset: 0 auto auto 0;
+}
+.mt-drill__idle {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: 50% 93%;
+  animation: mt-drill-breathe 3.2s ease-in-out infinite;
+}
+.mt-drill__run,
+.mt-drill__clip,
+.mt-drill__fx {
+  width: 400%;
+  max-width: none;
+  height: 200%;
+  visibility: hidden;
+}
+/* Idle luôn chính diện; chỉ run và đòn lật theo hướng. Idle chỉ ẩn (và tắt thở, và lật) khi ảnh của trạng thái
+   hiện tại đã tải được — ảnh chưa tải/lỗi thì idle vẫn làm nền dự phòng. */
+.mt-drill__actor[data-running='true'][data-ready~='run']:not([data-action]) .mt-drill__sprite,
+.mt-drill__actor[data-action='attack'][data-ready~='attack'] .mt-drill__sprite,
+.mt-drill__actor[data-action='skill'][data-ready~='skill'] .mt-drill__sprite {
+  transform: scaleX(var(--facing));
+}
+.mt-drill__actor[data-running='true'][data-ready~='run']:not([data-action]) .mt-drill__idle,
+.mt-drill__actor[data-action='attack'][data-ready~='attack'] .mt-drill__idle,
+.mt-drill__actor[data-action='skill'][data-ready~='skill'] .mt-drill__idle {
+  visibility: hidden;
+  animation: none;
+}
+.mt-drill__actor[data-running='true'][data-ready~='run']:not([data-action]) .mt-drill__run {
+  visibility: visible;
+  animation: mt-drill-run 760ms steps(1, end) infinite;
+}
+.mt-drill__actor[data-action='attack'][data-ready~='attack'] [data-clip='attack'],
+.mt-drill__actor[data-action='skill'][data-ready~='skill'] [data-clip='skill'] {
+  visibility: visible;
+  animation: var(--drill-action-animation, mt-drill-action) var(--drill-action-duration, var(--action-time)) steps(1, end) 1 both;
+}
+/* Lớp fx luôn chạy cùng clip skill (để bật giữa chừng vẫn đúng khung); công tắc chỉ đổi hiển thị (mặc định ẩn, chỉ hiện khi data-fx='on'). */
+.mt-drill__actor[data-action='skill'] .mt-drill__fx {
+  animation: var(--drill-action-animation, mt-drill-action) var(--drill-action-duration, var(--action-time)) steps(1, end) 1 both;
+}
+.mt-drill[data-fx='on'] .mt-drill__actor[data-action='skill'][data-ready~='fx'][data-ready~='skill'] .mt-drill__fx {
+  visibility: visible;
+}
+[data-clip='attack'] {
+  --action-time: 720ms;
+  --impact-frame: translate(-75%, 0); /* khung 3 */
+}
+[data-clip='skill'],
+.mt-drill__fx {
+  --action-time: 1280ms;
+  --impact-frame: translate(-25%, -50%); /* khung 5 */
+}
+.mt-drill__fx {
+  z-index: 1;
+}
+@keyframes mt-drill-action {
+  0%    { transform: translate(0, 0); }
+  12.5% { transform: translate(-25%, 0); }
+  25%   { transform: translate(-50%, 0); }
+  37.5% { transform: translate(-75%, 0); }
+  50%   { transform: translate(0, -50%); }
+  62.5% { transform: translate(-25%, -50%); }
+  75%   { transform: translate(-50%, -50%); }
+  87.5%, 100% { transform: translate(-75%, -50%); }
+}
+@keyframes mt-drill-impact {
+  from, to { transform: var(--impact-frame); }
+}
+@keyframes mt-drill-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.01, 1.018); }
+}
+@keyframes mt-drill-run {
+  0%      { transform: translate(-25%, 0); }
+  14.286% { transform: translate(-50%, 0); }
+  28.571% { transform: translate(-75%, 0); }
+  42.857% { transform: translate(0, -50%); }
+  57.143% { transform: translate(-25%, -50%); }
+  71.429% { transform: translate(-50%, -50%); }
+  85.714% { transform: translate(-75%, -50%); }
+}
+@keyframes mt-drill-flag {
+  0%, 100% { transform: skewY(0deg) scaleX(1); }
+  50% { transform: skewY(-6deg) scaleX(0.92); }
+}
+
+/* ── Bảng điều khiển ── */
+.mt-drill__hud {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 10px 14px;
+  background: linear-gradient(100deg, #162c46, #0f2036);
+}
+.mt-drill__status {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 120px;
+  margin: 0;
+  color: #eaf2ff;
+}
+.mt-drill__status-label {
+  font-size: var(--fs-xs);
+  color: #9db6d6;
+}
+.mt-drill__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mt-drill__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0 12px;
+  border: 1px solid #6a7f9e;
+  border-radius: 10px;
+  color: #eaf2ff;
+  background: #1f3a5c;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.mt-drill__btn--icon {
+  width: var(--tap);
+  padding: 0;
+  color: var(--drill-gold);
+}
+.mt-drill__btn:hover {
+  background: #2c4d79;
+}
+.mt-drill__btn:focus-visible {
+  outline: 3px solid #ffd978;
+  outline-offset: 2px;
+}
+.mt-drill__btn[aria-disabled='true'] {
+  opacity: 0.7;
+}
+.mt-drill__switch.is-on {
+  border-color: var(--drill-gold);
+}
+.mt-drill__switch-text {
+  padding: 1px 8px;
+  border-radius: 20px;
+  background: #0f2036;
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+.mt-drill__switch.is-on .mt-drill__switch-text {
+  color: #0f2036;
+  background: var(--drill-gold);
+}
+
+/* ── Giảm chuyển động: nhảy tới đích, tắt thở, giữ khung impact ── */
+[data-motion='reduced'] .mt-drill {
+  --drill-action-animation: mt-drill-impact;
+  --drill-action-duration: 280ms;
+}
+[data-motion='reduced'] .mt-drill .mt-drill__idle,
+[data-motion='reduced'] .mt-drill .mt-drill__actor[data-running][data-ready] .mt-drill__run,
+[data-motion='reduced'] .mt-drill .mt-drill__flag {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mt-drill {
+    --drill-action-animation: mt-drill-impact;
+    --drill-action-duration: 280ms;
+  }
+  .mt-drill .mt-drill__idle,
+  .mt-drill .mt-drill__actor[data-running][data-ready] .mt-drill__run,
+  .mt-drill .mt-drill__flag {
+    animation: none;
+  }
+}

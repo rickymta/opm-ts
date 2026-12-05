@@ -1,0 +1,31 @@
+/* Tab Thành viên (màn đáp ứng): thẻ một cột, vùng chạm ≥ 44px, không cuộn ngang (360px). Lớp `gm-r…`. */
+.gm-rpage { display: flex; flex-direction: column; gap: var(--sp-4, 16px); min-width: 0; }
+.gm-rpage .panel__body { display: flex; flex-direction: column; gap: var(--sp-3, 12px); min-width: 0; }
+.gm-rpage p, .gm-rpage ul, .gm-r-detail p, .gm-r-detail dl { margin: 0; }
+.gm-rpage ul { padding: 0; list-style: none; }
+.gm-r-rows { display: flex; flex-direction: column; gap: var(--sp-2, 8px); }
+.gm-r-row {
+  display: flex; flex-direction: column; gap: 4px; width: 100%; min-height: 64px; padding: 10px 14px; box-sizing: border-box;
+  font: inherit; color: var(--text); text-align: left; cursor: pointer; background: var(--bg-2, rgba(255, 255, 255, .05));
+  border: 1px solid var(--line, rgba(255, 255, 255, .2)); border-radius: var(--radius-2, 10px);
+}
+.gm-r-row[aria-current='true'] { border-color: var(--amber); box-shadow: 0 0 0 1px var(--amber); }
+.gm-r-row:focus-visible { outline: 3px solid var(--focus, #7ad0ff); outline-offset: 2px; }
+.gm-r-row__top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.gm-r-row__num { margin-left: auto; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--amber); }
+.gm-r-row__name { font-size: 18px; font-weight: 700; overflow-wrap: anywhere; }
+.gm-r-row__meta { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 14px; color: var(--text-dim); }
+.gm-r-chip {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 26px; padding: 2px 10px; box-sizing: border-box;
+  font-size: 14px; font-weight: 700; line-height: 1.2; color: var(--text); border: 1px solid var(--line-strong, rgba(255, 255, 255, .3)); border-radius: 13px;
+}
+.gm-r-chip--leader, .gm-r-chip--you { color: var(--amber); border-color: var(--amber); }
+.gm-r-chip--officer { color: var(--signal); border-color: var(--signal); }
+.gm-r-detail { display: flex; flex-direction: column; gap: var(--sp-3, 12px); }
+.gm-r-stats { display: flex; flex-direction: column; gap: 6px; }
+.gm-r-stats > div { display: flex; justify-content: space-between; gap: 12px; }
+.gm-r-stats dt { color: var(--text-dim); }
+.gm-r-stats dd { margin: 0; font-weight: 700; text-align: right; }
+.gm-r-reason, .gm-r-note { color: var(--text-dim); }
+.gm-r-error { font-weight: 700; color: var(--danger); }
+.gm-r-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-weight: 700; }

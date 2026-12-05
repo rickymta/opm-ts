@@ -1,0 +1,324 @@
+/* Cảnh Bố trí đội trên sân khấu 1600 × 900–1000 (`--stage-h`). Chỉ px thiết kế + position:absolute.
+ * Cụm dưới neo bằng `bottom`; sân đứng dịch xuống nửa phần cao thêm (`--fs-shift`). */
+.fs-scene {
+  --fs-shift: calc((var(--stage-h, 900px) - 900px) / 2);
+  position: absolute;
+  inset: 0;
+  color: var(--text);
+  font-size: 20px;
+  line-height: 1.25;
+}
+.fs-scene button { font-family: inherit; }
+.fs-empty { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 640px; padding: 28px; font-size: 18px; }
+
+/* ───────── 1. Nền: tường phòng hải đồ + sàn phối cảnh ───────── */
+.fs-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; background: #0a2128; }
+.fs-bg__wall {
+  position: absolute; left: 0; right: 0; top: 0; height: 350px;
+  background:
+    linear-gradient(180deg, rgba(4, 14, 18, .55), transparent 40%),
+    linear-gradient(180deg, #11323b, #174450 75%, #123a45);
+}
+.fs-bg__ribs {
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 148px, rgba(5, 18, 22, .55) 148px 154px, rgba(110, 217, 193, .06) 154px 158px);
+}
+.fs-bg__port {
+  position: absolute; top: 20px; width: 112px; height: 112px; margin-left: -56px; border-radius: 50%;
+  border: 8px solid #b98a45; box-shadow: 0 0 0 3px #5a3f1c, inset 0 6px 14px rgba(0, 0, 0, .55), 0 10px 18px rgba(0, 0, 0, .4);
+  overflow: hidden; background: #0d2a3a;
+}
+.fs-bg__sea {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(180deg, #6fb8cf 0 46%, #1a5b78 46% 48%, #0f4660 48%),
+    #0f4660;
+  background-blend-mode: normal;
+}
+.fs-bg__sea::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 52%; bottom: 0;
+  background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .12) 0 2px, transparent 2px 12px);
+}
+.fs-bg__beam {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 26px;
+  background: linear-gradient(180deg, #1e4a55, #0c262d); border-top: 3px solid rgba(239, 188, 110, .45);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .55);
+}
+.fs-bg__lamp {
+  position: absolute; top: -30px; width: 380px; height: 330px; margin-left: -190px;
+  background: radial-gradient(ellipse at 50% 0, rgba(245, 208, 107, .22), transparent 70%);
+}
+.fs-bg__floor {
+  position: absolute; left: 0; right: 0; top: 350px; bottom: 0; overflow: hidden;
+  background: linear-gradient(180deg, #0f2f37 0%, #0b2229 55%, #08181d 100%);
+}
+.fs-bg__grid {
+  position: absolute; left: -900px; right: -900px; top: -40px; height: 1800px;
+  transform-origin: 50% 0; transform: perspective(620px) rotateX(58deg);
+  background:
+    repeating-linear-gradient(90deg, rgba(110, 217, 193, .16) 0 2px, transparent 2px 120px),
+    repeating-linear-gradient(0deg, rgba(110, 217, 193, .14) 0 2px, transparent 2px 120px);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 22%);
+}
+.fs-bg__plate {
+  position: absolute; left: 250px; width: 1100px; top: calc(250px + var(--fs-shift)); height: 560px; border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 45%, rgba(110, 217, 193, .16), rgba(16, 43, 51, .55) 62%, rgba(5, 16, 20, .0) 72%);
+  border: 4px solid rgba(239, 188, 110, .28);
+  box-shadow: 0 0 60px rgba(110, 217, 193, .12), inset 0 0 70px rgba(0, 0, 0, .35);
+}
+.fs-bg__plate::after {
+  content: ''; position: absolute; inset: 26px; border-radius: 50%; border: 2px dashed rgba(110, 217, 193, .25);
+}
+.fs-bg__vignette {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 50% 55%, transparent 55%, rgba(2, 8, 10, .62) 100%);
+}
+
+/* ───────── 7. Thông báo ───────── */
+.fs-notices {
+  position: absolute; left: 50%; top: 124px; z-index: 8; width: 640px; transform: translateX(-50%);
+  display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+}
+.fs-note {
+  pointer-events: auto; display: flex; gap: 10px; align-items: flex-start; padding: 9px 14px;
+  font-size: 17px; line-height: 1.3; color: var(--text);
+  background: rgba(6, 20, 24, .9); border: 2px solid rgba(248, 233, 203, .22); border-left-width: 6px; border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .45);
+}
+.fs-note--danger { border-color: var(--danger); }
+.fs-note--amber { border-color: var(--amber); }
+.fs-note--ok { border-color: var(--ok); }
+.fs-note__icon { flex: none; margin-top: 2px; }
+.fs-note--danger .fs-note__icon { color: var(--danger); }
+.fs-note--amber .fs-note__icon { color: var(--amber); }
+.fs-note--ok .fs-note__icon { color: var(--ok); }
+.fs-note__body { min-width: 0; overflow-wrap: anywhere; }
+.fs-note__list { margin: 4px 0 0; padding-left: 20px; }
+.fs-note__link {
+  display: inline-block; margin-left: 4px; padding: 1px 12px; border-radius: 12px; font-weight: 800; font-size: 16px;
+  color: var(--text-on-accent); background: var(--amber); text-decoration: none;
+}
+.fs-note__link:hover { background: var(--amber-hover); text-decoration: none; }
+.fs-note__link:focus-visible, .fs-scene :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.fs-note:focus-visible { outline-offset: 3px; }
+
+/* ───────── 4. Cột trái ───────── */
+.fs-lc {
+  position: absolute; left: 20px; top: 190px; z-index: 9; width: 132px;
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+}
+.fs-lc__item { display: flex; flex-direction: column; align-items: center; }
+.fs-lc__rel { position: relative; display: inline-flex; }
+.fs-lc__badge { position: absolute; top: -6px; right: 10px; }
+.fs-counts { display: flex; flex-direction: column; gap: 6px; }
+.fs-count { justify-content: center; gap: 8px; min-height: 36px; min-width: 104px; padding: 0 12px; border-radius: 18px; font-size: 20px; font-variant-numeric: tabular-nums; }
+.fs-count > svg { width: 22px; height: 22px; color: var(--brass-hi); }
+
+/* popover: StagePopover của kit; neo cao để hộp cao không tràn đáy sân khấu */
+.fs-pa--threat .st-pop { top: -250px; --pop-arrow: 278px; max-height: calc(var(--stage-h, 900px) - 210px); }
+.fs-pa--help .st-pop { top: -210px; --pop-arrow: 238px; }
+.fs-threatbody { display: flex; flex-direction: column; gap: 10px; overflow-y: auto; min-height: 0; padding-right: 4px; }
+.fs-dim { margin: 0; font-size: 16px; color: var(--text-dim); }
+.fs-radios { display: flex; flex-direction: column; gap: 8px; }
+.fs-radio { flex-direction: column; align-items: stretch; gap: 4px; text-align: left; }
+.fs-radio[aria-checked='true'] { border-color: var(--brass-hi); background: rgba(201, 151, 63, .22); box-shadow: inset 0 0 14px rgba(201, 151, 63, .3); }
+.fs-radio__head { display: inline-flex; align-items: center; gap: 10px; font-size: 20px; }
+.fs-radio__head > svg { color: var(--brass-hi); }
+.fs-radio__desc { font-size: 16px; color: var(--text-dim); }
+.fs-threats { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.fs-threat { display: flex; flex-direction: column; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--line); font-size: 16px; }
+.fs-threat:last-child { border-bottom: 0; padding-bottom: 0; }
+.fs-threat p { margin: 0; }
+.fs-threat__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.fs-threat__name { display: inline-flex; align-items: center; gap: 8px; font-size: 19px; }
+.fs-threat__name > svg { color: var(--coral); }
+.fs-threat__toggle { white-space: normal; text-align: left; border-radius: 12px; }
+.fs-legend { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 18px; }
+.fs-legend li { display: flex; align-items: center; gap: 10px; }
+.fs-legend svg { color: var(--brass-hi); flex: none; }
+
+/* 4e. Sức mạnh */
+.fs-power { position: absolute; left: 20px; bottom: 176px; z-index: 6; padding-left: 8px; }
+.fs-power .st-pill { height: 58px; padding-left: 74px; border-radius: 29px; min-width: 230px; }
+.fs-power .st-pill__icon { width: 66px; height: 66px; }
+.fs-power .st-pill__icon > svg { width: 34px; height: 34px; }
+.fs-power .st-pill__value { font-size: 30px; }
+
+/* ───────── 5. Sân đứng ───────── */
+.fs-ally {
+  position: absolute; left: 0; top: var(--fs-shift); width: 1600px; height: 900px; z-index: 5; pointer-events: none;
+}
+.fs-ally .sg { display: block; position: absolute; inset: 0; width: 100%; height: 100%; gap: 0; pointer-events: none; }
+.fs-scene .fs-ally .sg__cell,
+.fs-scene .fs-ally .sg__cell:hover:not([aria-disabled='true']) {
+  position: absolute; left: calc(var(--cx) * 1px - 120px); top: calc(var(--cy) * 1px - 60px); width: 240px; height: 120px; min-width: 0; min-height: 0;
+  padding: 0; margin: 0; display: block; overflow: visible; background: none; border: 0; border-radius: 0; pointer-events: auto; cursor: pointer;
+  transform: scale(var(--ps, 1)); transform-origin: 50% 50%; z-index: var(--zi, 1);
+}
+.fs-scene .fs-ally .sg__cell[aria-disabled='true'] { cursor: default; }
+.fs-ally .sg__cell[data-slot='3'] { --cx: 430; --cy: 620; }
+.fs-ally .sg__cell[data-slot='4'] { --cx: 590; --cy: 500; }
+.fs-ally .sg__cell[data-slot='5'] { --cx: 720; --cy: 340; }
+.fs-ally .sg__cell[data-slot='0'] { --cx: 920; --cy: 642; }
+.fs-ally .sg__cell[data-slot='1'] { --cx: 1060; --cy: 490; }
+.fs-ally .sg__cell[data-slot='2'] { --cx: 1180; --cy: 340; }
+.fs-scene .fs-ally .sg__cell[data-col='0'] { --ps: 1.08; --zi: 30; }
+.fs-scene .fs-ally .sg__cell[data-col='1'] { --ps: 1; --zi: 20; }
+.fs-scene .fs-ally .sg__cell[data-col='2'] { --ps: 0.9; --zi: 10; }
+.fs-scene .fs-ally .sg__cell[data-selected] { z-index: 40; }
+.fs-scene .fs-ally .sg__cell:focus-visible { outline: none; }
+.fs-ally .sg__content { display: block; position: absolute; inset: 0; width: auto; gap: 0; }
+.fs-ally .sg__marks { display: none; }
+.fs-ally .sg__cell[data-covered] { border-bottom: 0; }
+
+.fs-scene .fs-ally .fs-pad { position: absolute; inset: 0; display: block; min-height: 0; width: auto; gap: 0; color: var(--text); }
+
+/* bệ đứng (đĩa elip) */
+.fs-pad__disc {
+  position: absolute; left: 15px; top: 8px; width: 210px; height: 104px; border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 38%, rgba(110, 217, 193, .34), rgba(14, 44, 52, .92) 72%);
+  border: 4px solid rgba(110, 217, 193, .6);
+  box-shadow: 0 12px 0 #07181d, 0 20px 22px rgba(0, 0, 0, .55), inset 0 0 20px rgba(110, 217, 193, .22);
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.fs-ally .sg__cell[data-row='front'] .fs-pad__disc { border-color: rgba(239, 188, 110, .7); background: radial-gradient(ellipse at 50% 38%, rgba(239, 188, 110, .28), rgba(14, 44, 52, .92) 72%); }
+.fs-ally .sg__cell:hover .fs-pad__disc { box-shadow: 0 12px 0 #07181d, 0 20px 22px rgba(0, 0, 0, .55), inset 0 0 26px rgba(248, 233, 203, .3); }
+.fs-ally .sg__cell:focus-visible .fs-pad__disc { outline: 4px solid var(--focus); outline-offset: 5px; }
+.fs-ally .sg__cell[data-empty] .fs-pad__disc { border-style: dashed; background: rgba(8, 24, 29, .62); }
+.fs-ally .sg__cell[data-selected] .fs-pad__disc {
+  border-color: var(--amber); border-style: solid; border-width: 6px;
+  box-shadow: 0 12px 0 #07181d, 0 0 0 5px rgba(239, 188, 110, .35), 0 0 30px 6px rgba(239, 188, 110, .55), inset 0 0 26px rgba(239, 188, 110, .4);
+}
+.fs-ally .sg__cell[data-danger] .fs-pad__disc {
+  border-color: var(--danger);
+  background: repeating-linear-gradient(-45deg, rgba(244, 144, 125, .38) 0 9px, rgba(14, 44, 52, .9) 9px 18px);
+  box-shadow: 0 12px 0 #07181d, 0 0 26px 4px rgba(244, 144, 125, .6), inset 0 0 18px rgba(244, 144, 125, .4);
+}
+.fs-ally .sg__cell[data-blocked] .fs-pad__disc {
+  border-style: dashed; border-color: var(--text-dim);
+  background: repeating-linear-gradient(45deg, rgba(172, 197, 188, .22) 0 7px, rgba(10, 28, 33, .92) 7px 14px);
+}
+.fs-ally .fs-pad[data-kind='full'] { opacity: .5; }
+.fs-pad__hint {
+  position: absolute; left: 15px; top: 8px; width: 210px; height: 104px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 2px; font-size: 18px; font-weight: 800; text-align: center;
+}
+.fs-pad__hint > svg { color: var(--text-dim); }
+.fs-ally .sg__cell[data-selected] .fs-pad__hint > svg { color: var(--brass-hi); }
+
+/* nhân vật đứng: StageFigure (rim phe, cấp, vai trò) đặt trên chân đế, có bóng chạm sàn */
+.fs-fig { position: absolute; left: 50%; bottom: 52px; width: 116px; height: 174px; margin-left: -58px; isolation: isolate; pointer-events: none; transition: transform .18s var(--ease, ease); }
+.fs-fig::before {
+  content: ''; position: absolute; left: 50%; bottom: -16px; width: 64px; height: 30px; margin-left: -32px; z-index: -1;
+  background: linear-gradient(180deg, var(--brass-hi), var(--brass-lo)); clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%);
+}
+.fs-fig .st-figure { animation: fs-breathe 3.4s ease-in-out infinite; }
+.fs-ally .sg__cell[data-slot='4'] .st-figure, .fs-ally .sg__cell[data-slot='2'] .st-figure { animation-delay: -1.1s; }
+.fs-ally .sg__cell[data-slot='5'] .st-figure, .fs-ally .sg__cell[data-slot='0'] .st-figure { animation-delay: -2.2s; }
+@keyframes fs-breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.fs-ally .sg__cell:hover .fs-fig { transform: translateY(-4px); }
+.fs-ally .sg__cell[data-selected] .fs-fig { transform: translateY(-8px); }
+.fs-ally .sg__cell[data-selected] .fs-fig .st-figure { animation: none; box-shadow: 0 0 0 4px var(--brass-hi), 0 0 0 7px var(--ink), 0 18px 18px rgba(0, 0, 0, .5); }
+.fs-ally .sg__cell[data-danger] .fs-fig .st-figure { border-color: var(--coral); }
+.fs-ally .sg__cell[data-blocked] .fs-fig { filter: grayscale(.75) brightness(.8); }
+.fs-fig__check, .fs-fig__cover, .fs-fig__lock {
+  position: absolute; left: calc(50% + 44px); z-index: 3; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+  border: 3px solid var(--ink); box-shadow: 0 3px 6px rgba(0, 0, 0, .5);
+}
+.fs-fig__check { bottom: 210px; color: var(--ink); background: linear-gradient(var(--brass-hi), var(--brass)); }
+.fs-fig__cover { bottom: 56px; color: #0c2b3a; background: var(--shield); }
+.fs-fig__lock { bottom: 56px; color: var(--text); background: #36525a; }
+.fs-ally .sg__cell[data-selected] .fs-fig__check, .fs-ally .sg__cell[data-selected] .fs-fig__cover, .fs-ally .sg__cell[data-selected] .fs-fig__lock { transform: translateY(-8px); }
+
+/* nhãn tên phía trên đầu nhân vật (chữ viền `.st-outline`) */
+.fs-ally .fs-tag {
+  position: absolute; left: 50%; bottom: 234px; width: 230px; margin-left: -115px; display: flex; flex-direction: column; align-items: center;
+  text-align: center; pointer-events: none;
+}
+.fs-ally .sg__cell[data-selected] .fs-tag { bottom: 242px; }
+.fs-ally .fs-tag .mt-formation__name {
+  display: block; max-width: 230px; overflow: visible; font-size: 21px; line-height: 1.1; overflow-wrap: anywhere; -webkit-line-clamp: unset;
+}
+.fs-tag__sub { font-size: 16px; line-height: 1.2; color: var(--brass-hi); }
+
+/* ───────── 6. Bảng địch ───────── */
+.fs-scene .fs-enemy { position: absolute; right: 24px; top: 150px; z-index: 9; width: 290px; box-sizing: border-box; padding: 12px; border-color: var(--enemy-rim); }
+.fs-enemy__head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 0 0 8px; text-align: left; cursor: pointer;
+  color: var(--text); background: none; border: 0; border-bottom: 3px solid rgba(240, 139, 168, .45);
+}
+.fs-enemy__head:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.fs-enemy__head > svg { flex: none; color: var(--enemy-rim); }
+.fs-enemy__text { display: flex; flex-direction: column; min-width: 0; }
+.fs-enemy__text strong { font-size: 20px; line-height: 1.15; }
+.fs-enemy__text small { font-size: 16px; color: var(--text-dim); font-weight: 400; line-height: 1.2; overflow-wrap: anywhere; }
+.fs-enemy__body { padding-top: 10px; }
+.fs-enemy__body[hidden] { display: none; }
+.fs-enemy .sg { gap: 6px 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto repeat(3, 78px); width: 100%; }
+.fs-enemy .sg__cap { font-size: 16px; color: var(--text-dim); font-weight: 700; text-align: center; letter-spacing: 0; line-height: 1.1; }
+.fs-enemy .sg__cell {
+  min-height: 0; min-width: 0; padding: 4px; background: rgba(240, 139, 168, .08); border: 2px solid rgba(240, 139, 168, .35);
+  border-radius: 12px; cursor: default;
+}
+.fs-enemy .sg__cell[data-empty] { background: rgba(255, 255, 255, .03); border: 2px dashed rgba(172, 197, 188, .3); }
+.fs-enemy .sg__cell:hover:not([aria-disabled='true']) { background: rgba(240, 139, 168, .12); }
+.fs-enemy .sg__cell::after { display: none; }
+.fs-enemy .sg__plus, .fs-enemy .sg__emptytxt, .fs-enemy .sg__marks { display: none; }
+.fs-enemy .sg__content { flex-direction: row; justify-content: center; }
+.fs-eu { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.fs-eu__text { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+.fs-eu__lv { font-size: 18px; font-weight: 800; color: var(--text); }
+
+/* ───────── 8. Dải trạng thái (st-strip của kit) ───────── */
+.fs-scene .fs-status {
+  position: absolute; left: 50%; bottom: 172px; z-index: 20; width: 880px; height: 42px; margin-left: -440px; gap: 14px; padding: 0 20px;
+  border-radius: 21px; border-inline: max(1px, 1px) solid rgba(248, 233, 203, .18);
+}
+.fs-status__count { flex: none; font-size: 19px; font-weight: 800; color: var(--text); }
+.fs-status__count .num { color: var(--brass-hi); }
+.fs-status__msg { flex: 1; min-width: 0; margin: 0; font-size: 16px; line-height: 1.2; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fs-status__save { flex: none; font-size: 16px; color: var(--signal); }
+
+/* ───────── 9. Dải dự bị ───────── */
+.fs-roster {
+  position: absolute; left: 16px; right: 330px; bottom: 14px; height: 160px; z-index: 10; padding: 4px 8px;
+  background: rgba(6, 20, 24, .66); border: 2px solid rgba(248, 233, 203, .16); border-radius: 14px;
+}
+.fs-roster__none { margin: 0; padding: 40px 20px; color: var(--text-dim); }
+.fs-roster__list { margin: 0; padding: 0 0 4px; list-style: none; display: flex; gap: 10px; height: 100%; overflow-x: auto; overflow-y: hidden; }
+.fs-roster__list > li { flex: none; }
+.fs-card {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; width: 112px; height: 148px; padding: 4px 4px 2px;
+  color: var(--text); cursor: pointer; text-align: center; background: linear-gradient(180deg, #14393f, #0b252b);
+  border: 3px solid rgba(248, 233, 203, .22); border-radius: 12px; box-shadow: 0 4px 8px rgba(0, 0, 0, .4);
+  transition: transform .12s, border-color .12s;
+}
+.fs-card:hover { transform: translateY(-3px); border-color: var(--brass-hi); }
+.fs-card[aria-pressed='true'] { transform: translateY(-8px); border-color: var(--brass-hi); box-shadow: 0 0 0 3px var(--ink), 0 10px 14px rgba(0, 0, 0, .5); background: linear-gradient(180deg, #4a3c1e, #20231c); }
+.fs-card[data-placed='true'] { border-color: rgba(110, 217, 193, .75); }
+.fs-card[data-placed='true'][aria-pressed='true'] { border-color: var(--brass-hi); }
+.fs-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.fs-card .st-figure { box-shadow: none; }
+.fs-card[data-placed='true'] .st-figure .portrait { filter: saturate(.7); }
+.fs-card__role { position: absolute; left: 6px; bottom: 6px; z-index: 2; }
+.fs-card__row {
+  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; color: var(--text);
+  background: #14393f; border: 2px solid var(--line-strong);
+}
+.fs-card__name { display: block; max-width: 100%; font-size: 16px; font-weight: 800; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fs-card__res { font-size: 16px; line-height: 1.1; color: var(--text-dim); }
+.fs-card__in { display: inline-flex; align-items: center; gap: 3px; font-size: 16px; font-weight: 800; line-height: 1.1; color: var(--signal); }
+
+/* ───────── 10. Hành động ───────── */
+.fs-actions {
+  position: absolute; right: 20px; bottom: 16px; z-index: 11; width: 300px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+}
+.fs-tools { display: flex; align-items: flex-start; justify-content: flex-end; gap: 14px; }
+.fs-reason { margin: 0; max-width: 300px; font-size: 16px; line-height: 1.2; text-align: right; color: var(--text-dim); overflow-wrap: anywhere; }
+.fs-start { width: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fs-fig .st-figure { animation: none; }
+}
+[data-motion='reduced'] .fs-fig .st-figure { animation: none; }

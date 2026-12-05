@@ -1,0 +1,31 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "client",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["vite", "--port", "5173", "--strictPort", "--bypass-lock"],
+      "port": 5173
+    },
+    {
+      "name": "server",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "server/src/TramCongHuong.Api", "--no-build"],
+      "port": 5080,
+      "autoPort": false
+    },
+    {
+      "name": "server-e2e",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "ASPNETCORE_ENVIRONMENT=Development",
+        "ASPNETCORE_URLS=http://localhost:5081",
+        "ConnectionStrings__Default=Host=127.0.0.1;Port=5442;Database=tram_e2e;Username=tch_dev;Password=tch_dev_local_only",
+        "TestClock__Enabled=true",
+        "dotnet", "run", "--project", "server/src/TramCongHuong.Api", "--no-launch-profile"
+      ],
+      "port": 5081,
+      "autoPort": false
+    }
+  ]
+}

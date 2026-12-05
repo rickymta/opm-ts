@@ -1,0 +1,114 @@
+/* Đăng nhập (đặc tả 4.1): ≥ 1200 hai cụm trên lưới 12 cột (thương hiệu 2–6, biểu mẫu 8–11); dưới đó một cột. */
+.mt-login {
+  position: relative;
+  min-height: var(--app-h, 100dvh);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--sp-5) var(--sp-4);
+  background: var(--bg-0);
+}
+.mt-login__layout {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+.mt-login__brand { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-2); min-width: 0; }
+.mt-login__title { margin: 0; font-size: 28px; line-height: 36px; font-weight: 800; color: var(--text); overflow-wrap: anywhere; }
+.mt-login__tagline { margin: 0; font-size: var(--fs-sm); line-height: 20px; color: var(--text-dim); }
+.mt-login__intro { display: none; margin: 0; font-size: var(--fs-md); line-height: 24px; color: var(--text-dim); }
+.mt-login__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  width: 100%;
+  min-width: 0;
+}
+.mt-login__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+  background: var(--bg-1);
+  border: var(--bw-1, 1px) solid var(--line);
+  border-radius: var(--radius-3);
+  min-width: 0;
+}
+.mt-login__form-title { margin: 0; font-size: var(--fs-xl); line-height: 28px; font-weight: 700; }
+.mt-login__field { display: flex; flex-direction: column; gap: var(--sp-1); min-width: 0; }
+.mt-login__field label { font-size: var(--fs-sm); color: var(--text-dim); }
+.mt-login__box { position: relative; flex: 1 1 auto; min-width: 0; }
+.mt-login__box > svg { position: absolute; right: var(--sp-3); top: 50%; margin-top: -8px; color: var(--danger); pointer-events: none; }
+.mt-login__field input {
+  min-height: var(--tap);
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0 var(--sp-3);
+  font: inherit;
+  font-size: var(--fs-md);
+  color: var(--text);
+  background: var(--bg-0);
+  border: var(--bw-1, 1px) solid var(--line-strong);
+  border-radius: var(--radius-2);
+}
+/* Viền 2 px bằng bóng trong để không xô bố cục. */
+.mt-login__field input:focus-visible { border-color: var(--signal); box-shadow: inset 0 0 0 1px var(--signal); }
+.mt-login__field input[aria-invalid='true'] { padding-right: calc(var(--sp-3) + 24px); border-color: var(--danger); box-shadow: inset 0 0 0 1px var(--danger); }
+.mt-login__field input[readonly] { opacity: 0.75; }
+.mt-login__pw { display: flex; gap: var(--sp-2); min-width: 0; }
+.mt-login__eye {
+  flex: none;
+  width: var(--tap);
+  min-height: var(--tap);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  background: var(--bg-1);
+  border: var(--bw-1, 1px) solid var(--line-strong);
+  border-radius: var(--radius-2);
+  cursor: pointer;
+}
+.mt-login__eye:hover { background: var(--bg-3); }
+.mt-login__eye[aria-pressed='true'] { border-color: var(--signal); color: var(--signal); }
+.mt-login__hint { margin: 0; font-size: var(--fs-sm); color: var(--text-dim); }
+.mt-login__error { min-height: 0; }
+.mt-login__error.is-empty { display: none; }
+.mt-login__cooldown { margin: var(--sp-1) 0 0; font-size: var(--fs-sm); color: var(--text-dim); }
+
+/* Trung gian (768–1199): một cột, thẻ biểu mẫu rộng vừa phải căn giữa. */
+@media (min-width: 768px) {
+  .mt-login { padding: var(--sp-7, 48px) var(--sp-5); }
+  .mt-login__layout { max-width: 520px; gap: var(--sp-5); }
+  .mt-login__title { font-size: var(--fs-3xl, 40px); line-height: 48px; }
+  .mt-login__tagline { font-size: var(--fs-lg); line-height: 26px; }
+  .mt-login__intro { display: block; }
+  .mt-login__form { padding: var(--sp-6); }
+}
+
+/* Desktop (≥ 1200): lưới 12 cột, không cuộn ở 1440 × 900. */
+@media (min-width: 1200px) {
+  .mt-login { align-items: center; padding: var(--sp-6); }
+  .mt-login__layout {
+    max-width: 1440px;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--sp-5);
+    align-items: center;
+  }
+  .mt-login__brand { grid-column: 2 / 7; gap: var(--sp-3); }
+  .mt-login__card { grid-column: 8 / 12; }
+  .mt-login__intro {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .mt-login__error { min-height: 48px; }
+  .mt-login__error.is-empty { display: block; }
+}

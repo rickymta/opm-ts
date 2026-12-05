@@ -1,0 +1,7 @@
+.reschip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 var(--sp-3); font-size: var(--fs-sm); font-weight: 700; color: var(--text); background: var(--bg-1); border: 1px solid var(--line); border-radius: var(--radius-2); }
+.reschip--materials > svg { color: var(--amber); }
+.reschip--tokens > svg { color: var(--signal); }
+.reschip > svg { flex: none; }
+.reschip__val { font-size: var(--fs-sm); font-weight: 700; }
+.reschip__delta { font-size: var(--fs-xs); color: var(--ok); }
+.reschip__delta.is-neg { color: var(--danger); }

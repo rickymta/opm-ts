@@ -1,0 +1,10 @@
+.epips { --pip: 16px; display: inline-flex; align-items: center; gap: 6px; }
+.epips--sm { --pip: 14px; }
+.epips__icon { color: var(--energy); flex: none; }
+.epips__label { font-size: var(--fs-xs); font-weight: 600; color: var(--text-dim); white-space: nowrap; }
+.epips__row { display: inline-flex; align-items: center; gap: 4px; }
+/* đầy = thoi đặc; rỗng = vòng tròn rỗng (khác hình, không chỉ khác màu) */
+.epips__pip { box-sizing: border-box; width: calc(var(--pip) * 0.75); height: calc(var(--pip) * 0.75); margin: calc(var(--pip) * 0.125); border-radius: 50%; border: 2px solid var(--line-strong); background: transparent; transition: background-color var(--dur-fast), border-color var(--dur-fast); }
+.epips__pip.is-on { width: calc(var(--pip) * 0.72); height: calc(var(--pip) * 0.72); margin: calc(var(--pip) * 0.14); border: 0; border-radius: 2px; background: var(--energy); transform: rotate(45deg); }
+.epips__text { font-size: var(--fs-md); font-weight: 700; color: var(--text); white-space: nowrap; }
+[data-motion='reduced'] .epips__pip { transition: none; }

@@ -1,0 +1,114 @@
+/* ── HUD: điện thoại 2 hàng gọn (52); từ 768 một hàng (40) ── */
+.bt-hud { display: flex; flex-direction: column; gap: 4px; min-width: 0; min-height: 52px; }
+.bt-hud__row { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; min-height: 24px; }
+.bt-chip {
+  display: inline-flex; align-items: center; gap: var(--sp-1); flex: none;
+  min-height: 24px; padding: 0 var(--sp-2); font-size: var(--fs-xs); font-weight: 700; line-height: 16px;
+  color: var(--text); background: var(--bg-2); border: var(--bw-1) solid var(--line-strong); border-radius: var(--radius-1);
+}
+.bt-chip--round { border-color: var(--signal-dim); }
+.bt-chip--round > svg { color: var(--signal); }
+.bt-chip--name { flex: 0 1 auto; min-width: 0; max-width: 100%; }
+.bt-chip--name .bt-chip__text { white-space: nowrap; text-overflow: ellipsis; }
+.bt-chip--obj { flex: 1 1 auto; min-width: 0; border-color: var(--amber); background: var(--bg-2); }
+.bt-chip--obj > svg { color: var(--amber); }
+.bt-chip__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bt-hud .epips { flex: none; }
+
+/* Lệnh Thuyền Trưởng: tên + trạng thái bằng chữ */
+.bt-hud__row--policy { gap: var(--sp-3); justify-content: space-between; }
+.bt-policy { display: inline-flex; align-items: center; gap: var(--sp-1); min-width: 0; flex: 1 1 0; font-size: var(--fs-xs); line-height: 16px; color: var(--text-dim); }
+.bt-policy .icon, .bt-policy svg { flex: none; }
+.bt-policy__side { display: inline-flex; align-items: center; gap: 2px; flex: none; font-weight: 700; color: var(--text-dim); }
+.bt-policy[data-side='ally'] .bt-policy__side { color: var(--ally); }
+.bt-policy[data-side='enemy'] .bt-policy__side { color: var(--enemy); }
+.bt-policy__name { flex: none; font-weight: 700; color: var(--text); }
+.bt-policy__state { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bt-policy[data-state='used'] .bt-policy__name { color: var(--ok); }
+.bt-policy--none, .bt-policy--none .bt-policy__name { color: var(--text-dim); }
+.bt-policy--none .bt-policy__name { font-weight: 400; }
+
+/* ── dải lượt kế tiếp: xs 28; điện thoại cao 36, từ 768 cao 40 ── */
+.bt-upcoming { display: flex; align-items: center; gap: var(--sp-2); min-width: 0; }
+.bt-upcoming__title { display: none; flex: none; font-size: var(--fs-xs); font-weight: 600; color: var(--text-dim); }
+.bt-upcoming__list { display: flex; align-items: center; gap: var(--sp-1); min-width: 0; flex: 1; height: 36px; overflow-x: auto; overflow-y: hidden; padding: 0 2px; scrollbar-width: none; }
+.bt-upcoming__list::-webkit-scrollbar { display: none; }
+.bt-upcoming__item { position: relative; display: flex; flex-direction: row; align-items: center; gap: 6px; flex: none; padding: 1px; border: var(--bw-1) solid transparent; }
+.bt-upcoming__item[data-side='ally'] { border-radius: var(--radius-2); }
+.bt-upcoming__item[data-side='enemy'] { border-radius: var(--radius-1); }
+.bt-upcoming__portrait { position: relative; line-height: 0; }
+.bt-upcoming__glyph { position: absolute; right: -3px; bottom: -3px; padding: 1px; border-radius: 50%; background: var(--bg-deep); border: var(--bw-1) solid currentColor; }
+.bt-upcoming__item[data-side='ally'] .bt-upcoming__glyph { color: var(--ally); }
+.bt-upcoming__item[data-side='enemy'] .bt-upcoming__glyph { color: var(--enemy); }
+.bt-upcoming__name { display: none; max-width: 72px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-xs); color: var(--text-dim); }
+/* người hiện tại: viền + ◆ --energy */
+.bt-upcoming__item[data-current] { padding-right: 4px; border-color: var(--energy); background: color-mix(in srgb, var(--energy) 12%, transparent); box-shadow: 0 0 0 1px var(--energy); }
+.bt-upcoming__item[data-current]::before { content: '\25C6'; flex: none; margin-left: 2px; font-size: var(--fs-xs); line-height: 1; color: var(--energy); }
+.bt-upcoming__item[data-projected] { border-style: dashed; border-color: var(--line-strong); opacity: 0.85; }
+.bt-upcoming__item[data-dead] { opacity: 0.4; }
+.bt-upcoming__sep { flex: none; display: flex; align-items: center; height: 24px; padding: 0 var(--sp-1); font-size: var(--fs-xs); font-weight: 700; color: var(--text-dim); border-left: var(--bw-1) dashed var(--line-strong); }
+
+/* điện thoại: không cắt giữa từ; tên trận nằm ở thanh trên cùng */
+@media (max-width: 767px) {
+  .bt-hud .bt-policy__state { display: block; }
+  .bt-chip--name { display: none; }
+  .bt-chip--round, .bt-chip--wave { flex: none; }
+  .bt-hud__row--policy { gap: var(--sp-2); }
+  .bt-policy { flex: 1 1 0; }
+  .bt-hud .epips { gap: var(--sp-1); }
+  /* số Sĩ Khí địch chỉ còn biểu tượng + số "3/8" */
+  .bt-hud .epips__row { display: none; }
+}
+
+/* ── ý định địch ── */
+.bt-intent { min-width: 0; }
+.bt-intent__list { display: flex; flex-direction: column; gap: var(--sp-1); }
+.bt-intent__line {
+  display: flex; flex-wrap: nowrap; align-items: center; gap: var(--sp-2); min-width: 0; min-height: var(--tap); padding: 0 var(--sp-3); overflow: hidden;
+  font-size: var(--fs-sm); line-height: 20px; color: var(--text); cursor: default;
+  background: var(--bg-1); border: var(--bw-1) solid var(--line-strong); border-left: var(--bw-3) solid var(--danger); border-radius: var(--radius-2);
+}
+.bt-intent__line:hover, .bt-intent__line:focus-visible { background: var(--bg-3); }
+.bt-intent__line:focus-visible { outline-offset: -2px; }
+.bt-intent__icon { color: var(--danger); flex: none; }
+.bt-intent__text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; color: var(--text); }
+.bt-intent__shape { flex: none; color: var(--text-dim); }
+.bt-intent__link, .bt-intent__pierce { display: inline-flex; align-items: center; gap: var(--sp-1); flex: none; white-space: nowrap; font-size: var(--fs-xs); color: var(--text-dim); }
+.bt-intent__ptext, .bt-intent__link { display: none; }
+
+/* điện thoại: MỘT dòng tóm tắt "n đòn sắp tới" + nút "Xem" (cao 44) */
+.bt-intent[data-compact] { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--tap); padding: 0 0 0 var(--sp-3); background: var(--bg-1); border: var(--bw-1) solid var(--line-strong); border-left: var(--bw-3) solid var(--danger); border-radius: var(--radius-2); }
+.bt-intent__summary { display: flex; align-items: center; gap: var(--sp-2); flex: 1 1 auto; min-width: 0; margin: 0; font-size: var(--fs-sm); font-weight: 600; }
+.bt-intent[data-compact] .btn { flex: none; }
+/* danh sách trong hộp thoại: mỗi ý định xuống tối đa 2 dòng */
+.dlg .bt-intent__line { height: auto; padding-top: var(--sp-2); padding-bottom: var(--sp-2); align-items: flex-start; }
+.dlg .bt-intent__text { white-space: normal; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.dlg .bt-intent__link { display: inline-flex; }
+
+@media (min-width: 768px) {
+  .bt-hud { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--sp-4); height: 40px; min-height: 40px; }
+  .bt-hud__row { min-height: 28px; }
+  .bt-hud__row:first-child { flex: 1 1 auto; }
+  .bt-hud__row--policy { flex: 0 1 auto; justify-content: flex-end; gap: var(--sp-4); }
+  .bt-hud .bt-policy { flex: 0 1 auto; }
+  .bt-chip { min-height: 28px; padding: 0 var(--sp-3); font-size: var(--fs-sm); line-height: 20px; }
+  .bt-chip--obj { flex: 0 1 auto; max-width: 320px; }
+  .bt-chip--name { flex: 0 1 auto; flex-shrink: 8; max-width: 240px; }
+  .bt-upcoming { height: 40px; }
+  .bt-upcoming__title { display: block; }
+  .bt-upcoming__list { height: 40px; gap: var(--sp-2); }
+  .bt-upcoming__name { display: block; }
+  /* hàng ý định cao 48: các dòng nằm ngang, cuộn ngang khi quá 2 dòng */
+  .bt-intent { height: 48px; padding: 2px 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+  .bt-intent__list { flex-direction: row; flex-wrap: nowrap; gap: var(--sp-2); height: 44px; }
+  .bt-intent__line { flex: 1 0 380px; height: 44px; }
+  .bt-intent__ptext { display: inline; }
+  .bt-intent__link { display: inline-flex; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+}
+
+/* khổ trung gian (768–1199): HUD không đủ một hàng → xuống hai hàng, bớt chiều cao cố định */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .bt-hud { flex-wrap: wrap; height: auto; min-height: 40px; row-gap: var(--sp-1); }
+  .bt-hud__row:first-child { flex: 1 1 100%; }
+  .bt-hud__row--policy { flex: 1 1 100%; justify-content: flex-start; }
+}

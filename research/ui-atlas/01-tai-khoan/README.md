@@ -1,0 +1,16 @@
+# Tài khoản, hồ sơ và thiết lập
+
+Tách nhận diện người chơi khỏi thao tác thay đổi tài khoản; phản hồi lỗi tại biểu mẫu.
+
+| Ảnh | Màn hình và trạng thái | Nguồn |
+|---|---|---|
+| [title.jpg](title.jpg) · 2220×1080 | Màn tiêu đề — máy chủ hiện tại, nút Enter và các lối vào thông báo, hỗ trợ và ngôn ngữ. | [Bài gốc](https://one-punch-man-the-strongest.fr.malavida.com/android/) · [Ảnh gốc](https://imag.malavida.com/mvimgbig/download-fs/one-punch-man-the-strongest-27923-2.jpg) |
+| [216.jpg](216.jpg) · 990×556 | Đăng nhập — chọn chế độ khách, đăng ký hoặc đăng nhập. | [Bài gốc](https://jonooit.com/2020/06/17/panduan-reroll-one-punch-man-the-strongest/) · [Ảnh gốc](https://jonooit.com/wp-content/uploads/2020/06/panduanrerollonepunchmanthestrongest1.jpg) |
+| [206.jpg](206.jpg) · 990×556 | Hồ sơ — nhân vật đại diện và các lối vào đổi mã, tài khoản, hỗ trợ. | [Bài gốc](https://jonooit.com/2020/06/17/panduan-binding-menghubungkan-akun-one-punch-man-the-strongest/) · [Ảnh gốc](https://jonooit.com/wp-content/uploads/2020/06/panduanmenghubungkanakunonepunchmanthestrongest3.jpg) |
+| [126.jpg](126.jpg) · 956×538 | Huy hiệu hồ sơ — lưới huy hiệu với tên từng mốc. | [Bài gốc](https://jonooit.com/2020/07/11/panduan-achievement-tersembunyi-special-secret-hidden-one-punch-man-the-strongest/) · [Ảnh gốc](https://jonooit.com/wp-content/uploads/2020/07/panduanachievementtersembunyionepunchmanthestrongest.jpg) |
+| [137.jpg](137.jpg) · 956×538 | Thiết lập hồ sơ — các điều khiển cấu hình nằm cạnh thông tin người chơi. | [Bài gốc](https://jonooit.com/2020/07/11/panduan-achievement-tersembunyi-special-secret-hidden-one-punch-man-the-strongest/) · [Ảnh gốc](https://jonooit.com/wp-content/uploads/2020/07/panduanachievementtersembunyionepunchmanthestrongest11.jpg) |
+| [204.jpg](204.jpg) · 990×556 | Sự kiện liên kết email — trình bày lợi ích và nút liên kết. | [Bài gốc](https://jonooit.com/2020/06/17/panduan-binding-menghubungkan-akun-one-punch-man-the-strongest/) · [Ảnh gốc](https://jonooit.com/wp-content/uploads/2020/06/panduanmenghubungkanakunonepunchmanthestrongest2.jpg) |
+| [207.jpg](207.jpg) · 990×556 | Hộp thoại liên kết — chọn phương thức trên lớp phủ. | [Bài gốc](https://jonooit.com/2020/06/17/panduan-binding-menghubungkan-akun-one-punch-man-the-strongest/) · [Ảnh gốc](https://jonooit.com/wp-content/uploads/2020/06/panduanmenghubungkanakunonepunchmanthestrongest1.jpg) |
+| [208.jpg](208.jpg) · 990×556 | User Center — thông tin tài khoản, liên kết email và đổi mật khẩu. | [Bài gốc](https://jonooit.com/2020/06/17/panduan-binding-menghubungkan-akun-one-punch-man-the-strongest/) · [Ảnh gốc](https://jonooit.com/wp-content/uploads/2020/06/panduanmenghubungkanakunonepunchmanthestrongest4.jpg) |
+| [209.jpg](209.jpg) · 990×556 | Biểu mẫu thêm email — ô nhập và xác nhận. | [Bài gốc](https://jonooit.com/2020/06/17/panduan-binding-menghubungkan-akun-one-punch-man-the-strongest/) · [Ảnh gốc](https://jonooit.com/wp-content/uploads/2020/06/panduanmenghubungkanakunonepunchmanthestrongest6.jpg) |
+| [211.jpg](211.jpg) · 915×465 | Hộp thoại đổi mã — trường mã và nút xác nhận. | [Bài gốc](https://jonooit.com/2020/06/16/panduan-redeem-gift-code-one-punch-man-the-strongest/) · [Ảnh gốc](https://jonooit.com/wp-content/uploads/2020/06/panduanredeemgiftcodeonepunchmanthestrongest3.jpg) |

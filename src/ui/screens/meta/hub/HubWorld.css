@@ -1,0 +1,113 @@
+/* Thế giới phố cảng (biến thể `stage` của HarborPromenade). Mọi đại lượng là px thiết kế; cảnh neo theo ĐÁY
+ * (chiều cao sân khấu 900–1000 chỉ thêm bầu trời). Bề rộng thế giới = 4800 (= WORLD_W trong HubWorld.tsx). */
+.hw { position: absolute; inset: 0; --quay-h: 292px; --street-b: 290px; }
+/* bầu trời (gradient neo theo đáy thế giới): tranh nền, không phải màu giao diện */
+.hub-scene .mt-promenade--stage .mt-promenade__world { background: linear-gradient(0deg, #bfe7e3 0, #bfe7e3 560px, #8ccbe0 720px, #4f93c4 100%); }
+
+.hw-ink { stroke: #1b2a33; stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+.hw-ink--thin { stroke-width: 2.5; }
+.hw-back { position: absolute; left: 0; bottom: 0; max-width: none; display: block; }
+.hw-cloud ellipse { fill: #fffdf4; opacity: .9; }
+.hw-island path { fill: #6fa59b; opacity: .85; }
+.hw-wave path { fill: none; stroke: #eafcfa; stroke-opacity: .55; stroke-width: 2.5; stroke-linecap: round; }
+.hw-gull { fill: none; stroke: #1b2a33; stroke-width: 3; stroke-linecap: round; animation: hw-gull 9s linear infinite; }
+@keyframes hw-gull { from { transform: translateX(-80px); } to { transform: translateX(160px); } }
+.hw-ship { animation: hw-bob 5s ease-in-out infinite; }
+@keyframes hw-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+
+/* bến đá: đoạn người chơi đi lại */
+.hw-quay {
+  position: absolute; left: 0; right: 0; bottom: 0; height: var(--quay-h);
+  background:
+    linear-gradient(rgba(6, 20, 24, 0) 55%, rgba(6, 20, 24, .5)),
+    repeating-linear-gradient(90deg, rgba(27, 42, 51, .2) 0 3px, transparent 3px 140px),
+    linear-gradient(0deg, transparent 0 32%, rgba(27, 42, 51, .22) 32% calc(32% + 3px), transparent calc(32% + 3px) 66%, rgba(27, 42, 51, .22) 66% calc(66% + 3px), transparent calc(66% + 3px)),
+    linear-gradient(#d8c797, #b9a373);
+  border-top: 6px solid #1b2a33; box-shadow: inset 0 8px 0 rgba(255, 255, 255, .3);
+}
+.hw-lamp { position: absolute; bottom: calc(var(--street-b) - 8px); max-width: none; pointer-events: none; }
+
+/* hàng toà nhà đứng trên mép sau bến */
+.hw-street { position: absolute; left: 0; width: 100%; bottom: var(--street-b); height: 460px; pointer-events: none; }
+.hw-b {
+  position: absolute; bottom: 0; display: block; padding: 0; margin: 0; color: var(--text); text-decoration: none; cursor: pointer;
+  background: none; border: 0; border-radius: 16px; pointer-events: auto; font: inherit;
+  transition: transform var(--dur-fast) var(--ease), filter var(--dur-fast);
+}
+.hw-b:hover { text-decoration: none; transform: translateY(-4px); filter: brightness(1.06); }
+.hw-b:focus-visible { outline: 5px solid var(--focus); outline-offset: 6px; }
+.hw-b__art { position: absolute; left: 0; bottom: 0; max-width: none; display: block; overflow: visible; filter: drop-shadow(0 6px 6px rgba(6, 20, 24, .35)); transition: filter var(--dur); }
+.hw-b.is-locked .hw-b__art, .hw-b.is-closed .hw-b__art { filter: grayscale(.6) brightness(.8) drop-shadow(0 6px 6px rgba(6, 20, 24, .35)); }
+.hw-chain { display: none; }
+.hw-b.is-locked .hw-chain { display: inline; }
+.hw-b.is-closed { cursor: not-allowed; }
+.hw-b.is-closed:hover { transform: none; filter: none; }
+
+/* biển tên toà nhà: luôn nằm trong dải trống của cảnh (tâm cách mép dưới thế giới ~600, tức y≈300 khi cao 900),
+ * dưới các hàng HUD trên và trên lối đi; mái toà nhà cao hơn dải này vẫn giữ nguyên. Cách đáy toà nhà 310 → tâm biển. */
+.hw-b__sign {
+  position: absolute; left: 50%; bottom: 284px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px;
+  height: 52px; padding: 0 20px 0 6px; border-radius: 26px; white-space: nowrap;
+  background: rgba(6, 20, 24, .88); border: 3px solid var(--brass-hi); box-shadow: 0 6px 12px rgba(0, 0, 0, .45);
+}
+.hw-b__sign::after {
+  content: ''; position: absolute; top: 100%; left: 50%; margin-left: -9px; border: 9px solid transparent; border-top-color: var(--brass-hi); border-bottom: 0;
+}
+.hw-b__chip {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(var(--bg-2), var(--bg-deep)); border: 3px solid var(--amber); color: var(--amber);
+}
+.hw-b__name { font-size: 22px; font-weight: 900; line-height: 1; color: var(--text); }
+.hw-b__sign .st-badge { position: absolute; top: -14px; right: -12px; min-width: 32px; height: 32px; border-width: 3px; border-radius: 16px; font-size: 18px; }
+
+/* chữ trên thân toà nhà */
+.hw-b__lock { position: absolute; left: 50%; bottom: 36px; transform: translateX(-50%); }
+.hw-b__reason, .hw-b__rating {
+  position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); display: block; box-sizing: border-box; padding: 6px 12px;
+  border-radius: 12px; background: rgba(6, 20, 24, .86); border: 2px solid rgba(248, 233, 203, .4); font-size: 18px; font-weight: 800; line-height: 1.25; text-align: center;
+}
+.hw-b__reason { width: 280px; white-space: normal; text-align: left; align-items: flex-start; color: var(--brass-hi); }
+.hw-b__rating { white-space: nowrap; color: var(--text); }
+.hw-b__reason.st-lockplate { display: flex; gap: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hw-gull, .hw-ship { animation: none; }
+  .hw-b { transition: none; }
+  .hw-b:hover { transform: none; }
+}
+[data-motion='reduced'] .hw-gull, [data-motion='reduced'] .hw-ship { animation: none; }
+[data-motion='reduced'] .hw-b { transition: none; }
+[data-motion='reduced'] .hw-b:hover { transform: none; }
+
+/* Foosha's painted shoreline carries the visual scenery; the buildings are interactive waypoints. */
+.hw-foosha {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #12221b5c, transparent 23%, transparent 83%, #102b3d26),
+    url('/art/foosha-village.webp') center bottom / 100% auto no-repeat;
+}
+.hw-street {
+  bottom: 285px;
+}
+.hw-b {
+  translate: -50% 0;
+  height: 90px !important;
+}
+.hw-b__art {
+  display: none;
+}
+.hw-b__sign {
+  bottom: 28px;
+  border: 1px solid #d8bd80;
+  border-radius: 10px;
+  background: #182b29ef;
+  box-shadow: 0 5px 14px #17302565;
+}
+.hw-b__sign::after {
+  border-top-color: #d8bd80;
+}
+.hw-b__rating,
+.hw-b__reason,
+.hw-b__lock {
+  bottom: -24px;
+}

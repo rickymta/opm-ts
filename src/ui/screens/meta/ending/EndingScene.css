@@ -1,0 +1,45 @@
+/* Cảnh Hồi kết (cửa sổ game 1600 × 900–1000; mọi số là px thiết kế).
+ * Bản đồ: nền biển hoàng hôn (0) · hải đăng + thuyền trên đường chân trời · cuộn giấy giữa (top 150, đáy 140) · nút dưới (bottom 24).
+ * Đường chân trời của nền `sea` ở y = 558 (hệ 1000 cao), dịch theo nửa phần dôi khi sân cao 900. */
+.en { --hz: calc(558px - (1000px - var(--stage-h, 900px)) / 2); }
+.en .en-horizon { position: absolute; inset: 0; pointer-events: none; }
+.en .en-ship { position: absolute; left: 150px; top: calc(var(--hz) - 140px); width: 200px; height: 170px; opacity: .92; animation: en-bob 5s ease-in-out infinite; }
+.en .en-light { position: absolute; right: 170px; top: calc(var(--hz) - 252px); width: 150px; height: 262px; overflow: visible; }
+.en .en-beam { animation: en-beam 4.5s ease-in-out infinite; transform-origin: 120px 74px; }
+@keyframes en-bob { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(4px) rotate(1deg); } }
+@keyframes en-beam { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+
+.en .en-scroll { position: absolute; left: 50%; top: 150px; bottom: 140px; width: 760px; margin-left: -380px; padding: 0; }
+.en .en-scroll__body { position: absolute; inset: 40px 16px 38px 30px; padding-right: 14px; }
+.en .en-scroll__body:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.en .en-scroll__sub { margin-bottom: 12px; }
+.en .en-story { display: flex; flex-direction: column; gap: 10px; }
+.en .en-story__para { margin: 0; font-size: 19px; line-height: 1.45; }
+.en .en-story__para:first-child::first-letter { float: left; margin: 2px 8px 0 0; font-size: 3em; line-height: .9; font-weight: 900; color: var(--ink-accent); }
+.en .st-rule { margin: 12px 0 8px; }
+
+.en .en-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.en .en-stats .stat:last-child { grid-column: span 2; }
+.en .en-stats .stat {
+  align-items: center; justify-content: center; gap: 2px; padding: 6px 6px 8px; text-align: center;
+  background: rgba(228, 211, 170, .6); border: 2px solid var(--ink-soft); border-radius: 10px; box-shadow: inset 0 0 12px rgba(150, 110, 50, .2);
+}
+.en .stat__label { justify-content: center; font-size: 16px; line-height: 1.2; font-weight: 700; color: var(--ink-soft); }
+.en .stat__value { font-size: 26px; line-height: 1.1; font-weight: 900; color: var(--ink); }
+.en .en-fav { margin-top: 10px; padding-top: 8px; border-top: 2px dashed rgba(27, 42, 51, .4); }
+.en .en-fav__body { display: flex; align-items: center; gap: 18px; }
+.en .en-fav__body .st-figure { margin-bottom: 8px; }
+.en .en-fav__name { margin: 0; font-size: 24px; font-weight: 900; overflow-wrap: anywhere; }
+.en .en-fav__count, .en .en-fav__none { margin: 2px 0 0; font-size: 18px; color: var(--ink-soft); }
+.en .en-incomplete { height: 100%; justify-content: center; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 0 20px; text-align: center; font-size: 24px; line-height: 1.4; font-weight: 700; }
+.en .en-incomplete p { margin: 0; }
+.en .en-incomplete svg { color: var(--ink-accent); }
+
+.en .en-actions { position: absolute; left: 0; right: 0; bottom: 24px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px; padding: 0 40px; }
+.en .en-actions .st-btn .st-chip { margin-left: 4px; }
+.en .en-error { position: absolute; left: 50%; bottom: 112px; width: 640px; margin-left: -320px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .en .en-ship, .en .en-beam { animation: none; }
+}
+[data-motion='reduced'] .en .en-ship, [data-motion='reduced'] .en .en-beam { animation: none; }

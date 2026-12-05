@@ -1,0 +1,104 @@
+/* Token thiết kế — hệ Hàng hải (docs/DAC-TA-GIAO-DIEN.md mục 2).
+ * Điểm gãy bố cục (CSS không cho dùng biến trong @media, dùng số trực tiếp):
+ *   mobile       < 768
+ *   trung gian   768 – 1199
+ *   desktop      >= 1200
+ */
+:root {
+  /* màu */
+  --bg-deep: #0b2027;
+  --bg-0: #102b33;
+  --bg-1: #163941;
+  --bg-2: #1c444e;
+  --bg-3: #1f4a54;
+  --line: #2e5a63;
+  --line-strong: #6e9a95;
+  --text: #f8e9cb;
+  --text-dim: #acc5bc;
+  --text-faint: #8faaa3;
+  --disabled-fg: #6e8a86;
+  --amber: #efbc6e;
+  --amber-hover: #f5cc8a;
+  --amber-press: #e0ae62;
+  --amber-soft: rgba(239, 188, 110, 0.16);
+  --signal: #6ed9c1;
+  --signal-dim: #4fb8a2;
+  --signal-soft: rgba(110, 217, 193, 0.16);
+  --danger: #f4907d;
+  --danger-soft: rgba(244, 144, 125, 0.16);
+  --ok: #9fd98a;
+  --ok-soft: rgba(159, 217, 138, 0.16);
+  --ally: #7cc4f2;
+  --enemy: #f08ba8;
+  --energy: #f5d06b;
+  --hp: #9fd98a;
+  --hp-low: #f4907d;
+  --shield: #b9dcf0;
+  --text-on-accent: #102b33;
+  --focus: #f8e9cb;
+  --scrim: rgba(6, 20, 24, 0.72);
+  --shadow-1: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-2: 0 8px 32px rgba(0, 0, 0, 0.5);
+
+  /* khoảng cách */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+
+  /* bo góc, viền */
+  --radius-1: 4px;
+  --radius-2: 8px;
+  --radius-3: 12px;
+  --radius-sheet: 16px;
+  --bw-1: 1px;
+  --bw-2: 2px;
+  --bw-3: 3px;
+
+  --tap: 44px;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* chữ */
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-md: 16px;
+  --fs-lg: 18px;
+  --fs-xl: 22px;
+  --fs-2xl: 28px;
+  --fs-3xl: 40px;
+  --lh-tight: 1.2;
+  --lh-body: 1.5;
+  --lh-ui: 1.25;
+
+  /* chuyển động */
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --dur-slow: 320ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* lớp xếp chồng */
+  --z-nav: 20;
+  --z-sticky: 30;
+  --z-overlay: 40;
+  --z-dialog: 50;
+  --z-toast: 60;
+  --topbar-h: 56px;
+  --topbar-h-lg: 64px;
+  --bottomnav-h: 64px;
+
+  /* lưới bố cục (mobile mặc định) */
+  --page-gutter: 16px;
+  --col-gap: 12px;
+  --page-max: 1440px;
+}
+@media (min-width: 768px) {
+  :root { --page-gutter: 24px; --col-gap: 16px; }
+}
+@media (min-width: 1200px) {
+  :root { --page-gutter: 32px; --col-gap: 24px; }
+}

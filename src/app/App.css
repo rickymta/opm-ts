@@ -1,0 +1,13 @@
+.app__route { animation: rise-in var(--dur) var(--ease); }
+[data-motion='reduced'] .app__route.anim { animation-name: fade-in; animation-duration: 100ms; }
+
+/* notFound (4.15): cột 4–9 ≈ 676 px, cách đầu 48 */
+.app__nf { display: flex; flex-direction: column; align-items: center; gap: var(--sp-3); text-align: center; }
+.app__nf-icon { color: var(--text-dim); }
+.app__nf-title { font-size: 22px; line-height: 28px; font-weight: 700; }
+.app__nf-body { font-size: 16px; line-height: 24px; margin: 0; overflow-wrap: anywhere; }
+.app__nf-body code { font-size: 14px; }
+.app__nf-actions { margin-top: var(--sp-2); }
+.app__nf-wrap { width: 100%; margin: 0 auto; }
+@media (min-width: 1200px) { .app__nf-wrap { max-width: 676px; margin-top: 48px; } }
+@media (min-width: 768px) and (max-width: 1199px) { .app__nf-wrap { margin-top: 48px; } }

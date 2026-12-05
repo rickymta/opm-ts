@@ -1,0 +1,37 @@
+.sbd {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.55;
+}
+.sbd__trace path { fill: none; stroke: var(--line); stroke-width: 1.5; opacity: 0.55; }
+.sbd__node circle { fill: var(--line-strong); opacity: 0.6; }
+.sbd__glyph * { fill: none; stroke: var(--line); stroke-width: 1.5; opacity: 0.5; stroke-linejoin: round; }
+.sbd__pulse { fill: none; stroke: var(--signal); stroke-width: 2; stroke-linecap: round; opacity: 0.5; stroke-dasharray: 40 760; stroke-dashoffset: 40; }
+.sbd--battle .sbd__pulse { stroke: var(--amber); }
+.sbd--ending .sbd__pulse { stroke: var(--ok); }
+.sbd__pulse.anim { animation: sbd-pulse 9s linear infinite; }
+@keyframes sbd-pulse { to { stroke-dashoffset: -800; } }
+[data-motion='reduced'] .sbd__pulse.anim { animation: none; stroke-dashoffset: -300; opacity: 0.3; }
+
+/* băng rôn khu vực */
+.zbd { display: block; width: 100%; height: 100%; pointer-events: none; --zone: var(--signal); }
+.zbd--ben_day_neo { --zone: var(--signal); }
+.zbd--vuon_noi { --zone: var(--ok); }
+.zbd--vanh_dai { --zone: var(--amber); }
+.zbd__wash { fill: var(--bg-1); }
+.zbd__line path { fill: none; stroke: var(--zone); stroke-width: 1.5; opacity: 0.35; }
+.zbd__shape * { fill: none; stroke: var(--zone); stroke-width: 2; opacity: 0.55; stroke-linejoin: round; stroke-linecap: round; }
+.zbd__fill * { fill: var(--zone); opacity: 0.22; stroke: none; }
+.zbd__dot circle { fill: var(--zone); opacity: 0.7; }
+
+/* biểu tượng game */
+.gmark { display: block; flex: none; }
+.gmark__ring { fill: none; stroke: var(--signal); stroke-width: 3.5; stroke-linecap: round; }
+.gmark__ring--out { stroke: var(--signal-dim); stroke-dasharray: 120 56; transform-origin: 32px 32px; transform: rotate(-60deg); }
+.gmark__ring--in { stroke: var(--shield); }
+.gmark__ring--tick { stroke-width: 3; }
+.gmark__node { fill: var(--amber); }

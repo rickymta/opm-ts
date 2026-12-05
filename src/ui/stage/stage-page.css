@@ -1,0 +1,82 @@
+/* Lớp trang của cửa sổ game: màn cũ (Shell + màn) dựng ở px thiết kế trong một vùng cuộn đặt trong `.stage`.
+ *
+ * Quy ước:
+ *  - `.stage-page` là vùng cuộn DUY NHẤT (không phải window). Thanh trên của Shell vẫn là thanh dính cao 64 ở đầu vùng cuộn
+ *    nên các offset dính cũ (`top: 88px`…) vẫn đúng.
+ *  - Bố cục luôn là desktop: plugin PostCSS (`scripts/postcss-stage-desktop.ts`) chép các khối `@media (min-width: 1200px)` thành luật
+ *    không điều kiện dưới `:where(.stage-page)` và loại các luật chỉ-dưới-1200 khỏi lớp này; JS dùng `StagePageContext`.
+ *  - Đơn vị viewport trong CSS màn dùng `var(--app-h, 100dvh)` / `var(--app-w, 100vw)`; ở đây đặt bằng cao/rộng thiết kế.
+ *  - `position: fixed` trong sân khấu neo theo hộp sân khấu (tổ tiên có transform); Dialog/Toast/BottomSheet render qua portal ra ngoài.
+ */
+.stage > .stage-page {
+  --app-h: var(--stage-h);
+  --app-w: 1600px;
+  position: absolute; inset: 0; overflow-x: hidden; overflow-y: auto; scrollbar-gutter: stable;
+  font-family: var(--font); font-size: var(--fs-md); line-height: var(--lh-body); color: var(--text);
+  background-color: var(--bg-0);
+  /* cùng đường đồng mức hải đồ rất mờ như `body` ngoài cửa sổ game */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480' viewBox='0 0 480 480' fill='none' stroke='rgba(172,197,188,0.06)' stroke-width='1'%3E%3Cpath d='M0 120C80 80 140 160 240 120S400 70 480 120'/%3E%3Cpath d='M0 250C90 210 160 300 260 250S410 200 480 250'/%3E%3Cpath d='M0 370C70 330 150 420 250 370S400 330 480 370'/%3E%3Cpath d='M0 460C100 430 170 490 270 455S410 430 480 460'/%3E%3C/svg%3E");
+  background-size: 480px 480px;
+}
+
+/* ── Thanh trên kiểu game (cao 64 như cũ để các offset dính không đổi) ── */
+.stage-page .topbar {
+  height: 64px; padding: 0 32px; gap: 8px;
+  background: linear-gradient(rgba(3, 11, 14, .94), rgba(8, 26, 32, .88));
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border-bottom: 0;
+  /* sợi viền hổ phách + bóng đổ xuống nội dung */
+  box-shadow: inset 0 -1px 0 rgba(239, 188, 110, .6), 0 6px 18px rgba(0, 0, 0, .4);
+}
+.stage-page .topbar__brand { gap: 10px; }
+.stage-page .topbar__name { font-weight: 800; letter-spacing: .04em; text-shadow: 0 1px 0 rgba(0, 0, 0, .5); }
+
+/* tab điều hướng */
+.stage-page .nav { margin-left: 16px; gap: 2px; }
+.stage-page .nav__item {
+  position: relative; gap: 8px; padding: 0 20px; font-size: 16px; font-weight: 700; letter-spacing: .02em;
+  color: var(--text-dim); transition: color var(--dur-fast), background-color var(--dur-fast);
+}
+.stage-page .nav__item:hover { color: var(--text); background: rgba(239, 188, 110, .08); text-decoration: none; }
+.stage-page .nav__icon svg { width: 22px; height: 22px; }
+.stage-page .nav__item[aria-current='page'] {
+  color: var(--amber); font-weight: 800; text-shadow: 0 0 14px rgba(239, 188, 110, .5);
+  background: linear-gradient(to top, rgba(239, 188, 110, .2), rgba(239, 188, 110, 0) 75%);
+}
+.stage-page .nav__item[aria-current='page'] .nav__icon { color: var(--amber); }
+.stage-page .nav__item[aria-current='page']::before {
+  left: 8px; right: 8px; height: 4px; border-radius: 3px 3px 0 0; background: var(--amber);
+  box-shadow: 0 0 12px rgba(239, 188, 110, .8), 0 -4px 14px rgba(239, 188, 110, .35);
+}
+.stage-page .nav__item:focus-visible { outline-offset: -3px; }
+
+/* tài nguyên: viên thuốc có biểu tượng tròn viền hổ phách (như `.st-pill`) */
+.stage-page .topbar__res { gap: 22px; margin-right: 6px; }
+.stage-page .reschip {
+  position: relative; height: 40px; min-width: 112px; gap: 0; padding: 0 18px 0 46px;
+  font-size: 20px; border-radius: 20px; background: rgba(6, 20, 24, .74); border: 2px solid rgba(248, 233, 203, .18);
+}
+.stage-page .reschip > svg {
+  position: absolute; left: -6px; top: 50%; transform: translateY(-50%); box-sizing: border-box;
+  width: 42px; height: 42px; padding: 9px; border-radius: 50%;
+  background: linear-gradient(var(--bg-2), var(--bg-deep)); border: 3px solid var(--amber); color: var(--amber);
+}
+.stage-page .reschip--tokens > svg { color: var(--signal); }
+.stage-page .reschip__val { font-size: 20px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.stage-page .reschip__delta { margin-left: 8px; font-size: 14px; }
+
+/* nút tròn: tắt tiếng, cài đặt (như `.st-roundbtn`) */
+.stage-page .topbar .iconbtn {
+  width: 44px; height: 44px; border-radius: 50%; color: var(--text);
+  background: rgba(6, 20, 24, .74); border: 2px solid rgba(248, 233, 203, .3);
+  transition: transform var(--dur-fast) var(--ease), border-color var(--dur-fast), background-color var(--dur-fast);
+}
+.stage-page .topbar .iconbtn:hover { color: var(--text); background: rgba(6, 20, 24, .9); border-color: var(--amber); transform: translateY(-1px); }
+.stage-page .topbar .iconbtn:active { transform: scale(.95); }
+.stage-page .topbar .iconbtn[aria-pressed='true'],
+.stage-page .topbar .iconbtn[aria-current='page'] { color: var(--amber); background: var(--amber-soft); border: 2px solid var(--amber); }
+
+[data-motion='reduced'] .stage-page .topbar .iconbtn,
+[data-motion='reduced'] .stage-page .nav__item { transition: none; }
+[data-motion='reduced'] .stage-page .topbar .iconbtn:hover,
+[data-motion='reduced'] .stage-page .topbar .iconbtn:active { transform: none; }

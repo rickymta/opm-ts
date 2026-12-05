@@ -1,0 +1,12 @@
+/* Huy hiệu bang — màu qua token (có dự phòng cho màn đáp ứng ngoài sân khấu). Toạ độ trong GuildEmblem.tsx. */
+.gd-em { display: inline-flex; flex: none; line-height: 0; filter: drop-shadow(0 2px 2px rgba(4, 14, 18, .4)); }
+.gd-em__svg { display: block; overflow: visible; }
+.gd-em__edge { fill: var(--ink, #1b2a33); }
+.gd-em__brass { fill: var(--brass, #c9973f); }
+.gd-em__shine { stroke: var(--brass-hi, #efc56e); stroke-width: 2.4; stroke-linecap: round; }
+.gd-em__sea { fill: var(--sea-1, #1d5a73); }
+.gd-em__glow { fill: #fff; opacity: .09; }
+.gd-em__halo, .gd-em__face { stroke-linecap: round; stroke-linejoin: round; }
+.gd-em__halo { fill: var(--ink, #1b2a33); stroke: var(--ink, #1b2a33); stroke-width: 7.6; }
+.gd-em__face { fill: var(--paper, #f3e7c9); stroke: var(--paper, #f3e7c9); stroke-width: 3.4; }
+.gd-em__detail { fill: none; stroke: var(--ink, #1b2a33); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }

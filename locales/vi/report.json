@@ -1,0 +1,31 @@
+{
+  "report.title.victory": "Vùng biển đã yên sóng",
+  "report.title.defeat": "Sóng Bạc phải lui về",
+  "report.title.draw": "Hai băng bất phân thắng bại",
+  "report.section.rewards": "Chiến lợi phẩm",
+  "report.section.explanation": "Nhật ký trận",
+  "report.section.hints": "Lời khuyên của hoa tiêu",
+  "report.grant.firstClear": "Thưởng lần đầu vượt màn",
+  "report.grant.replay": "Thưởng ra khơi lại",
+  "report.grant.arenaFirstWin": "Thưởng trận thắng đầu tiên ở Đấu Trường",
+  "report.grant.arenaRepeat": "Thưởng mỗi lần thắng tiếp ở Đấu Trường",
+
+  "explain.victory.enemiesDefeated": "Toàn bộ kẻ địch đã gục sau {rounds} vòng.",
+  "explain.victory.survived": "Băng trụ vững đến hết {rounds} vòng yêu cầu nên giữ được vùng biển.",
+  "explain.victory.timeoutScore": "Hết giờ, băng ta còn {allyPct}% sức bền, đối phương chỉ còn {enemyPct}%, nên thắng theo điểm.",
+  "explain.defeat.alliesDefeated": "Cả băng gục ngã sau {rounds} vòng ({unitsLost} người gục).",
+  "explain.defeat.deviceDestroyed": "Đèn Hiệu bị dập tắt ở vòng {rounds}.",
+  "explain.defeat.timeoutScore": "Hết giờ, băng ta chỉ còn {allyPct}% sức bền trong khi đối phương còn {enemyPct}%, nên thua theo điểm.",
+  "explain.draw.timeoutScore": "Hết giờ, sức bền hai băng ngang ngửa ({allyPct}% so với {enemyPct}%) nên trận hoà.",
+  "explain.forfeit": "Bạn đã ra lệnh rút lui ở vòng {rounds}; trận tính là thua và không có chiến lợi phẩm.",
+  "explain.stat.damage": "Sát thương gây ra {dealt}, sát thương hứng chịu {taken}.",
+  "explain.stat.energy": "Sĩ Khí: thu {gained}, dùng {spent}, lãng phí {wasted}.",
+
+  "hint.generic.energyWasted": "Lãng phí {wasted} Sĩ Khí vì đã đầy. Hãy tung kỹ năng sớm hơn thay vì để Sĩ Khí tràn ra.",
+  "hint.generic.noSkills": "Đội chưa dùng kỹ năng nào. Kỹ năng tốn Sĩ Khí mạnh hơn đòn thường rất nhiều, hãy tung ra khi đủ Sĩ Khí.",
+  "hint.generic.levelUpAvailable": "Đồng Vàng hiện có đủ để nâng cấp một thuỷ thủ trong đội. Nâng cấp rồi ra khơi lại.",
+  "hint.generic.enemyHealing": "Đối phương hồi {healed} máu, cản trở sát thương của đội. Tập trung hạ kẻ hồi máu trước.",
+  "hint.generic.fizzled": "Đã làm hụt {count} đòn dẫn của đối phương. Cách phá này rất hiệu quả, cứ thế mà làm.",
+  "hint.generic.timeout": "Hết giờ mà vẫn chưa ngã ngũ. Cần thêm sát thương hoặc kết liễu nhanh hơn.",
+  "hint.generic.unitsLost": "Thắng nhưng mất {count} thuỷ thủ. Cân nhắc dùng khiên và dựng tuyến trước chắc hơn để giảm tổn thất."
+}

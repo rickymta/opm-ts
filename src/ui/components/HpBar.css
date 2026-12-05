@@ -1,0 +1,16 @@
+.hpbar { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.hpbar__track { position: relative; flex: 1; min-width: 0; height: 8px; background: var(--bg-0); box-shadow: inset 0 0 0 1px var(--line); border-radius: 4px; overflow: hidden; }
+.hpbar--sm .hpbar__track { height: 6px; border-radius: 3px; }
+.hpbar__fill { height: 100%; background: var(--hp); transition: width var(--dur) var(--ease, ease-out), background-color var(--dur); }
+.hpbar.is-low .hpbar__fill { background: var(--hp-low); }
+.hpbar__shield {
+  position: absolute; left: 0; top: 0; height: 100%;
+  background: repeating-linear-gradient(135deg, var(--shield) 0 3px, transparent 3px 6px);
+  border-right: 2px solid var(--shield);
+  transition: width var(--dur) var(--ease, ease-out);
+}
+.hpbar__low { display: inline-flex; align-items: center; gap: 2px; flex: none; font-size: var(--fs-xs); font-weight: 700; color: var(--text); white-space: nowrap; }
+.hpbar__warn { color: var(--hp-low); flex: none; }
+.hpbar__text { font-size: var(--fs-xs); color: var(--text-dim); white-space: nowrap; }
+.hpbar__sh { color: var(--shield); }
+[data-motion='reduced'] .hpbar__fill, [data-motion='reduced'] .hpbar__shield { transition: none; }

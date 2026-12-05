@@ -1,0 +1,158 @@
+/* Tab Sảnh bang (cảnh): đơn vị = px thiết kế (sân khấu 1600 × 900–1000), toạ độ theo đặc tả 6.4. Lớp `gh-`. */
+.sf--guild .gh-banner, .sf--guild .gh-board, .sf--guild .gh-donate, .sf--guild .gh-claims, .sf--guild .gh-today { position: absolute; box-sizing: border-box; }
+
+/* ── cờ phướn: dải vải buồm đuôi nhạn treo trên xà đồng ── */
+.sf--guild .gh-banner {
+  left: 24px; top: 190px; width: 520px; height: 300px;
+  filter: drop-shadow(3px 0 0 var(--ink)) drop-shadow(-3px 0 0 var(--ink)) drop-shadow(0 3px 0 var(--ink)) drop-shadow(0 -3px 0 var(--ink)) drop-shadow(0 12px 12px rgba(0, 0, 0, .45));
+}
+.sf--guild .gh-banner__rod {
+  position: absolute; left: -12px; right: -12px; top: 0; height: 18px; z-index: 2; border-radius: 9px;
+  background: linear-gradient(var(--brass-hi), var(--brass) 55%, var(--brass-lo));
+}
+.sf--guild .gh-cloth.st-paper {
+  position: absolute; left: 0; right: 0; top: 10px; bottom: 0; box-sizing: border-box; padding: 10px 24px 24px;
+  display: flex; flex-direction: column; gap: 6px; border: 0; border-radius: 0; box-shadow: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(27, 42, 51, .05) 0 1px, transparent 1px 7px),
+    repeating-linear-gradient(90deg, rgba(27, 42, 51, .04) 0 1px, transparent 1px 7px),
+    linear-gradient(var(--paper), var(--paper-2));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 26px), 0 100%);
+}
+.sf--guild .gh-banner__top { display: flex; align-items: center; gap: 18px; min-height: 140px; }
+.sf--guild .gh-banner__id { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.sf--guild .gh-name { margin: 0; font-size: 36px; line-height: 1.12; font-weight: 900; color: var(--ink); overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.sf--guild .gh-name--long { font-size: 28px; }
+.sf--guild .gh-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.sf--guild .gh-xp { display: flex; flex-direction: column; gap: 2px; }
+.sf--guild .gh-xp__label { margin: 0; min-height: 36px; display: flex; align-items: center; font-size: 18px; line-height: 1.2; font-weight: 800; color: var(--ink); }
+.sf--guild .gh-xp .st-meter { height: 18px; border-width: 3px; }
+.sf--guild .gh-motto { margin: 0; font-size: 18px; line-height: 1.25; font-weight: 700; font-style: italic; color: var(--ink-soft); overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.sf--guild .gh-motto.is-empty { font-weight: 400; opacity: .8; }
+.sf--guild .gh-settings { position: absolute; right: 24px; top: 156px; }
+.sf--guild .gh-levelup.st-ribbon {
+  position: absolute; left: 50%; top: 238px; z-index: 3; margin: 0; padding: 4px 44px; font-size: 24px; white-space: nowrap;
+  transform: translateX(-50%) skewX(-6deg); animation: gh-pop var(--dur-slow, 320ms) var(--ease) backwards;
+}
+.sf--guild .gh-levelup.st-ribbon::before, .sf--guild .gh-levelup.st-ribbon::after { top: 10px; bottom: -10px; width: 36px; }
+.sf--guild .gh-levelup.st-ribbon::before { left: -28px; }
+.sf--guild .gh-levelup.st-ribbon::after { right: -28px; }
+.sf--guild .gh-banner[data-levelup] .gh-cloth { animation: gh-glow 1.6s ease-in-out 3; }
+@keyframes gh-pop { from { opacity: 0; transform: translateX(-50%) skewX(-6deg) scale(.8); } to { opacity: 1; transform: translateX(-50%) skewX(-6deg); } }
+@keyframes gh-glow { 0%, 100% { filter: none; } 50% { filter: brightness(1.12) saturate(1.2); } }
+
+/* ── bảng tin gỗ + tờ giấy ghim ── */
+.sf--guild .gh-board {
+  left: 24px; top: 510px; width: 520px; bottom: 24px;
+  border: 4px solid var(--ink); border-radius: 12px;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .1) 0 2px, transparent 2px 46px),
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, .05) 0 3px, transparent 3px 11px),
+    linear-gradient(#7a5530, #5a3b1f 55%, #4a2f17);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, .22), 0 18px 30px rgba(0, 0, 0, .55);
+}
+.sf--guild .gh-nail {
+  position: absolute; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--ink);
+  background: radial-gradient(circle at 35% 30%, #fff3cf, var(--brass-lo) 70%); box-shadow: 0 2px 3px rgba(0, 0, 0, .5);
+}
+.sf--guild .gh-nail--tl { left: 10px; top: 10px; } .sf--guild .gh-nail--tr { right: 10px; top: 10px; }
+.sf--guild .gh-nail--bl { left: 10px; bottom: 10px; } .sf--guild .gh-nail--br { right: 10px; bottom: 10px; }
+.sf--guild .gh-note.st-paper--note {
+  position: absolute; left: 26px; right: 26px; top: 26px; bottom: 26px; box-sizing: border-box; padding: 18px 22px 16px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.sf--guild .gh-note__head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sf--guild .gh-note__scroll { flex: 1; min-height: 0; border-radius: 6px; }
+.sf--guild .gh-note__scroll:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.sf--guild .gh-note__text { margin: 0; font-size: 20px; line-height: 1.4; font-weight: 700; color: var(--ink); white-space: pre-line; overflow-wrap: anywhere; }
+.sf--guild .gh-note__text.is-empty { font-weight: 400; color: var(--ink-soft); }
+.sf--guild .gh-note__meta { flex: none; margin: 0; font-size: 16px; line-height: 1.2; color: var(--ink-soft); }
+
+/* ── góp quỹ ── */
+.sf--guild .gh-donate {
+  left: 568px; top: 190px; width: 520px; height: 440px; display: flex; flex-direction: column; gap: 10px; padding: 16px 20px 18px;
+}
+.sf--guild .gh-donate__head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.sf--guild .gh-tiers { flex: none; display: flex; flex-direction: column; gap: 8px; }
+.sf--guild .gh-tier {
+  position: relative; display: flex; align-items: center; gap: 12px; height: 84px; padding: 4px 34px 4px 12px; box-sizing: border-box;
+  font: inherit; color: var(--text); text-align: left; cursor: pointer;
+  background: rgba(6, 20, 24, .78); border: 2px solid var(--line); border-radius: 12px;
+  transition: border-color var(--dur-fast), background var(--dur-fast), transform var(--dur-fast);
+}
+.sf--guild .gh-tier:hover { border-color: var(--brass-hi); transform: translateY(-2px); }
+.sf--guild .gh-tier:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.sf--guild .gh-tier[aria-checked='true'] {
+  border-color: var(--brass-hi); background: rgba(14, 40, 48, .95); box-shadow: 0 0 0 3px var(--ink), 0 0 0 6px var(--brass-hi);
+}
+.sf--guild .gh-tier .gh-art { flex: none; }
+.sf--guild .gh-tier__main { flex: none; width: 168px; display: flex; flex-direction: column; gap: 2px; }
+.sf--guild .gh-tier__name { font-size: 20px; line-height: 1.2; font-weight: 900; color: var(--brass-hi); }
+.sf--guild .gh-tier__cost { display: inline-flex; align-items: center; gap: 4px; font-size: 18px; font-weight: 800; line-height: 1.2; }
+.sf--guild .gh-tier__side { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.sf--guild .gh-tier__gain { font-size: 16px; line-height: 1.2; color: var(--text); }
+.sf--guild .gh-tier__check { position: absolute; right: 10px; top: 10px; color: var(--brass-hi); }
+.sf--guild .gh-tier[data-state='short'] .gh-tier__cost { color: var(--coral); }
+.sf--guild .gh-donate[data-done] .gh-tier { height: 48px; transform: none; cursor: default; }
+.sf--guild .gh-donate[data-done] .gh-tier__side { display: none; }
+.sf--guild .gh-donate[data-done] .gh-tier__main { width: auto; flex-direction: row; align-items: center; gap: 14px; }
+.sf--guild .gh-donate[data-done] .gh-tier:not([data-state='done']) { opacity: .5; filter: grayscale(.6); }
+.sf--guild .gh-donate[data-done] .gh-tier .gh-art { width: 32px; height: 32px; }
+.sf--guild .gh-donate__reason { flex: none; margin: 0; min-height: 22px; font-size: 18px; line-height: 1.2; font-weight: 800; color: var(--coral); }
+.sf--guild .gh-donate__done.st-paper--note { flex: none; margin: 0; padding: 12px 18px; font-size: 18px; line-height: 1.3; font-weight: 700; }
+.sf--guild .gh-donate__cta.st-cta { margin-top: auto; width: 100%; }
+.sf--guild .gh-error { flex: none; margin: 0; font-size: 16px; line-height: 1.25; font-weight: 800; color: var(--coral); }
+
+/* ── thưởng chờ nhận ── */
+.sf--guild .gh-claims { left: 568px; top: 650px; width: 520px; bottom: 24px; display: flex; flex-direction: column; gap: 10px; padding: 14px 18px 16px; }
+.sf--guild .gh-claims__list { flex: 1; min-height: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.sf--guild .gh-claim {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; grid-template-areas: 'art title btn' 'rew rew rew'; column-gap: 12px; row-gap: 6px; align-items: center;
+  padding: 8px 12px; background: rgba(6, 20, 24, .78); border: 2px solid var(--brass-lo); border-radius: 12px;
+}
+.sf--guild .gh-claim .gh-art { grid-area: art; }
+.sf--guild .gh-claim__title { grid-area: title; margin: 0; font-size: 18px; line-height: 1.2; font-weight: 800; overflow-wrap: anywhere; }
+.sf--guild .gh-claim__btn { grid-area: btn; }
+.sf--guild .gh-claim__rewards { grid-area: rew; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 0; }
+.sf--guild .gh-claim__expires { margin-left: auto; font-size: 16px; line-height: 1.2; color: var(--text-dim); }
+
+/* ── "Hôm nay" (cột phải: giấy có chân nút) ── */
+.sf--guild .gh-today { left: 1112px; right: 24px; top: 190px; bottom: 24px; display: flex; flex-direction: column; padding: 0; }
+.sf--guild .gh-today__head { flex: none; padding: 16px 24px 12px; border-bottom: 3px solid var(--ink); }
+.sf--guild .gh-today__body { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; padding: 16px 24px; overflow: hidden; }
+.sf--guild .gh-wallet { display: flex; flex-direction: column; gap: 4px; }
+.sf--guild .gh-wallet__label { font-size: 18px; font-weight: 800; color: var(--ink-soft); }
+.sf--guild .gh-wallet__num { display: inline-flex; align-items: center; gap: 10px; }
+.sf--guild .gh-today__body::after {
+  content: ''; position: absolute; right: -40px; bottom: -40px; width: 260px; height: 260px; opacity: .1; pointer-events: none;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='%231b2a33' stroke-width='5' stroke-linecap='round'><circle cx='50' cy='50' r='16'/><circle cx='50' cy='50' r='34'/><path d='M50 8v26M50 66v26M8 50h26M66 50h26M20 20l19 19M61 61l19 19M80 20L61 39M39 61L20 80'/></svg>") center / contain no-repeat;
+}
+.sf--guild .gh-facts { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; font-size: 18px; line-height: 1.3; font-weight: 700; }
+.sf--guild .gh-facts li { display: flex; align-items: flex-start; gap: 10px; }
+.sf--guild .gh-facts svg { flex: none; margin-top: 2px; color: var(--brass-lo); }
+.sf--guild .gh-today__foot { flex: none; display: flex; flex-direction: column; gap: 12px; padding: 14px 24px 18px; border-top: 3px solid var(--ink); background: rgba(228, 211, 170, .6); }
+.sf--guild .gh-today__foot .st-cta { width: 100%; }
+
+/* ── hộp thoại (portal: ngoài sân khấu, đơn vị px thật) ── */
+.gh-dlg { display: flex; flex-direction: column; gap: 10px; }
+.gh-dlg__label { margin: 0; font-weight: 800; color: var(--text); }
+.gh-dlg__area { width: 100%; min-height: 150px; resize: vertical; box-sizing: border-box; font: inherit; line-height: 1.4; padding-top: 10px; padding-bottom: 10px; }
+.gh-dlg__count { margin: 0; font-size: 16px; color: var(--text-dim); }
+.gh-dlg__count.is-over { color: var(--coral, var(--danger)); font-weight: 800; }
+.gh-dlg__error { margin: 0; font-weight: 800; color: var(--coral, var(--danger)); }
+.gh-dlg__note { margin: 0; color: var(--text-dim); }
+.gh-dlg__switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.gh-emblems { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.gh-emblem {
+  display: grid; place-items: center; min-height: 64px; padding: 4px; cursor: pointer; background: rgba(6, 20, 24, .55);
+  border: 2px solid var(--line, rgba(255, 255, 255, .25)); border-radius: 10px;
+}
+.gh-emblem[aria-checked='true'] { border-color: var(--brass-hi, var(--amber)); box-shadow: 0 0 0 3px var(--brass-hi, var(--amber)); }
+.gh-emblem:focus-visible { outline: 3px solid var(--focus, #7ad0ff); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sf--guild .gh-levelup.st-ribbon, .sf--guild .gh-banner[data-levelup] .gh-cloth { animation: none; }
+  .sf--guild .gh-tier { transition: none; }
+}
+[data-motion='reduced'] .sf--guild .gh-levelup.st-ribbon, [data-motion='reduced'] .sf--guild .gh-banner[data-levelup] .gh-cloth { animation: none; }
+[data-motion='reduced'] .sf--guild .gh-tier { transition: none; }

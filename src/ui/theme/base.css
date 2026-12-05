@@ -1,0 +1,95 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; color-scheme: dark; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  overflow-x: hidden;
+  font-family: var(--font);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+  color: var(--text);
+  background-color: var(--bg-0);
+  /* đường đồng mức hải đồ rất mờ */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480' viewBox='0 0 480 480' fill='none' stroke='rgba(172,197,188,0.06)' stroke-width='1'%3E%3Cpath d='M0 120C80 80 140 160 240 120S400 70 480 120'/%3E%3Cpath d='M0 250C90 210 160 300 260 250S410 200 480 250'/%3E%3Cpath d='M0 370C70 330 150 420 250 370S400 330 480 370'/%3E%3Cpath d='M0 460C100 430 170 490 270 455S410 430 480 460'/%3E%3C/svg%3E");
+  background-size: 480px 480px;
+  background-attachment: fixed;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, p { margin: 0; }
+h1, h2, h3, h4 { line-height: var(--lh-tight); font-weight: 700; }
+h1 { font-size: var(--fs-xl); line-height: 28px; }
+h2 { font-size: var(--fs-xl); line-height: 28px; }
+h3 { font-size: var(--fs-lg); line-height: 26px; }
+@media (min-width: 768px) { h1 { font-size: var(--fs-2xl); line-height: 36px; } }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+img, svg { display: block; max-width: 100%; }
+button, a, input, select, textarea { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; background: none; border: 0; padding: 0; margin: 0; }
+button:disabled, button[aria-disabled='true'] { cursor: not-allowed; }
+a { color: var(--signal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+input, select, textarea {
+  min-height: var(--tap);
+  height: var(--tap);
+  font-size: var(--fs-md);
+  padding: 0 var(--sp-3);
+  background: var(--bg-1);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-2);
+  color: var(--text);
+}
+textarea { height: auto; padding: var(--sp-2) var(--sp-3); }
+input::placeholder { color: var(--text-faint); }
+:focus-visible { outline: var(--bw-2) solid var(--focus); outline-offset: 2px; }
+:focus:not(:focus-visible) { outline: none; }
+main:focus { outline: none; }
+::selection { background: var(--signal-dim); color: var(--text); }
+
+.num { font-variant-numeric: tabular-nums; }
+.dim { color: var(--text-dim); }
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* safe-area helpers */
+.safe-top { padding-top: env(safe-area-inset-top, 0px); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.safe-x { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+
+/* scrollbar */
+* { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse-soft { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+.anim { animation-timing-function: var(--ease); }
+
+/* Lưới 12 cột: 4 cột < 768, 8 cột 768–1199, 12 cột >= 1200. Màn tự đặt grid-column. */
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+}
+@media (min-width: 768px) { .grid-12 { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .grid-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
+
+/* Giảm chuyển động: không transform; chỉ mờ dần <= 100ms */
+[data-motion='reduced'] { scroll-behavior: auto; }
+[data-motion='reduced'] .anim,
+[data-motion='reduced'] .anim::before,
+[data-motion='reduced'] .anim::after {
+  animation-name: fade-in !important;
+  animation-duration: 100ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 100ms !important;
+  transition-property: opacity !important;
+  transform: none !important;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

@@ -1,0 +1,17 @@
+.iconbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tap);
+  height: var(--tap);
+  flex: none;
+  color: var(--text-dim);
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-2);
+  transition: background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+}
+.iconbtn:hover { color: var(--text); background: var(--bg-3); }
+.iconbtn[aria-pressed='true'] { color: var(--text); border: 2px solid var(--signal); background: var(--signal-soft); }
+.iconbtn:disabled { color: var(--disabled-fg); border: 1px dashed var(--line-strong); background: transparent; cursor: not-allowed; }
+[data-motion='reduced'] .iconbtn { transition: none; }

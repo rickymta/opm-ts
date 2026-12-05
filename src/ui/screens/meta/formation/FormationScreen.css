@@ -1,0 +1,519 @@
+/* Màn Bố trí đội — mobile-first, bố cục 8/4 cột từ 1200px, 5/3 cột ở 768–1199. Chỉ dùng biến của tokens.css. */
+.mt-formation {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+.mt-formation__layout {
+  min-width: 0;
+}
+.mt-formation__main,
+.mt-formation__side-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+/* Mobile: aside không có hộp riêng để chân ghim dính theo cả màn. */
+.mt-formation__aside {
+  display: contents;
+}
+
+/* ── Hai lưới ── */
+.mt-formation__grids {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+.mt-formation__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.mt-formation__sidehead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+.mt-formation__sidetitle {
+  font-size: var(--fs-md);
+  color: var(--text);
+}
+.mt-formation__side--enemy .mt-formation__sidetitle {
+  color: var(--enemy);
+}
+.mt-formation__side--ally .mt-formation__sidetitle {
+  color: var(--ally);
+}
+.mt-formation__count {
+  font-size: var(--fs-md);
+  color: var(--text-dim);
+}
+
+/* ── Nội dung ô (phủ kín nút ô) ── */
+.mt-formation__cell {
+  position: static;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--tap);
+}
+.mt-formation__cell--empty {
+  color: var(--text-dim);
+}
+.mt-formation__celltext {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  max-width: 100%;
+}
+.mt-formation__cell--ally .mt-formation__name {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+.mt-formation__reasonline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-1);
+  font-size: var(--fs-xs);
+  line-height: 1.2;
+  color: var(--text-dim);
+  text-align: center;
+}
+.mt-formation__check {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  color: var(--signal);
+}
+.mt-formation__name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+  max-width: 100%;
+  font-size: var(--fs-xs);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.mt-formation__lv {
+  font-size: var(--fs-xs);
+  color: var(--text-dim);
+}
+.mt-formation__covered {
+  font-size: var(--fs-xs);
+  color: var(--text-dim);
+  border-top: 1px solid var(--line-strong);
+  padding-top: 1px;
+}
+
+/* ── Trạng thái, chú giải ── */
+.mt-formation__status {
+  min-height: calc(var(--fs-sm) * 2.8);
+  padding: var(--sp-2) var(--sp-3);
+  border-left: 3px solid var(--signal-dim);
+  background: var(--bg-2);
+  font-size: var(--fs-sm);
+  color: var(--text);
+}
+.mt-formation__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-4);
+  font-size: var(--fs-sm);
+  color: var(--text-dim);
+}
+.mt-formation__legenditem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+
+/* ── Băng dự bị ── */
+.mt-formation__bench {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: var(--sp-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mt-formation__benchbtn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  min-width: 0;
+  min-height: 72px;
+  padding: var(--sp-2) var(--sp-3);
+  text-align: left;
+  color: var(--text);
+  background: var(--bg-1);
+  border: var(--bw-1, 1px) solid var(--line);
+  border-radius: var(--radius-2);
+  transition: border-color var(--dur-fast), background-color var(--dur-fast);
+}
+.mt-formation__benchbtn:hover {
+  border-color: var(--line-strong);
+  background: var(--bg-2);
+}
+.mt-formation__benchbtn[aria-pressed='true'] {
+  border: var(--bw-2, 2px) solid var(--signal);
+  background: var(--signal-soft);
+}
+.mt-formation__benchcheck {
+  position: absolute;
+  top: var(--sp-1);
+  right: var(--sp-1);
+  color: var(--signal);
+}
+.mt-formation__benchbtn[data-placed='true'] {
+  border-style: dashed;
+}
+.mt-formation__benchinfo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+.mt-formation__benchname {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.mt-formation__benchtags {
+  gap: var(--sp-1) var(--sp-2);
+  font-size: var(--fs-xs);
+}
+
+/* ── Vùng chịu đòn ── */
+.mt-formation__threats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mt-formation__threat .btn[aria-pressed='true'] {
+  border-color: var(--signal);
+  background: var(--signal-soft);
+}
+.mt-formation__threat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  padding-bottom: var(--sp-3);
+  border-bottom: 1px solid var(--line);
+}
+.mt-formation__threat:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.mt-formation__threatname {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+  color: var(--amber);
+}
+.mt-formation__note {
+  margin-top: var(--sp-3);
+}
+
+/* ── Chính sách ── */
+.mt-formation__policies {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: var(--sp-2);
+}
+.mt-formation__policy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+  min-height: var(--tap);
+  padding: var(--sp-3);
+  text-align: left;
+  color: var(--text);
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-1);
+  transition: border-color var(--dur-fast), background-color var(--dur-fast);
+}
+.mt-formation__policy:hover {
+  border-color: var(--line-strong);
+}
+.mt-formation__policy[aria-checked='true'] {
+  border: var(--bw-2, 2px) solid var(--signal);
+  background: var(--signal-soft);
+}
+.mt-formation__policyhead {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+/* ── Lỗi từ máy chủ ── */
+.mt-formation__errors {
+  padding: var(--sp-3);
+  border: 1px solid var(--danger);
+  border-left-width: 3px;
+  border-radius: var(--radius-1);
+  background: var(--danger-soft);
+  font-size: var(--fs-sm);
+}
+.mt-formation__errors ul {
+  margin: var(--sp-2) 0 0;
+  padding-left: var(--sp-4);
+}
+
+/* ── Khối thu gọn (Mối đe doạ, Lệnh Thuyền Trưởng, đội địch ở mobile) ── */
+.mt-formation__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-1) var(--sp-3);
+  min-height: var(--tap);
+  cursor: pointer;
+  color: var(--text);
+}
+.mt-formation__summarytitle {
+  font-size: var(--fs-lg);
+}
+.mt-formation__summarynow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  color: var(--text-dim);
+}
+.mt-formation__detailsbody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding-top: var(--sp-3);
+}
+.mt-formation__enemydet {
+  border: var(--bw-1, 1px) solid var(--line);
+  border-radius: var(--radius-2);
+  padding: 0 var(--sp-3) var(--sp-3);
+}
+.mt-formation__enemydet > .mt-formation__summary {
+  margin: 0 calc(var(--sp-3) * -1);
+  padding: 0 var(--sp-3);
+}
+.mt-formation__enemydet[open] > .mt-formation__summary {
+  margin-bottom: var(--sp-2);
+}
+
+/* ── Ô lưới của màn này (không đụng SlotGrid.css) ── */
+.mt-formation .sg[data-side='ally'] .sg__cell {
+  min-height: 136px;
+  border-radius: var(--radius-2);
+}
+.mt-formation .sg[data-side='ally'] .sg__mark--blocked {
+  display: none;
+}
+.mt-formation .sg[data-side='enemy'] .sg__cell {
+  min-height: 64px;
+  border-radius: var(--radius-2);
+}
+.mt-formation[data-locked='true'] .sg[data-side='ally'] .sg__cell {
+  border-style: dashed;
+  background: repeating-linear-gradient(45deg, var(--bg-2) 0 4px, transparent 4px 8px), var(--bg-deep, var(--bg-0));
+}
+
+/* ── Chân ghim "Ra khơi" ── */
+.mt-formation__bar {
+  position: sticky;
+  bottom: calc(var(--bottomnav-h) + env(safe-area-inset-bottom, 0px));
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+  border-top: var(--bw-1, 1px) solid var(--line-strong);
+  background: var(--bg-deep, var(--bg-0));
+  min-width: 0;
+}
+.mt-formation__reason {
+  color: var(--text);
+  font-size: var(--fs-sm);
+}
+.mt-formation__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.mt-formation__start {
+  flex: 1 1 140px;
+}
+.mt-formation__tools,
+.mt-formation__toolrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.mt-formation__controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+.mt-formation__counts {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+[data-motion='reduced'] .mt-formation__benchbtn,
+[data-motion='reduced'] .mt-formation__policy {
+  transition: none;
+}
+
+/* ── Mobile (< 768): thanh Ra khơi ghim trên thanh dưới không được che phần tử đang focus ── */
+@media (max-width: 767px) {
+  .mt-formation__benchbtn,
+  .mt-formation__policy,
+  .mt-formation [data-slot-cell],
+  .mt-formation__toolrow .btn,
+  .mt-formation__threat .btn,
+  .mt-formation__summary,
+  .mt-formation [data-testid='formation-remove'] {
+    scroll-margin-bottom: calc(var(--tap) * 2 + var(--sp-5));
+  }
+  .mt-formation__benchbtn {
+    min-height: 64px;
+  }
+  .mt-formation__layout {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+  }
+  .mt-formation__grids {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+  }
+  .mt-formation__bar {
+    padding-bottom: calc(var(--sp-3) + var(--sp-1));
+  }
+}
+
+/* ── Từ 768: lưới ta ngang, ô tối thiểu 120; cột phụ ghim bên phải ── */
+@media (min-width: 768px) {
+  .mt-formation__grids {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+  }
+  .mt-formation__main {
+    grid-column: 1 / 6;
+    grid-row: 1;
+  }
+  .mt-formation__aside {
+    grid-column: 6 / -1;
+    grid-row: 1;
+    position: sticky;
+    top: 88px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    /* --mt-row-top: vị trí tự nhiên của hàng lưới (useRowTop) — để chân ghim không tràn khung nhìn khi chưa cuộn. */
+    max-height: calc(100dvh - max(var(--mt-row-top, 88px), 88px) - var(--bottomnav-h) - var(--sp-5));
+    border: var(--bw-1, 1px) solid var(--line);
+    border-radius: var(--radius-3);
+    background: var(--bg-1);
+    overflow: hidden;
+  }
+  .mt-formation__side-col {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: var(--sp-4);
+  }
+  .mt-formation__bar {
+    position: static;
+    flex: none;
+    background: var(--bg-1);
+  }
+  .mt-formation .sg[data-side='ally'] .sg__cell {
+    min-height: 120px;
+  }
+  .mt-formation__cell--ally {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--sp-3);
+    text-align: left;
+  }
+  .mt-formation__cell--ally .mt-formation__celltext {
+    align-items: flex-start;
+    flex: 1 1 0;
+  }
+  .mt-formation__cell--ally .mt-formation__name {
+    font-size: var(--fs-sm);
+  }
+  .mt-formation__cell--full,
+  .mt-formation__cell--ally .mt-formation__reasonline {
+    justify-content: flex-start;
+    text-align: left;
+  }
+  .mt-formation__cell--empty {
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--sp-2);
+  }
+}
+
+/* ── Desktop (≥ 1200): vùng chính 8 cột, cột phụ 4 cột; lưới ta 5 cột + lưới địch 3 cột ── */
+@media (min-width: 1200px) {
+  .mt-formation__main {
+    grid-column: 1 / 9;
+  }
+  .mt-formation__aside {
+    grid-column: 9 / -1;
+    max-height: calc(100dvh - max(var(--mt-row-top, 88px), 88px) - var(--sp-5));
+  }
+  .mt-formation__grids {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+    column-gap: var(--sp-5);
+    row-gap: var(--sp-3);
+    align-items: start;
+  }
+  .mt-formation__side--ally {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .mt-formation__side--enemy {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .mt-formation__controls {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .mt-formation .sg[data-side='enemy'] .sg__cell {
+    min-height: 88px;
+  }
+}

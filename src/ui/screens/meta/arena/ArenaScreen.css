@@ -1,0 +1,328 @@
+/* ── Khoá ── */
+.mt-ar__locked {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-3);
+  max-width: 520px;
+  margin: var(--sp-5) auto;
+  padding: var(--sp-5);
+  border: var(--bw-1, 1px) dashed var(--line-strong);
+  border-radius: var(--radius-3);
+  background: var(--bg-1);
+  color: var(--amber);
+  text-align: center;
+}
+.mt-ar__locked-title {
+  color: var(--text);
+  font-size: var(--fs-xl);
+}
+.mt-ar__locked-reason {
+  color: var(--text-dim);
+}
+
+/* ── Bố cục 4/5/3 cột ≥ 1200; 3/5 + cột phụ dưới ở 768–1199; một cột < 768 ── */
+.mt-ar__listcol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+.mt-ar__aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+@media (min-width: 768px) {
+  .mt-ar__listcol {
+    grid-column: 1 / 4;
+    grid-row: 1;
+    position: sticky;
+    /* dính DƯỚI thanh trên (cao --topbar-h) + 24, như danh sách Thuỷ thủ đoàn; max-height trừ thêm 24 đáy */
+    top: calc(var(--topbar-h, 56px) + var(--sp-5));
+    align-self: start;
+    max-height: calc(var(--app-h, 100dvh) - var(--topbar-h, 56px) - var(--sp-5) * 2);
+    overflow-y: auto;
+  }
+  .mt-ar__detailcol {
+    grid-column: 4 / -1;
+    grid-row: 1;
+  }
+  .mt-ar__aside {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    gap: var(--sp-5);
+  }
+}
+@media (min-width: 1200px) {
+  .mt-ar__listcol {
+    grid-column: 1 / 5;
+  }
+  .mt-ar__detailcol {
+    grid-column: 5 / 10;
+  }
+  .mt-ar__aside {
+    grid-column: 10 / -1;
+    grid-row: 1;
+  }
+}
+
+/* ── Danh sách băng ── */
+.mt-ar__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mt-ar__item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  min-width: 0;
+  min-height: 88px;
+  padding: var(--sp-2) var(--sp-3);
+  border: var(--bw-1, 1px) solid var(--line);
+  border-left: var(--bw-3, 3px) solid var(--line);
+  border-radius: var(--radius-2);
+  background: var(--bg-1);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.mt-ar__item:hover {
+  background: var(--bg-3);
+}
+.mt-ar__item.is-selected {
+  border: var(--bw-2, 2px) solid var(--signal);
+  border-left-width: var(--bw-3, 3px);
+  background: var(--signal-soft);
+}
+.mt-ar__item.is-selected:hover {
+  background: var(--signal-soft);
+}
+.mt-ar__item-portrait {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+}
+.mt-ar__item-main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-width: 0;
+}
+.mt-ar__item-name {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.mt-ar__item-sub,
+.mt-ar__item-tags,
+.mt-ar__item-reward {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-3);
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+}
+.mt-ar__item-tags {
+  gap: var(--sp-1) var(--sp-2);
+}
+.mt-ar__reward-part {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  color: var(--text);
+  font-weight: 600;
+}
+.mt-ar__item-mark {
+  display: inline-flex;
+  flex: 0 0 20px;
+  align-items: center;
+  justify-content: center;
+  color: var(--signal);
+}
+
+/* ── Chi tiết băng ── */
+.mt-ar__detailpanel {
+  min-width: 0;
+}
+.mt-ar__detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+.mt-ar__bot-name {
+  font-size: var(--fs-xl);
+  line-height: 1.25;
+}
+.mt-ar__style {
+  font-size: var(--fs-md);
+}
+.mt-ar__team {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+.mt-ar__team .mt-grid {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.mt-ar__roster {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-sm);
+}
+.mt-ar__member {
+  min-height: var(--tap);
+  padding-inline: var(--sp-1);
+  font-weight: 700;
+}
+.mt-ar__rewards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+.mt-ar__hint {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-1);
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+}
+.mt-ar__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  min-width: 0;
+  padding-top: var(--sp-3);
+  border-top: var(--bw-1, 1px) solid var(--line);
+}
+.mt-ar__compare {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: var(--fs-sm);
+}
+.mt-ar__actions .btn-wrap--block,
+.mt-ar__actions .btn--block {
+  align-self: stretch;
+}
+
+/* Trong chân bảng trượt: bỏ đường kẻ trên (chân đã có ranh giới), nút khối */
+.dlg__actions .mt-ar__actions {
+  width: 100%;
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* ── Hồ sơ của bạn ── */
+.mt-ar__record {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+.mt-ar__score {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+}
+.mt-ar__score-num {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.mt-ar__wld,
+.mt-ar__extra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3) var(--sp-4);
+  min-width: 0;
+}
+@media (max-width: 767px) {
+  /* Mobile: điểm + T/B/H trên một hàng */
+  .mt-ar__record {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--sp-3) var(--sp-4);
+  }
+  .mt-ar__extra {
+    flex-basis: 100%;
+  }
+}
+
+/* ── Đội của bạn ── */
+.mt-ar__myteam {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  min-width: 0;
+}
+.mt-ar__myteam .mt-grid {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+/* ── Bảng hạng ── */
+.mt-ar__scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.mt-ar__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+.mt-ar__table th,
+.mt-ar__table td {
+  padding: var(--sp-2) var(--sp-1);
+  border-bottom: var(--bw-1, 1px) solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+.mt-ar__table th {
+  color: var(--text-dim);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+/* Cột số co theo nội dung và KHÔNG ngắt giữa chữ. */
+.mt-ar__table .mt-ar__num,
+.mt-ar__table th.mt-ar__num {
+  width: 1%;
+  text-align: right;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+.mt-ar__name {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-2);
+}
+.mt-ar__table tr.is-player td {
+  background: var(--signal-soft);
+  font-weight: 700;
+  border-bottom: var(--bw-1, 1px) solid var(--signal);
+}
+.mt-ar__table tr.is-player td:first-child {
+  box-shadow: inset var(--bw-3, 3px) 0 0 var(--signal);
+}

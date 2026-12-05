@@ -1,0 +1,77 @@
+/* Thư mục bang trên cảnh — px thiết kế (sân khấu 1600 × 900–1000), tiền tố `gd-`. Vùng theo đặc tả 6.3. */
+.sf--guild .gd-dir { position: absolute; inset: 0; pointer-events: none; }
+.sf--guild .gd-dir > * { pointer-events: auto; }
+.sf--guild .gd-dir .num { font-variant-numeric: tabular-nums; }
+
+/* trái trên: tìm */
+.sf--guild .gd-dir__search { position: absolute; left: 24px; top: 130px; width: 760px; height: 72px; box-sizing: border-box; display: flex; align-items: center; gap: 12px; padding: 0 14px; }
+.sf--guild .gd-search { flex: 1; min-width: 0; min-height: 48px; }
+.sf--guild .gd-only { flex: none; }
+.sf--guild .gd-only .st-switch__text { font-size: 18px; white-space: nowrap; }
+
+/* trái: danh sách */
+.sf--guild .gd-dir__list { position: absolute; left: 24px; top: 214px; width: 760px; bottom: 24px; }
+.sf--guild .gd-dir__scroll { height: 100%; padding: 4px 12px 40px 4px; box-sizing: border-box; }
+.sf--guild .gd-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.sf--guild .gd-row { height: 96px; padding: 10px 18px 10px 22px; gap: 16px; align-items: center; }
+.sf--guild .gd-row__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.sf--guild .gd-row__head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.sf--guild .gd-row__name { min-width: 0; font-size: 22px; font-weight: 800; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sf--guild .gd-row__head .st-chip { flex: none; }
+.sf--guild .gd-row__motto, .sf--guild .gd-row__leader { font-size: 16px; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sf--guild .gd-row__motto { color: var(--text); }
+.sf--guild .gd-row__leader { color: var(--text-dim); }
+.sf--guild .gd-row__side { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.sf--guild .gd-row__count { font-size: 18px; font-weight: 800; white-space: nowrap; }
+.sf--guild .gd-more { display: flex; margin: 14px auto 0; }
+.sf--guild .gd-note { display: flex; align-items: center; gap: 12px; margin: 24px 8px; font-size: 22px; font-weight: 800; }
+.sf--guild .gd-empty { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 44px 24px; text-align: center; color: var(--text); }
+.sf--guild .gd-empty > svg { color: var(--brass-hi); }
+.sf--guild .gd-empty__title { margin: 0; font-size: 26px; font-weight: 900; }
+.sf--guild .gd-empty__text { margin: 0; font-size: 18px; color: var(--text-dim); }
+.sf--guild .gd-error { display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 24px 8px; text-align: center; }
+.sf--guild .gd-error p { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 22px; font-weight: 800; color: var(--coral); }
+
+/* phải: dải thưởng chờ nhận + chi tiết */
+.sf--guild .gd-dir__claims { position: absolute; left: 808px; right: 24px; top: 130px; height: 120px; }
+.sf--guild .gd-dir__side { position: absolute; left: 808px; right: 24px; top: 130px; bottom: 24px; }
+.sf--guild .gd-dir[data-claims='true'] .gd-dir__side { top: 270px; }
+
+.sf--guild .gd-claims { height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 4px; padding: 10px 18px 12px 20px; }
+.sf--guild .gd-claims .st-h2 { font-size: 20px; line-height: 1.1; }
+.sf--guild .gd-claims__list { flex: 1; min-height: 0; margin: 0; padding: 0; list-style: none; overflow: auto; display: flex; flex-direction: column; gap: 6px; scrollbar-width: thin; }
+.sf--guild .gd-claim { display: flex; align-items: center; gap: 12px; }
+.sf--guild .gd-claim__body { flex: 1; min-width: 0; }
+.sf--guild .gd-claim__name { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.2; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sf--guild .gd-claim__rewards { display: flex; flex-wrap: wrap; gap: 0 14px; margin: 0; padding: 0; list-style: none; font-size: 16px; font-weight: 700; color: var(--brass-hi); }
+.sf--guild .gd-claim__rewards li { display: inline-flex; align-items: center; gap: 4px; }
+.sf--guild .gd-claim__exp { margin: 0; font-size: 16px; color: var(--text-dim); }
+.sf--guild .gd-claims__error { margin: 0; font-size: 16px; font-weight: 800; color: var(--coral); }
+.sf--guild .gd-chest { flex: none; filter: drop-shadow(0 0 8px rgba(239, 197, 110, .55)); }
+
+.sf--guild .gd-detail { height: 100%; box-sizing: border-box; display: flex; flex-direction: column; padding: 0; }
+.sf--guild .gd-detail__body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 18px; padding: 24px 28px 14px; overflow: auto; scrollbar-width: thin; }
+.sf--guild .gd-detail__head { display: flex; gap: 24px; align-items: flex-start; }
+.sf--guild .gd-detail__title { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.sf--guild .gd-detail__name { margin: 0; font-size: 36px; line-height: 1.12; font-weight: 900; overflow-wrap: anywhere; }
+.sf--guild .gd-detail__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.sf--guild .gd-detail__motto { margin: 6px 0 0; padding: 14px 18px; font-size: 20px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.sf--guild .gd-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; margin: 0; padding: 0; list-style: none; font-size: 18px; font-weight: 700; }
+.sf--guild .gd-facts li { display: flex; align-items: flex-start; gap: 10px; min-width: 0; overflow-wrap: anywhere; }
+.sf--guild .gd-facts li > svg { flex: none; margin-top: 2px; color: var(--ink-accent); }
+.sf--guild .gd-facts__loading { grid-column: 1 / -1; color: var(--ink-soft); }
+.sf--guild .gd-detail__empty { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; font-size: 22px; font-weight: 700; color: var(--ink-soft); }
+.sf--guild .gd-detail__empty p { margin: 0; }
+.sf--guild .gd-detail__empty > svg { color: var(--brass-lo); }
+.sf--guild .gd-detail__foot { flex: none; display: flex; flex-direction: column; gap: 10px; padding: 14px 28px 18px; border-top: 3px solid var(--ink); background: rgba(228, 211, 170, .6); }
+.sf--guild .gd-detail__foot .st-cta { width: 100%; }
+.sf--guild .gd-create { align-self: flex-start; }
+/* thứ tự Tab: Gia nhập → Lập bang mới (DOM), nhưng nút phụ nằm TRÊN nút chính (đặc tả 6.3) */
+.sf--guild .gd-detail__foot .gd-create { order: -1; }
+.sf--guild .gd-detail__foot .gd-cooldown { order: -2; }
+.sf--guild .gd-detail__foot .st-cta[data-testid='guild-create-open'] { order: 0; }
+.sf--guild .gd-cooldown { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 18px; font-weight: 800; color: var(--ink-danger); }
+.sf--guild .gd-cooldown > svg { flex: none; }
+.sf--guild .gd-reason { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: 18px; font-weight: 800; line-height: 1.3; color: var(--ink-accent); }
+.sf--guild .gd-reason > svg { flex: none; margin-top: 1px; }
+.sf--guild .gd-reason--err { color: var(--ink-danger); }

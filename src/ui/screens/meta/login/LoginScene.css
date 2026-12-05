@@ -1,0 +1,67 @@
+/* Màn tiêu đề (sân khấu 1600 × 900–1000, px thiết kế). Đường chân trời của nền biển nằm ở calc(--stage-h / 2 + 58px). */
+.lg-scene { position: absolute; inset: 0; overflow: hidden; --lg-horizon: calc(var(--stage-h, 900px) / 2 + 58px); }
+
+/* bóng đằng xa trên chân trời */
+.lg-horizon { position: absolute; left: 0; right: 0; top: calc(var(--lg-horizon) - 150px); height: 150px; pointer-events: none; }
+.lg-sil { fill: #0c3a4e; opacity: .8; }
+.lg-ship { position: absolute; left: 620px; bottom: -6px; animation: lg-bob 6s ease-in-out infinite; }
+.lg-light { position: absolute; left: 820px; bottom: -6px; }
+.lg-light__glow { fill: #fff3c4; opacity: .55; }
+.lg-light__lamp { fill: #ffd98a; }
+@keyframes lg-bob { 0%, 100% { transform: translateY(0) rotate(-0.8deg); } 50% { transform: translateY(5px) rotate(0.8deg); } }
+
+
+/* khối tiêu đề bên trái */
+.lg-brand {
+  position: absolute; left: 96px; top: calc(var(--stage-h, 900px) / 2 - 390px); width: 880px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
+}
+.lg-medal {
+  display: grid; place-items: center; width: 140px; height: 140px; border-radius: 50%; margin-bottom: 4px;
+  background: radial-gradient(circle at 40% 30%, #1d4a58, #071a20 75%);
+  border: 6px solid var(--brass); box-shadow: 0 0 0 4px var(--ink), 0 12px 20px rgba(0, 0, 0, .45), inset 0 0 22px rgba(0, 0, 0, .6);
+}
+.lg-title {
+  margin: 0; font-size: 96px; line-height: 1.15; font-weight: 900; letter-spacing: .01em; white-space: nowrap;
+  color: #fff3cf; -webkit-text-stroke: 12px var(--ink); paint-order: stroke fill;
+  filter: drop-shadow(0 8px 0 var(--brass-lo)) drop-shadow(0 14px 12px rgba(0, 0, 0, .35));
+}
+.lg-tagline { margin: 10px 0 0 6px; max-width: 760px; font-size: 30px; line-height: 1.3; }
+.lg-intro {
+  position: absolute; left: 100px; top: calc(var(--lg-horizon) + 56px); width: 700px; margin: 0;
+  font-size: 22px; line-height: 1.45; font-weight: 700;
+}
+
+/* thẻ thuyền trưởng */
+.lg-card {
+  position: absolute; right: 100px; top: calc(var(--stage-h, 900px) / 2 - 340px); width: 520px; padding: 52px 36px 28px;
+}
+.lg-card .notice { margin-bottom: 12px; --nb: rgba(201, 151, 63, .3); --nc: var(--brass-lo); color: var(--ink); }
+.lg-card .notice, .lg-card .notice * { color: var(--ink); }
+.lg-form { display: flex; flex-direction: column; gap: 16px; }
+.lg-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.lg-field label { font-size: 18px; font-weight: 900; color: var(--ink); }
+.lg-box { position: relative; flex: 1 1 auto; min-width: 0; }
+.lg-box > svg { position: absolute; right: 14px; top: 50%; margin-top: -11px; color: var(--ink-danger); pointer-events: none; }
+.lg-field input.st-input:focus-visible { outline-color: var(--ink); }
+.lg-field input[aria-invalid='true'] { padding-right: 46px; }
+.lg-pw { display: flex; gap: 10px; min-width: 0; }
+.lg-eye {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; width: 52px; min-height: 52px; padding: 0; cursor: pointer;
+  color: var(--ink); background: linear-gradient(var(--brass-hi), var(--brass)); border: 3px solid var(--ink); border-radius: 10px;
+  box-shadow: 0 3px 0 rgba(27, 42, 51, .5);
+}
+.lg-eye:hover { background: linear-gradient(#ffd98a, var(--brass-hi)); }
+.lg-eye[aria-pressed='true'] { background: var(--ink); color: var(--brass-hi); box-shadow: none; transform: translateY(2px); }
+.lg-eye:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.lg-hint { margin: 0; font-size: 16px; line-height: 1.3; color: var(--ink-soft); }
+.lg-error { display: flex; flex-direction: column; gap: 6px; min-height: 0; }
+.lg-error.is-empty { display: none; }
+.lg-card .inerr { --nb: rgba(240, 128, 106, .3); --nc: var(--ink-danger); font-size: 16px; }
+.lg-cooldown { margin: 0; font-size: 16px; font-weight: 700; color: var(--ink-soft); }
+
+/* nút chính: StageCta của kit (nút gửi thật); chỉ trải đủ rộng thẻ */
+.lg-card .lg-cta { width: 100%; }
+
+@media (prefers-reduced-motion: reduce) { .lg-ship { animation: none; } }
+[data-motion='reduced'] .lg-ship { animation: none; }

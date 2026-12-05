@@ -1,0 +1,25 @@
+/* Hàng rào lỗi + thông báo lệch phiên bản. Dùng vật liệu sân khấu (--ink, --brass… khai ở stage.css cho `.app-err` / `.stage`). */
+.app-err { --u: 1px; position: relative; min-height: 70vh; color: var(--text); font-family: var(--font); }
+.app-err--scene { position: absolute; inset: 0; min-height: 0; }
+.app-err--app { position: fixed; inset: 0; min-height: 0; z-index: 100; background: var(--bg-deep); }
+.app-err .sbk { position: absolute; inset: 0; }
+.app-err__window { z-index: 1; width: 720px; max-width: calc(100% - 32px); max-height: calc(100% - 48px); overflow: visible; }
+.app-err__body { display: flex; flex-direction: column; gap: 14px; max-height: calc(100vh - 160px); }
+.app-err__lead { display: flex; align-items: flex-start; gap: 12px; margin: 0; font-size: 20px; line-height: 1.4; }
+.app-err__lead > svg { flex: none; color: var(--coral); margin-top: 2px; }
+.app-err__route { margin: 0; }
+.app-err__detail { font-size: 16px; color: var(--text-dim); }
+.app-err__detail pre { margin: 8px 0 0; padding: 10px 12px; max-height: 160px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; background: rgba(0, 0, 0, .35); border-radius: 8px; }
+.app-err__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; margin-top: 8px; }
+.app-err__missing { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.app-err__missing code { font-size: 16px; }
+.app-err__facts { font-size: 16px; color: var(--text-dim); margin: 0; }
+
+/* Bố cục cũ (không có sân khấu): thẻ giữa trang bằng token web. */
+.app-err--legacy { display: grid; place-items: center; padding: var(--sp-5, 24px) var(--sp-4, 16px); }
+.app-err__legacy-card { width: min(520px, 100%); padding: var(--sp-5, 24px); background: var(--bg-1); border: 1px solid var(--danger); border-radius: var(--radius-3, 12px); display: flex; flex-direction: column; gap: var(--sp-3, 12px); }
+.app-err__legacy-card p { margin: 0; font-size: 16px; line-height: 1.5; }
+.app-err__legacy-title { margin: 0; font-size: 22px; line-height: 28px; font-weight: 700; }
+.app-err__legacy-pre { margin: 0; padding: 8px 10px; max-height: 140px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; background: var(--bg-0); border-radius: 6px; }
+.app-err__legacy-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2, 8px); }
+.app-err__legacy-actions > * { flex: 1 1 140px; }

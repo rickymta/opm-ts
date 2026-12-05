@@ -1,0 +1,8 @@
+/* Trạng thái KHOÁ của Bang Hội trên cảnh: cùng chất liệu với Đấu trường chưa mở (`st-window` + bảng tên + ổ khoá + chip + nút chính). */
+.sf--guild .gd-lk { width: 640px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 58px; text-align: center; }
+.sf--guild .gd-lk__plate { display: inline-flex; align-items: center; gap: 10px; font-size: 24px; }
+.sf--guild .gd-lk__lock { color: var(--brass-hi); filter: drop-shadow(0 3px 0 #061418); }
+.sf--guild .gd-lk__text { margin: 0; font-size: 18px; color: var(--text-dim); }
+.sf--guild .gd-lk__reason { margin: 0; font-size: 22px; font-weight: 800; line-height: 1.3; color: var(--text); }
+.sf--guild .gd-lk .st-chip { margin: 0; }
+.sf--guild .gd-lk__cta { margin-top: 8px; min-width: 360px; }

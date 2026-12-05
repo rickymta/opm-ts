@@ -1,0 +1,228 @@
+/* Cảnh sảnh (Bến cảng) trong sân khấu 1600 × 900–1000 (đơn vị = px thiết kế, cả khung co giãn cùng nhau).
+ * Quy tắc: HUD neo `position: absolute` theo mép sân khấu; cụm dưới neo bằng `bottom`; không fixed/sticky/vw/vh/@media rộng. */
+.hub-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-size: 18px;
+  line-height: 1.3;
+}
+[hidden].hub-scene__body { display: none !important; }
+
+/* ── Lớp 0: thế giới ── */
+.hub-scene__world { position: absolute; inset: 0; z-index: 0; }
+.hub-scene .mt-promenade--stage {
+  position: absolute; inset: 0; border: 0; border-radius: 0; box-shadow: none; background: var(--bg-deep);
+}
+.hub-scene .mt-promenade--stage .mt-promenade__viewport { position: absolute; inset: 0; }
+/* thế giới phố cảng: bề rộng 3 sân khấu (= WORLD_W trong HubWorld.tsx), trời là gradient neo theo đáy */
+.hub-scene .mt-promenade--stage .mt-promenade__world {
+  width: 3200px; min-width: 0; height: 100%; cursor: default;
+}
+
+/* nhân vật */
+.hub-scene .mt-promenade--stage .mt-promenade__actor { --sprite-height: 255px; bottom: 150px; }
+.hub-scene .mt-promenade--stage .mt-promenade__name {
+  margin-bottom: -6px; padding: 2px 14px; font-size: 17px; line-height: 1.2; color: var(--text);
+  background: rgba(6, 20, 24, .74); border: 2px solid rgba(248, 233, 203, .35);
+}
+.hub-scene .mt-promenade--stage .mt-promenade__shadow {
+  bottom: 8px; width: 150px; height: 40px; border-radius: 50%;
+  background: rgba(239, 188, 110, .22); border: 4px solid rgba(239, 188, 110, .85);
+  box-shadow: 0 0 22px rgba(239, 188, 110, .55), inset 0 0 14px rgba(239, 188, 110, .4);
+}
+
+/* điều khiển (giữa dưới): HUD phủ kín sân khấu, hai nhóm nút neo theo đáy; mỗi nút có chú thích nhìn thấy (16px) */
+.hub-scene .mt-promenade--stage .mt-promenade__hud {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none; display: block; min-height: 0; padding: 0; background: none;
+}
+.hub-scene .mt-promenade--stage .mt-promenade__controls { position: absolute; bottom: 10px; display: flex; align-items: flex-start; gap: 12px; pointer-events: auto; }
+.hub-scene .mt-promenade--stage .mt-promenade__controls[role='group']:not(.mt-promenade__practice) { left: calc(50% - 204px); }
+.hub-scene .mt-promenade--stage .mt-promenade__practice { left: calc(50% + 12px); }
+.hub-scene .mt-promenade__cell { display: flex; flex-direction: column; align-items: center; gap: 2px; width: 90px; }
+.hub-scene .mt-promenade__caption { font-size: 16px; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
+.hub-scene .mt-promenade--stage .mt-promenade__direction {
+  width: 56px; height: 56px; padding: 0; border-radius: 50%; color: var(--text);
+  background: rgba(6, 20, 24, .86); border: 3px solid rgba(248, 233, 203, .3); opacity: .85;
+  transition: opacity var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast) var(--ease);
+}
+.hub-scene .mt-promenade--stage .mt-promenade__direction:hover:not(:disabled),
+.hub-scene .mt-promenade--stage .mt-promenade__direction:focus-visible {
+  opacity: 1; border-color: var(--brass-hi); background: rgba(6, 20, 24, .95);
+}
+.hub-scene .mt-promenade--stage .mt-promenade__direction:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.hub-scene .mt-promenade--stage .mt-promenade__direction:disabled { opacity: .4; cursor: not-allowed; }
+.hub-scene .mt-promenade--stage .mt-promenade__action-button[aria-disabled='true'] { opacity: .5; }
+
+/* ── Lớp HUD ── */
+.hub-scene__hud { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.hub-scene__hud > * { pointer-events: auto; position: absolute; margin: 0; }
+.hub-scene ul { list-style: none; padding: 0; margin: 0; }
+.hub-scene__hud > p { padding: 0; }
+
+/* 1. Thẻ người chơi (trên trái) */
+.hub-scene__player { left: 14px; top: 12px; display: flex; align-items: flex-start; gap: 14px; pointer-events: none !important; }
+.hub-scene__avatar { position: relative; width: 96px; height: 96px; flex: none; pointer-events: auto; }
+.hub-scene__avatar-btn {
+  position: relative; display: block; width: 96px; height: 96px; padding: 0; cursor: pointer; border-radius: 14px;
+  border: 4px solid var(--ink); background: var(--bg-deep); box-shadow: 0 0 0 3px var(--brass), 0 6px 12px rgba(0, 0, 0, .5);
+  transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast);
+}
+.hub-scene__avatar-btn:hover { transform: translateY(-3px); box-shadow: 0 0 0 3px var(--brass-hi), 0 9px 14px rgba(0, 0, 0, .5); }
+.hub-scene__avatar-btn:active { transform: translateY(1px); }
+.hub-scene__avatar-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 5px; }
+.hub-scene__avatar-btn[aria-expanded='true'], .hub-scene__avatar-btn:active { box-shadow: 0 0 0 3px var(--brass-hi), inset 0 0 0 3px var(--brass-hi); }
+.hub-scene__face { width: 100%; height: 100%; border-radius: 9px; }
+.hub-scene__swap {
+  position: absolute; right: -10px; top: -10px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  color: var(--ink); background: var(--brass-hi); border: 3px solid var(--ink);
+}
+.hub-scene__cleared {
+  position: absolute; left: -8px; bottom: -8px; min-width: 34px; height: 34px; padding: 0 6px; display: grid; place-items: center;
+  border-radius: 17px; background: var(--amber); color: var(--text-on-accent); border: 3px solid var(--bg-deep);
+  font-size: 18px; font-weight: 900; font-variant-numeric: tabular-nums;
+}
+.hub-scene__who { display: flex; flex-direction: column; gap: 6px; padding-top: 2px; min-width: 0; }
+.hub-scene__username { margin: 0; max-width: 280px; font-size: 24px; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hub-scene__power {
+  position: relative; isolation: isolate; display: flex; align-items: center; gap: 10px; width: 260px; height: 40px;
+  margin: 0; padding: 0 18px 0 26px; color: var(--text-on-accent); font-size: 26px; font-weight: 900; line-height: 1;
+}
+.hub-scene__power::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; transform: skewX(-14deg);
+  background: linear-gradient(100deg, var(--amber-press), var(--amber-hover) 60%, var(--amber));
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .45);
+}
+.hub-scene__power > svg { flex: none; }
+.hub-scene__info { margin: 0; max-width: 300px; font-size: 16px; line-height: 1.2; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* huy chương hải trình */
+.hub-scene__medal {
+  left: 12px; top: 122px; width: 96px; padding: 6px 0 4px; border-radius: 20px; background: rgba(6, 20, 24, .5); display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--text); cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.hub-scene__medal:hover { transform: translateY(-3px); }
+.hub-scene__medal:focus-visible { outline: none; }
+.hub-scene__medal:focus-visible .hub-scene__medal-count { outline: 3px solid var(--focus); outline-offset: 3px; }
+.hub-scene__medal-count {
+  display: grid; place-items: center; align-content: center; width: 72px; height: 72px; border-radius: 50%; line-height: 1;
+  background: radial-gradient(circle at 35% 30%, var(--bg-3), var(--bg-deep) 75%); border: 4px solid var(--brass-hi);
+  box-shadow: 0 0 0 3px var(--ink), 0 6px 12px rgba(0, 0, 0, .5);
+}
+.hub-scene__medal-count b { font-size: 26px; font-weight: 900; color: var(--amber); }
+.hub-scene__medal-count i { font-style: normal; font-size: 16px; font-weight: 800; color: var(--text-dim); }
+.hub-scene__medal-label { font-size: 16px; line-height: 1.1; }
+.hub-scene__medal[aria-expanded='true'] .hub-scene__medal-count { border-color: var(--coral, var(--amber-hover)); }
+
+/* 2. Tài nguyên, dải chào, hoạt động (trên phải) */
+.hub-scene__pills { top: 14px; right: 16px; display: flex; justify-content: flex-end; gap: 18px; }
+.hub-scene__pills .st-pill { min-width: 0; padding-right: 22px; }
+.hub-scene__pills .st-pill__label { font-size: 16px; }
+.hub-scene__pills .st-pill__value { font-size: 23px; }
+.hub-scene__location {
+  top: 16px; left: 452px; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none;
+}
+.hub-scene__plate { padding: 6px 34px; font-size: 24px; line-height: 34px; max-width: 420px; overflow: hidden; text-overflow: ellipsis; }
+.hub-scene__activities { top: 124px; right: 16px; padding: 12px 10px 10px; border-radius: 18px; background: rgba(6, 20, 24, .5); display: flex; justify-content: flex-end; align-items: flex-start; gap: 6px; }
+.hub-scene__activities > li { width: 130px; display: flex; justify-content: center; }
+.hub-scene__activities .st-tile__label { max-width: 130px; white-space: normal; }
+
+/* 6. Bảng nhiệm vụ: khung kit (st-frame--dark st-frame--sm) + tab bìa hồ sơ; nội dung dùng lại của màn cũ chỉ còn vật liệu kit */
+.hub-scene__panel {
+  left: 22px; top: 244px; width: 372px; box-sizing: border-box; display: flex; flex-direction: column; max-height: 440px; padding: 10px 12px 12px;
+  transition: width var(--dur) var(--ease);
+}
+.hub-scene__panel.is-collapsed { width: 230px; }
+.hub-scene__panel-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; flex: none; margin-bottom: 8px; border-bottom: 3px solid var(--ink); }
+.hub-scene__panel .st-ftabs { gap: 6px; }
+.hub-scene__panel .st-ftab { padding: 0 16px; }
+.hub-scene__panel-title { align-self: center; padding: 0 6px 8px; }
+.hub-scene__collapse { flex: none; align-self: center; width: 48px; min-height: 44px; padding: 0; margin-bottom: 6px; }
+.hub-scene__body { flex: 1 1 auto; padding: 4px 4px 6px; min-height: 0; overflow-x: hidden; }
+.hub-scene__body[hidden] { display: none; }
+.hub-scene__body:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.hub-scene__body, .hub-scene__body p, .hub-scene__body li { font-size: 18px; }
+
+.hub-scene__body .mt-stack { gap: 10px; }
+.hub-scene__body p { margin: 0; }
+.hub-scene__body .mt-hub__objective-name { font-size: 22px; font-weight: 900; color: var(--text); }
+.hub-scene__body .mt-hub__objective-facts { font-size: 18px; color: var(--text-dim); }
+.hub-scene__body .mt-hub__speaker { gap: 10px; }
+.hub-scene__body .mt-hub__speaker .portrait { width: 52px; height: 52px; }
+.hub-scene__body .mt-hub__speaker-name { font-size: 18px; font-weight: 900; color: var(--brass-hi); }
+.hub-scene__body .dim, .hub-scene__body .mt-small, .hub-scene__body .mt-faint { font-size: 16px; color: var(--text-dim); }
+.hub-scene__body .mt-hub__cta { gap: 8px; }
+.hub-scene__body .st-cta { width: 100%; box-sizing: border-box; height: auto; min-height: 64px; padding: 8px 28px; font-size: 24px; line-height: 1.15; }
+.hub-scene__body .st-cta__inner { white-space: normal; text-align: left; }
+.hub-scene__body .mt-hub__others { padding-top: 12px; border-top: 3px solid rgba(248, 233, 203, .18); }
+.hub-scene__body .mt-hub__others-title { font-size: 18px; font-weight: 900; color: var(--brass-hi); }
+.hub-scene__body .mt-hub__other { gap: 8px; }
+.hub-scene__body .mt-hub__other > svg { color: var(--brass-hi); }
+.hub-scene__body .mt-hub__other-text { flex: 1 1 0; min-width: 140px; font-size: 18px; }
+.hub-scene__body .mt-hub__other-action { flex: 1 1 100%; }
+.hub-scene__body .mt-hub__other-action .st-btn { width: 100%; box-sizing: border-box; }
+.hub-scene__body .mt-hub__other-speaker .portrait { width: 44px; height: 44px; }
+.hub-scene__body .mt-hub__hero { padding: 10px; gap: 10px; background: rgba(6, 20, 24, .6); border: 3px solid var(--brass); border-radius: 12px; }
+.hub-scene__body .mt-hub__hero .portrait { width: 72px; height: 72px; }
+.hub-scene__body .mt-hub__hero--compact .portrait { width: 56px; height: 56px; }
+.hub-scene__body .mt-hub__hero-name { font-size: 20px; font-weight: 900; color: var(--text); }
+.hub-scene__body .mt-hub__hero-text > p:last-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+/* nhãn / thưởng / khu vực / thước đo: chỉ còn vật liệu kit (nhãn st-chip, hàng st-row) */
+.hub-scene__body .tag, .hub-scene__body .mt-rewards__item {
+  min-height: 30px; height: auto; padding: 2px 12px; font-size: 16px; font-weight: 800; color: var(--text);
+  background: rgba(6, 20, 24, .78); border: 2px solid rgba(248, 233, 203, .4); border-radius: 15px;
+}
+.hub-scene__body .mt-rewards { gap: 8px; }
+.hub-scene__body .mt-rewards__name { font-weight: 800; color: var(--text-dim); }
+.hub-scene__body .mt-rewards__item--hero, .hub-scene__body .tag--amber { color: var(--brass-hi); border-color: var(--brass-hi); background: rgba(201, 151, 63, .16); }
+.hub-scene__body .tag--ok { color: var(--ok); border-color: var(--ok); background: rgba(159, 217, 138, .14); }
+.hub-scene__body .tag--signal { color: var(--signal); border-color: var(--signal); background: var(--signal-soft); }
+.hub-scene__body .mt-hub__zones { gap: 8px; }
+.hub-scene__body .mt-hub__zone {
+  padding: 8px 12px; gap: 4px 10px; color: var(--text); background: rgba(6, 20, 24, .7); border: 3px solid var(--line-strong); border-radius: 12px;
+}
+.hub-scene__body .mt-hub__zone[data-status='open'] { border-color: var(--brass-hi); }
+.hub-scene__body .mt-hub__zone[data-status='cleared'] { border-color: var(--ok); }
+.hub-scene__body .mt-hub__zone[data-status='locked'] { border-style: dashed; color: var(--text-dim); }
+.hub-scene__body a.mt-hub__zone--link { min-height: 0; }
+.hub-scene__body a.mt-hub__zone--link:hover { border-color: var(--brass-hi); background: rgba(6, 20, 24, .9); transform: translateY(-3px); }
+.hub-scene__body a.mt-hub__zone--link:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.hub-scene__body a.mt-hub__zone--link > svg { color: var(--brass-hi); }
+.hub-scene__body .mt-hub__zone-name { flex: 1 1 100px; font-size: 18px; font-weight: 900; }
+.hub-scene__body .mt-hub__zone-count { font-size: 16px; color: var(--text-dim); }
+.hub-scene__body .mt-hub__zone-reason { color: var(--brass-hi); font-size: 16px; }
+.hub-scene__body .meter__head { font-size: 16px; color: var(--text-dim); }
+.hub-scene__body .meter__track { height: 12px; border-radius: 6px; background: rgba(6, 20, 24, .8); box-shadow: inset 0 0 0 2px var(--line-strong); }
+.hub-scene__body .meter__fill { background: var(--signal); }
+.hub-scene__body .notice { font-size: 16px; color: var(--text); background: rgba(159, 217, 138, .14); border: 2px solid var(--ok); border-radius: 12px; }
+.hub-scene__body .notice__body { font-size: 16px; }
+
+/* 4. Chức năng cá nhân (dưới phải; nằm trong lớp thế giới nên cần tự định vị) */
+.hub-scene__personal { position: absolute; right: 70px; bottom: 14px; padding: 8px 14px 5px; border-radius: 14px; transition: opacity var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.hub-scene__personal ul { display: flex; align-items: flex-end; justify-content: flex-end; gap: 14px; }
+.hub-scene__personal .st-tile__label { max-width: 150px; white-space: normal; }
+.hub-scene__personal.is-folded { opacity: 0; transform: translateX(40px); pointer-events: none; visibility: hidden; }
+.hub-scene .st-tile--lg .st-tile__bubble { bottom: 100%; margin-bottom: 4px; }
+.hub-scene__fold { position: absolute; right: 12px; bottom: 14px; width: 44px; min-height: 64px; height: 64px; padding: 0; }
+
+/* 5. Góc dưới trái: ô tiện ích + dải người dẫn đường */
+.hub-scene__utility { position: absolute; left: 12px; bottom: 88px; display: flex; gap: 12px; }
+.hub-scene__mentor {
+  position: absolute; left: 12px; bottom: 12px; width: 430px; height: 64px; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 14px;
+  text-align: left; color: var(--text); cursor: pointer; background: rgba(6, 20, 24, .66);
+  border-block: 2px solid rgba(248, 233, 203, .2); border-radius: 10px;
+}
+.hub-scene__mentor:hover { background: rgba(6, 20, 24, .85); }
+.hub-scene__mentor:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.hub-scene__mentor-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.hub-scene__mentor-chev { flex: none; color: var(--amber); }
+.hub-scene__mentor-name { font-size: 19px; line-height: 1.1; color: var(--amber); }
+.hub-scene__mentor-line { font-size: 17px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-scene__panel, .hub-scene__personal, .hub-scene__medal { transition: none; }
+}
+[data-motion='reduced'] .hub-scene__panel, [data-motion='reduced'] .hub-scene__personal, [data-motion='reduced'] .hub-scene__medal { transition: none; }
+
+/* huy hiệu vai trò (RoleBadge) trong thẻ nhân vật mới: không nhỏ hơn 16 */
+.hub-scene__body .role { font-size: 16px; min-height: 30px; padding: 2px 12px; border-radius: 15px; }
